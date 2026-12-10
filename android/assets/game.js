@@ -44,7 +44,8 @@ function icon(name,pal,px){const i=document.createElement('img'),h=HU[name]?HIMG
 
 let WW=140,WH=100,GY=86,SC=3,TOP=10;
 const cv=$('cv'),cx=cv.getContext('2d');let bg=null;
-function resize(){const d=Math.min(2,devicePixelRatio||1);cv.width=1;cv.height=1;const w=cv.clientWidth,h=cv.clientHeight||200;
+function fitDice(){const t=$('tray');if(t)t.style.setProperty('--d',Math.max(48,Math.min(t.clientWidth,t.clientHeight)-12)+'px')}
+function resize(){fitDice();const d=Math.min(2,devicePixelRatio||1);cv.width=1;cv.height=1;const w=cv.clientWidth,h=cv.clientHeight||200;
  SC=w/WW;WH=Math.max(70,Math.floor(h/SC));GY=WH-2;TOP=Math.round(WH*.17);cv.width=w*d;cv.height=WH*SC*d;cx.setTransform(d,0,0,d,0,0);cx.imageSmoothingEnabled=false;
 {const v=$('ver');ZX=v?Math.max(8,Math.ceil((v.getBoundingClientRect().right-cv.getBoundingClientRect().left)/SC)+2):8}makeBg();if(G){const z=zone();for(const u of G.units){u.x=Math.max(z.x0,Math.min(z.x1,u.x));u.y=Math.max(z.y0,Math.min(z.y1,u.y))}for(const e of G.en)e.y=Math.max(TOP,Math.min(WH-e.h-1,e.y))}}
 function makeBg(){bg=document.createElement('canvas');bg.width=WW;bg.height=WH;const g=bg.getContext('2d'),f=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
