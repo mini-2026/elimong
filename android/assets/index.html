@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="theme-color" content="#141022">
-<meta name="app-version" content="2.7">
+<meta name="app-version" content="2.8">
 <title>엘리몽</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/dF.png">
@@ -102,6 +102,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 #nd p{font-size:13px;margin:6px 0 8px}#nd .btn{width:100%;margin-top:0}.dh{display:flex;gap:8px;align-items:center}.dh>span{width:42px;height:42px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;background:color-mix(in srgb,var(--c) 30%,#241c3a);border:2px solid var(--c)}
 .dh small{display:block;color:var(--c);font-size:11px;font-weight:700}.dh b{font-size:15px}
 .dp>.btn{width:100%;margin-top:0}
+.sheet.dlg{width:min(70vw,380px);padding:12px 14px}.sheet.dlg h2{font-size:17px;margin-bottom:6px}.sheet.dlg p{font-size:12px;margin:0 0 6px}.sheet.dlg .btn{min-height:40px;padding:6px 10px;font-size:14px;margin-top:6px}
 </style></head><body>
 <div id="app">
 <div id="field"><div id="hud"><span class="chip" id="stg">1/10</span><span class="chip" id="coin">💰 0</span><span class="chip" id="cnt">소환수 0/12</span><span style="flex:1"></span><button class="btn" id="snd" style="min-height:34px;padding:4px 10px;margin-right:6px">🔊 소리 켬</button><button class="btn" id="spd" style="min-height:34px;padding:4px 10px;margin-right:6px">⏩ 1배속</button><button class="btn" id="pause" style="min-height:34px;padding:4px 10px">일시정지</button></div>
