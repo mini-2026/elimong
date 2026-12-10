@@ -312,8 +312,8 @@ let BGC=null,BGK='';function draw(){cx.clearRect(0,0,WW*SC,WH*SC);{const k=G&&MA
  cx.textAlign='center';for(const o of g.txt){cx.globalAlpha=Math.min(1,o.l*3);cx.font=`800 ${o.skill?14:o.big?15:12}px sans-serif`;cx.fillStyle='#000';cx.fillText(o.s,o.x*SC+1,o.y*SC+1);cx.fillStyle=o.c;cx.fillText(o.s,o.x*SC,o.y*SC)}cx.globalAlpha=1}
 function sfx(){} // 효과음은 없앰(귀가 아프다는 의견)
 let SPD=1;try{SPD=[1,2,3].includes(+localStorage.getItem('ea_spd'))?+localStorage.getItem('ea_spd'):1}catch(e){}
-const spdT=()=>{$('spd').textContent=`⏩ ${SPD}배속`};spdT();$('spd').onclick=()=>{SPD=SPD%3+1;try{localStorage.setItem('ea_spd',SPD)}catch(e){}spdT()};
-let last=performance.now(),infoPause=false;function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(window.AppInfo){const o=AppInfo.isOpen();if(o&&G&&!G.over&&!G.paused){G.paused=true;infoPause=true}else if(!o&&infoPause){infoPause=false;if(G&&$('ov').hidden)G.paused=false}}for(let i=0;i<SPD;i++)step(dt);draw();requestAnimationFrame(loop)}
+const spdT=()=>{$('spd').textContent=`⏩ ×${SPD}`;$('spd').setAttribute('aria-label',SPD+'배속')};spdT();$('spd').onclick=()=>{SPD=SPD%3+1;try{localStorage.setItem('ea_spd',SPD)}catch(e){}spdT()};
+let last=performance.now(),infoPause=false;function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(window.AppInfo){const o=AppInfo.isOpen();if(o&&G&&!G.over&&!G.paused){G.paused=true;infoPause=true}else if(!o&&infoPause){infoPause=false;if(G&&$('ov').hidden)G.paused=false}}for(let i=0;i<SPD*2;i++)step(dt);draw();requestAnimationFrame(loop)}
 let closable=true,menuPause=false;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&window.onAppPause)window.onAppPause()});
 function sheet(h,c=true){closable=c;$('sheet').className='sheet';$('sheet').innerHTML=(c?'<button class="xb" id="sxx" aria-label="닫기">✕</button>':'')+h+(c?'<button class="btn wide" id="sx">닫기</button>':'');$('ov').hidden=false;if(c){$('sx').onclick=closeSheet;$('sxx').onclick=closeSheet}else if($('back')){const x=document.createElement('button');x.className='xb';x.id='sxx';x.textContent='✕';x.setAttribute('aria-label','뒤로');x.onclick=()=>$('back').click();$('sheet').prepend(x)}}
