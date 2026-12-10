@@ -141,7 +141,7 @@ function roll(){const g=G;if(!g||g.paused||g.over||g.rolling)return;if(g.coins<c
  const g0=g,fin=()=>{if(G!==g0||g0.over)return;if(g0.paused)return setTimeout(fin,200);rolled(fi)};setTimeout(fin,1050);hud()}
 $('tray').onclick=roll;
 function rolled(fi){const g=G,f=FACES[fi];g.rolling=false;
- if(f==='coin'){sfx('coin');g.coins+=18;info('💰 동전 18개가 나왔어요!');banner('💰 +18');hud();return}
+ if(f==='coin'){sfx('coin');g.coins+=18;info('💰 코인 18개가 나왔어요!');banner('💰 +18');hud();return}
  const els=runEls(),el=f==='star'?els[Math.floor(Math.random()*els.length)]:f,st=f==='star'?2:1,rb=has('rb')&&Math.random()<.03,u=mkUnit(el,st,null,rb);mark(u);place(u);sfx('pop');if(rb)setTimeout(()=>banner('[[n_rb]] 무지개 소환수!'),600);
  g.fx.push({x:u.x,y:u.y-8,r:12,t:.45,l:.45,c:EL[el].c});burst(u.x,u.y-8,EL[el].c,16);
  banner(`${f==='star'?'⭐':''}${EL[el].e} ${unm(el,st-1)} 소환!`);g.sel=u;showInfo(u);hud()}
