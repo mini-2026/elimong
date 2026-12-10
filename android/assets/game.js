@@ -33,7 +33,7 @@ const ROT=[[0,0],[0,180],[0,-90],[0,90],[-90,0],[90,0]];
 const shift=(h,f)=>{const n=parseInt(h.slice(1,7),16);const ch=v=>Math.max(0,Math.min(255,Math.round(f>0?v+(255-v)*f:v*(1+f)))).toString(16).padStart(2,'0');return'#'+ch(n>>16)+ch(n>>8&255)+ch(n&255)};
 
 const IMG={};['F1','F2','F3','W1','W2','W3','A1','A2','A3','E1','E2','E3','sun','moon','dark','light','slime','bat','skel','golem','boss','bg','magma','storm','sand','bossI','bossL','elite','eliteI','eliteL','slimeI','batI','skelI','golemI','slimeL','batL','skelL','golemL','bgI','bgL','tShield','tSplit','tHeal','tDash',...[...'FWAE'].flatMap(e=>[e+'1k1',e+'2k1',e+'3k1',e+'1k2',e+'2k2',e+'3k2']),...['xF','xW','xA','xE','sBurn','sFrz','sStun','sHeal','sShield','sEvo','sAwk','sDie','kHit',...['F1','F2','F3','W1','W2','W3','A1','A2','A3','E1','E2','E3','sun','moon','dark','magma','storm','sand','light'].map(k=>'k'+k)]].forEach(k=>{const i=new Image();i.src='img/'+k+(/^bg/.test(k)?'.webp':'.png');IMG[k]=i});
-const UH={1:11,2:14,3:17},EH={slime:9,bat:9,skel:12,golem:14,boss:26,elite:20,bossI:26,bossL:26,eliteI:20,eliteL:20};
+const UH={1:11,2:14,3:17},EH={slime:9,bat:9,skel:12,golem:12,boss:26,elite:20,bossI:26,bossL:26,eliteI:20,eliteL:20};
 const ok=i=>i&&i.complete&&i.naturalWidth;
 function dim(k,h){const i=IMG[k];return ok(i)?[h*i.naturalWidth/i.naturalHeight,h]:[h,h]}
 const uDim=u=>dim(u.hid?HIMG(u.hid)[0]:skinK(u.el,u.st)[0],u.hid?16:UH[u.st]);
