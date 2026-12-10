@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="theme-color" content="#141022">
-<meta name="app-version" content="1.3">
+<meta name="app-version" content="2.0">
 <title>엘리몽</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/dF.png">
@@ -50,7 +50,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 .row{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.row canvas{image-rendering:pixelated;flex:none}.row small{color:var(--sub);display:block}
 .grp{font-size:13px;color:var(--gold);margin:12px 0 2px;font-weight:700}
 .tree{background:#171128;border-radius:12px;padding:10px;margin:6px 0}.root{text-align:center;font-weight:800;padding:6px;border-bottom:2px solid #3a3156;margin:0 10% 8px}
-.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.col{display:flex;flex-direction:column;align-items:center;font-size:13px;gap:0}.col>b{margin-bottom:6px}
+.cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.col{display:flex;flex-direction:column;align-items:center;font-size:13px;gap:0}.col>b{margin-bottom:6px}
 .nd{width:52px;height:52px;border-radius:50%;border:3px solid #3a3156;background:#241c3a;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .nd.own{border-color:var(--c);background:color-mix(in srgb,var(--c) 30%,#241c3a);box-shadow:0 0 10px var(--c)}.nd.open{border-color:var(--c);animation:pulse 1.4s infinite}.nd.lock,.nd.cond{opacity:.45}.nd.poor{border-color:var(--c);opacity:.75}.nd.sel{outline:3px solid #fff;outline-offset:2px}
 @keyframes pulse{50%{box-shadow:0 0 12px var(--c)}}.ln{display:block;width:3px;height:12px;background:#3a3156}
