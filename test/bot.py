@@ -25,6 +25,8 @@ TIERS = {
     'mid': ['A', 'E', 'sell', 'card', 'cap1', 'gold1', 'hp1'],
     'all': ['A', 'E', 'res', 'sell', 'card', 'shop', 'cap1', 'awk', 'cap2', 'gold1', 'hp1', 'luck', 'rb',
             'c1', 'c2', 's1', 'h_mg', 'h_st', 'h_sd'],
+    'all2': ['A', 'E', 'res', 'sell', 'card', 'shop', 'cap1', 'awk', 'cap2', 'gold1', 'hp1', 'luck', 'rb',
+             'c1', 'c2', 's1', 'h_mg', 'h_st', 'h_sd', 'mut', 'rr', 'gd', 'chest', 'up'],
 }
 
 HOOK = r"""
@@ -119,11 +121,11 @@ def main():
     errs, res = [], []
     with sync_playwright() as p:
         b = p.chromium.launch()
-        pg = b.new_page(viewport={'width': 900, 'height': 420})
+        pg = b.new_page(viewport={'width': 900, 'height': 420}, bypass_csp=True)
         pg.add_init_script('window.__NOLOOP=1;try{localStorage.clear()}catch(e){}')
         if A.seed:  # 시드 고정: 같은 시드면 같은 운
             pg.add_init_script('(()=>{let a=%d>>>0;Math.random=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})()' % A.seed)
-        pg.route('**/game.js', lambda r: r.fulfill(status=200, content_type='application/javascript', body=js))
+        pg.route('**/game.js*', lambda r: r.fulfill(status=200, content_type='application/javascript', body=js))
         pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))
         pg.on('console', lambda m: m.type == 'error' and errs.append('console: ' + m.text))
         pg.goto('http://127.0.0.1:8101/index.html')
