@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="theme-color" content="#141022">
-<meta name="app-version" content="2.2">
+<meta name="app-version" content="2.3">
 <title>엘리몽</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/dF.png">
@@ -44,7 +44,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 #ov{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:9}#ov[hidden]{display:none}
 .sheet{background:var(--panel);width:min(94vw,640px);border-radius:16px;border:3px solid var(--line);padding:12px 14px 14px;max-height:94vh;overflow:auto}
 .sheet h2{margin:0 0 2px;font-size:19px}.sheet p{margin:2px 0 8px;color:var(--sub);font-size:14px;line-height:1.5}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sheet{position:relative}.xb{position:sticky;top:0;float:right;width:40px;height:40px;margin:-6px -8px 0 6px;border-radius:50%;border:2px solid var(--line);background:var(--panel);color:var(--txt);font-size:18px;cursor:pointer;z-index:2}.hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.hd h2{flex:1}.sheet .btn.sm{width:auto;margin-top:0;padding:6px 10px;min-height:40px;font-size:13px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .card{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#2a2242;border:2px solid var(--line);border-radius:10px;padding:10px;color:var(--txt);font-size:15px;cursor:pointer;font-family:inherit}
 .card canvas{flex:none;image-rendering:pixelated}.card small{display:block;color:var(--sub);margin-top:3px;font-size:12px;line-height:1.4}
 .row{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.row canvas{image-rendering:pixelated;flex:none}.row small{color:var(--sub);display:block}
@@ -74,11 +74,11 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 @keyframes rt{50%{transform:rotate(-90deg)}}
 @media (orientation:portrait){body:not(.port) #rot{display:flex}
  body.port #app{flex-direction:column}body.port #side{width:auto;border-left:0;border-top:3px solid #000}body.port #cv{flex:none;height:38vh}body.port #field{flex:none}body.port #side{padding-bottom:34px}}
-@media (max-height:380px){#tray{height:96px}#go{min-height:46px}#help{font-size:11px;line-height:1.35}}
+@media (max-height:380px){.hd+p{display:none}#tray{height:96px}#go{min-height:46px}#help{font-size:11px;line-height:1.35}}
 @media (max-height:440px){.sheet .card{padding:5px 10px}.sheet p{font-size:13px;line-height:1.4}.nd{width:44px;height:44px;font-size:20px}.ln{height:7px}.tree{padding:6px 8px}.root{padding:2px;margin:0 10% 4px}.col>b{margin-bottom:3px}}
 </style></head><body>
 <div id="app">
-<div id="field"><div id="hud"><span class="chip" id="stg">스테이지 1/10</span><span class="chip" id="coin">💰 0</span><span class="chip" id="cnt">소환수 0/12</span><span style="flex:1"></span><button class="btn" id="spd" style="min-height:34px;padding:4px 10px;margin-right:6px">⏩ 1배속</button><button class="btn" id="pause" style="min-height:34px;padding:4px 10px">일시정지</button></div>
+<div id="field"><div id="hud"><span class="chip" id="stg">1/10</span><span class="chip" id="coin">💰 0</span><span class="chip" id="cnt">소환수 0/12</span><span style="flex:1"></span><button class="btn" id="spd" style="min-height:34px;padding:4px 10px;margin-right:6px">⏩ 1배속</button><button class="btn" id="pause" style="min-height:34px;padding:4px 10px">일시정지</button></div>
 <canvas id="cv"></canvas></div>
 <div id="side"><div id="info"></div>
 <div id="help">· 전장의 소환수를 끌어서 원하는 곳에 놓아요<br>· 같은 소환수 3마리를 모아 하나를 다른 하나 위에 놓으면 진화해요<br>· 누르면 공격 사거리가 보여요<br>· 적은 가까운 소환수에게 달려들어요<br>· 소환수가 모두 쓰러지면 끝나요</div>

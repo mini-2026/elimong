@@ -75,6 +75,8 @@ public class MainActivity extends Activity {
         try {
             Uri u = Uri.parse(url);
             if (!"https".equals(u.getScheme())) return;
+            String h = u.getHost();
+            if (!"github.com".equals(h) && !"mini-2026.github.io".equals(h)) return;
             startActivity(new Intent(Intent.ACTION_VIEW, u).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (Exception ignored) { }
     }
@@ -90,6 +92,7 @@ public class MainActivity extends Activity {
         if (l.endsWith(".css")) return "text/css";
         if (l.endsWith(".json") || l.endsWith(".webmanifest")) return "application/json";
         if (l.endsWith(".png")) return "image/png";
+        if (l.endsWith(".webp")) return "image/webp";
         return "application/octet-stream";
     }
 
