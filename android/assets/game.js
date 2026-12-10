@@ -8,9 +8,9 @@ const HU={sun:{n:'태양 정령',e:'☀️',c:'#ffcf3d',from:['F','A'],d:'크게
  moon:{n:'달 정령',e:'🌙',c:'#dfe6ff',from:['W','E'],d:'모든 적을 얼리고 아군 치료',h:'물과 흙이 함께 자라면(★2끼리)…'},
  dark:{n:'어둠 정령',e:'🌑',c:'#a066ff',from:['F','W'],d:'적 3마리의 생명을 빼앗아요',h:'서로 싫어하는 두 원소를 합치면(★2끼리)…'},
  light:{n:'빛의 천사',e:'✨',c:'#fff3a0',from:['sun','moon'],d:'모든 적에게 빛 · 아군 치료',h:'해와 달을 합치면…'},
- magma:{n:'마그마 정령',e:'🌋',c:'#ff7a3d',from:['F','E'],d:'불타는 바위 · 화상',h:'불과 흙이 함께 자라면(★2끼리)…',img:'sun',f:'hue-rotate(-25deg) saturate(1.8) brightness(.9)',lock:'h_mg'},
- storm:{n:'폭풍 정령',e:'⛈️',c:'#8fb4ff',from:['W','A'],d:'번개로 여러 적 · 느리게',h:'물과 바람이 함께 자라면(★2끼리)…',img:'moon',f:'hue-rotate(200deg) saturate(2.2)',lock:'h_st'},
- sand:{n:'모래 정령',e:'🏜️',c:'#e8c27a',from:['A','E'],d:'모래 폭풍 · 적 기절',h:'바람과 흙이 함께 자라면(★2끼리)…',img:'sun',f:'sepia(1) saturate(1.3) brightness(1.05)',lock:'h_sd'}};
+ magma:{n:'마그마 정령',e:'🌋',c:'#ff7a3d',from:['F','E'],d:'불타는 바위 · 화상',h:'불과 흙이 함께 자라면(★2끼리)…',lock:'h_mg'},
+ storm:{n:'폭풍 정령',e:'⛈️',c:'#8fb4ff',from:['W','A'],d:'번개로 여러 적 · 느리게',h:'물과 바람이 함께 자라면(★2끼리)…',lock:'h_st'},
+ sand:{n:'모래 정령',e:'🏜️',c:'#e8c27a',from:['A','E'],d:'모래 폭풍 · 적 기절',h:'바람과 흙이 함께 자라면(★2끼리)…',lock:'h_sd'}};
 const HIMG=k=>HU[k]&&HU[k].img?[HU[k].img,HU[k].f]:[k,null];const hidOn=k=>!HU[k].lock||has(HU[k].lock);
 const S={
  F1:["....y......","...yy...y..","...yoy.yo..","..yooyyoo..","..ooooooo..",".orrrrrrro.",".rkwrrrkwr.",".rkkrrrkkr.",".rprrnrrpr.",".rrrrrrrrr.","..rrrrrrr.."],
@@ -43,26 +43,26 @@ const SK={F1:{n:'불꽃 튀기기',d:'작은 불덩이 3개를 던져요',cd:7},
  A1:{n:'돌풍',d:'앞쪽 적들을 뒤로 날려요',cd:6},A2:{n:'번개 사슬',d:'번개가 적 6마리를 튀어 다녀요',cd:7},A3:{n:'폭풍 질주',d:'4초 동안 공격 속도 3배 + 번개 폭풍',cd:10},
  E1:{n:'단단해지기',d:'4초 동안 받는 피해가 70% 줄어요',cd:8},E2:{n:'꽃가루',d:'주변 아군 회복 + 주변 적 1초 기절',cd:8},E3:{n:'대지 진동',d:'땅 위 모든 적에게 피해 + 1.5초 기절',cd:9},
  sun:{n:'일출',d:'모든 적을 크게 태워요',cd:9},moon:{n:'월광',d:'모든 적 3초 얼리기 + 아군 40 회복',cd:10},dark:{n:'박쥐 떼',d:'적 5마리의 생명을 빼앗아 아군 회복',cd:8},magma:{n:'용암 분출',d:'맨 앞 적들에게 큰 불 피해 + 화상',cd:9},storm:{n:'천둥',d:'적 6마리에게 번개 + 느리게',cd:8},sand:{n:'모래 폭풍',d:'모든 적 피해 + 1.5초 기절',cd:10},light:{n:'심판의 빛',d:'모든 적에게 큰 피해 + 아군 모두 회복',cd:12}};
-const MAPS={forest:{hp:1,n:'숲',e:'🌲',bf:null,ef:null,boss:'boss',elite:'elite',d:'시작하는 숲. 보스는 슬라임을 불러요'},
- ice:{hp:1.25,n:'얼음 동굴',e:'❄️',bf:'hue-rotate(150deg) saturate(.6) brightness(1.15)',ef:'hue-rotate(150deg) saturate(.8) brightness(1.15)',boss:'bossI',elite:'eliteI',d:'보스가 소환수를 얼리고, 엘리트에게 맞으면 얼어요',need:'forest'},
- lava:{hp:1.5,n:'화산',e:'🌋',bf:'sepia(.7) hue-rotate(-25deg) saturate(2.2) brightness(.75)',ef:'hue-rotate(-40deg) saturate(1.6)',boss:'bossL',elite:'eliteL',d:'보스가 불비를 내리고, 엘리트에게 맞으면 화상',need:'ice'}};
+const MAPS={forest:{hp:1,n:'숲',e:'🌲',bg:'bg',boss:'boss',elite:'elite',d:'시작하는 숲. 보스는 슬라임을 불러요'},
+ ice:{hp:1.25,n:'얼음 동굴',e:'❄️',bg:'bgI',boss:'bossI',elite:'eliteI',d:'보스가 소환수를 얼리고, 엘리트에게 맞으면 얼어요',need:'forest'},
+ lava:{hp:1.5,n:'화산',e:'🌋',bg:'bgL',boss:'bossL',elite:'eliteL',d:'보스가 불비를 내리고, 엘리트에게 맞으면 화상',need:'ice'}};
 const MAPK=['forest','ice','lava'],MODES=[10,20,30];
-const ET={slime:{hp:30,spd:9,dmg:5,col:'#8a5cc8',coin:2},bat:{hp:20,spd:15,dmg:4,col:'#3f9a9a',fly:1,coin:2},skel:{hp:55,spd:8,dmg:8,col:'#e8e2cf',coin:3},golem:{hp:160,spd:5,dmg:15,col:'#8a6a50',coin:6},boss:{hp:1300,spd:3.5,dmg:25,col:'#7a2fc0',s:2,coin:30},elite:{hp:350,spd:6,dmg:14,col:'#ff5d5d',coin:15,img:'golem',f:'hue-rotate(320deg) saturate(1.8)'},
- bossI:{hp:1300,spd:3.5,dmg:25,col:'#8fd8ff',s:2,coin:30,img:'boss',f:'hue-rotate(170deg) saturate(1.4) brightness(1.25)',bn:'서리 거인'},bossL:{hp:1300,spd:3.5,dmg:25,col:'#ff7a3d',s:2,coin:30,img:'boss',f:'hue-rotate(300deg) saturate(2.2)',bn:'용암 거인'},
- eliteI:{hp:350,spd:6,dmg:14,col:'#8fd8ff',coin:15,img:'golem',f:'hue-rotate(180deg) saturate(1.3) brightness(1.3)',ice:1},eliteL:{hp:350,spd:6,dmg:14,col:'#ff7a3d',coin:15,img:'golem',f:'hue-rotate(330deg) saturate(2.4) brightness(1.1)',lava:1}};ET.boss.bn='슬라임 왕';
+const ET={slime:{hp:30,spd:9,dmg:5,col:'#8a5cc8',coin:2},bat:{hp:20,spd:15,dmg:4,col:'#3f9a9a',fly:1,coin:2},skel:{hp:55,spd:8,dmg:8,col:'#e8e2cf',coin:3},golem:{hp:160,spd:5,dmg:15,col:'#8a6a50',coin:6},boss:{hp:1300,spd:3.5,dmg:25,col:'#7a2fc0',s:2,coin:30},elite:{hp:350,spd:6,dmg:14,col:'#ff5d5d',coin:15},
+ bossI:{hp:1300,spd:3.5,dmg:25,col:'#8fd8ff',s:2,coin:30,bn:'서리 거인'},bossL:{hp:1300,spd:3.5,dmg:25,col:'#ff7a3d',s:2,coin:30,bn:'용암 거인'},
+ eliteI:{hp:350,spd:6,dmg:14,col:'#8fd8ff',coin:15,ice:1},eliteL:{hp:350,spd:6,dmg:14,col:'#ff7a3d',coin:15,lava:1}};ET.boss.bn='슬라임 왕';
 let FACES=['F','W','A','E','star','coin'];const FE={F:'🔥',W:'💧',A:'🌪️',E:'🪨',star:'⭐',coin:'💰'},FCOL={F:'#ff8a5d',W:'#6dbdff',A:'#7fe6c0',E:'#d9a46a',star:'#fff3a0',coin:'#ffe066'};
 const ROT=[[0,0],[0,180],[0,-90],[0,90],[-90,0],[90,0]];
 // 도트 캐시: 테두리 + 명암
 const shift=(h,f)=>{const n=parseInt(h.slice(1,7),16);const ch=v=>Math.max(0,Math.min(255,Math.round(f>0?v+(255-v)*f:v*(1+f)))).toString(16).padStart(2,'0');return'#'+ch(n>>16)+ch(n>>8&255)+ch(n&255)};
 const cache=new Map();
-const IMG={};['F1','F2','F3','W1','W2','W3','A1','A2','A3','E1','E2','E3','sun','moon','dark','light','slime','bat','skel','golem','boss','bg'].forEach(k=>{const i=new Image();i.src='img/'+k+'.png';IMG[k]=i});
+const IMG={};['F1','F2','F3','W1','W2','W3','A1','A2','A3','E1','E2','E3','sun','moon','dark','light','slime','bat','skel','golem','boss','bg','magma','storm','sand','bossI','bossL','elite','eliteI','eliteL','slimeI','batI','skelI','golemI','slimeL','batL','skelL','golemL','bgI','bgL'].forEach(k=>{const i=new Image();i.src='img/'+k+'.png';IMG[k]=i});
 const UH={1:11,2:14,3:17},EH={slime:9,bat:9,skel:12,golem:14,boss:26,elite:20,bossI:26,bossL:26,eliteI:20,eliteL:20};
 const ok=i=>i&&i.complete&&i.naturalWidth;
 function dim(k,h){const i=IMG[k];return ok(i)?[h*i.naturalWidth/i.naturalHeight,h]:[h,h]}
 const uDim=u=>dim(u.hid?HIMG(u.hid)[0]:sName(u),u.hid?16:UH[u.st]);
 const TINT=new Map();function tint(k,fl){const key=k+'|'+fl;let c=TINT.get(key);if(!c){const i=IMG[k];c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const g=c.getContext('2d');g.filter=fl;g.drawImage(i,0,0);TINT.set(key,c)}return c}
 function dimg(k,x,y,w,h,fl){let i=IMG[k];if(!ok(i))return;if(fl)i=tint(k,fl);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(i,x*SC,y*SC,w*SC,h*SC);cx.imageSmoothingEnabled=false}
-const ICO=k=>`<img src="img/${k}.png" class="ic" alt="">`;
+const EV=new Set(['slime','bat','skel','golem']),EK=(t,m)=>ET[t].img||(m&&m!=='forest'&&EV.has(t)?t+(m==='ice'?'I':'L'):t);const ICO=k=>`<img src="img/${k}.png" class="ic" alt="">`;
 function icon(name,pal,px){const i=document.createElement('img'),h=HU[name]?HIMG(name):[name,EL[name[0]]&&name.length===2?skinF(name[0]):null];i.src='img/'+h[0]+'.png';i.style.cssText=`height:${px*14}px;width:auto;flex:none${h[1]?';filter:'+h[1]:''}`;return i}
 function sprite(name,pal,flip){const key=name+(flip?'!':'')+Object.values(pal).join('');let c=cache.get(key);if(c)return c;
  const m=S[name],h=m.length,w=Math.max(...m.map(r=>r.length));c=document.createElement('canvas');c.width=w+2;c.height=h+2;const g=c.getContext('2d');
@@ -182,7 +182,7 @@ function inRange(u,R){return alive().filter(e=>dE(e,u.x,u.y)<R).sort((a,b)=>dE(a
 function nextStage(){const g=G,s=g.stage,list=[],n=Math.min(30,6+s*3);
  for(let i=0;i<n;i++){const r=Math.random();list.push(s>=4&&r<.15?'golem':s>=2&&r<.4?'skel':s>=2&&r<.65?'bat':'slime')}
  const bs=s%10===0,el=!bs&&s>=5,M=MAPS[g.map];if(el)list.splice(Math.floor(list.length/2),0,M.elite);if(bs)list.push(M.boss);g.q=list;g.spawnT=1;g.state='play';info('전투 중이에요<br><small>주사위로 계속 소환할 수 있어요</small>');banner(bs?`스테이지 ${s} · 보스!`:s%5===0?`스테이지 ${s} · 엘리트!`:`스테이지 ${s}`);hud()}
-let SC2=1.25;function spawn(type){const t=ET[type],S0=G.stage,isE=type.startsWith('elite'),sc=(S0<=10?1+(S0-1)*1.3:12.7*Math.pow(SC2,S0-10))*MAPS[G.map].hp*(isE?(S0%5===0?1.6:S0%10>5?1+.15*(S0%10-5):1):1),[ew,eh]=dim(t.img||type,EH[type]),s=1;
+let SC2=1.25;function spawn(type){const t=ET[type],S0=G.stage,isE=type.startsWith('elite'),sc=(S0<=10?1+(S0-1)*1.3:12.7*Math.pow(SC2,S0-10))*MAPS[G.map].hp*(isE?(S0%5===0?1.6:S0%10>5?1+.15*(S0%10-5):1):1),[ew,eh]=dim(EK(type,G.map),EH[type]),s=1;
  G.en.push({type,x:WW-ew-1,y:Math.max(TOP+4,rnd(TOP+8,WH-4)-eh),h:eh,w:ew,hp:t.hp*sc,max:t.hp*sc,spd:t.spd*rnd(.7,.85),dmg:t.dmg*(1+(G.stage-1)*.24)*(1+(MAPS[G.map].hp-1)/2)*(G.stage>10?Math.pow(1.06,G.stage-10):1),col:t.col,s,atk:0,slow:0,frz:0,burn:0,bt:0,flash:0,sum:6,boss:!!t.bn,elite:isE,tr:isE?['shield','split','heal','dash'][Math.floor(Math.random()*4)]:'',dash:4,fly:t.fly,coin:t.coin,ph:rnd(0,6)});onSpawn(G.en[G.en.length-1])}
 const TRN={shield:'🛡️ 방패',split:'💥 분열',heal:'💚 치유',dash:'💨 질주'};function onSpawn(e){if(e.elite){banner('엘리트 등장! '+TRN[e.tr]);G.shake=6}else if(e.boss){banner('보스 등장! '+ET[e.type].bn);G.shake=8}}
 const alive=()=>G.en.filter(e=>e.hp>0).sort((a,b)=>a.x-b.x);
@@ -292,7 +292,7 @@ cv.addEventListener('pointerup',e=>{if(!G||!G.drag)return;const d=G.drag,u=d.u;G
  const t=G.units.find(o=>o!==u&&Math.hypot(o.x-d.x,(o.y-d.y)*1.5)<9);if(t&&merge(u,t))return;
  if(t){info(hidKind(u,t)?`<small>숨은 소환수는 종류마다 ${hmax()}마리까지 둘 수 있어요</small>`:!t.hid&&!u.hid&&t.el===u.el&&t.st===u.st?(t.st>=3?'<small>★3은 더 진화하지 않아요</small>':'<small>같은 소환수가 3마리 있어야 진화해요</small>'):'<small>이 둘은 합체할 수 없어요</small>');G.sel=u;return}const z=zone();u.x=Math.max(z.x0,Math.min(z.x1,d.x));u.y=Math.max(z.y0,Math.min(z.y1,d.y));G.sel=u});
 cv.addEventListener('pointercancel',()=>{if(G)G.drag=null});
-function draw(){cx.clearRect(0,0,WW*SC,WH*SC);{const i=IMG.bg;if(ok(i)){const cw=WW*SC,ch=WH*SC,sc=Math.max(cw/i.naturalWidth,ch/i.naturalHeight),sw=cw/sc,sh=ch/sc;cx.imageSmoothingEnabled=true;cx.drawImage(G&&MAPS[G.map].bf?tint('bg',MAPS[G.map].bf):i,i.naturalWidth-sw,(i.naturalHeight-sh)/2,sw,sh,0,0,cw,ch);cx.imageSmoothingEnabled=false}else if(bg)cx.drawImage(bg,0,0,WW*SC,WH*SC)}const t=performance.now()/1000;
+function draw(){cx.clearRect(0,0,WW*SC,WH*SC);{const i=IMG[G&&MAPS[G.map]?MAPS[G.map].bg:'bg'];if(ok(i)){const cw=WW*SC,ch=WH*SC,sc=Math.max(cw/i.naturalWidth,ch/i.naturalHeight),sw=cw/sc,sh=ch/sc;cx.imageSmoothingEnabled=true;cx.drawImage(i,i.naturalWidth-sw,(i.naturalHeight-sh)/2,sw,sh,0,0,cw,ch);cx.imageSmoothingEnabled=false}else if(bg)cx.drawImage(bg,0,0,WW*SC,WH*SC)}const t=performance.now()/1000;
  
  const g=G;if(!g)return;const run=!g.paused&&!g.over;cx.save();if(g.shake)cx.translate(rnd(-1,1)*g.shake,rnd(-1,1)*g.shake);
  const z=zone(),dr=g.drag&&g.drag.moved;if(g.state==='ready'||dr){cx.globalAlpha=dr?.16:.07;px(z.x0-4,z.y0-12,z.x1-z.x0+8,z.y1-z.y0+13,'#ffffff');cx.globalAlpha=1;for(let y=z.y0-12;y<z.y1;y+=3)px(z.x1+4,y,1,1,'#ffffff66')}
@@ -316,7 +316,7 @@ function draw(){cx.clearRect(0,0,WW*SC,WH*SC);{const i=IMG.bg;if(ok(i)){const cw
   const bob=e.fly?Math.round(Math.sin(t*8+e.ph)*1.5):Math.round(Math.abs(Math.sin(t*6+e.ph))*-1),lx=e.lunge>0?-2:0;
   cx.fillStyle='#0005';cx.fillRect((e.x+1)*SC,(efy(e)-1)*SC,(e.w-2)*SC,2*SC);
   if(e.elite){cx.globalAlpha=.35+.15*Math.sin(t*6);cx.fillStyle=e.dt>0?'#ffd23f':'#ff3d3d';cx.beginPath();cx.ellipse((e.x+e.w/2)*SC,(e.y+e.h*.6)*SC,e.w*.7*SC,e.h*.55*SC,0,0,7);cx.fill();cx.globalAlpha=1}
-  dimg(ET[e.type].img||e.type,e.x+lx,e.y+bob-(e.fly?8:0),e.w,e.h,fl||ET[e.type].f||MAPS[g.map].ef);if(run&&e.burn>0&&Math.random()<.5)g.parts.push({x:e.x+rnd(0,e.w),y:e.y+rnd(0,e.h/2),vx:0,vy:-16,l:.3,c:'#ff9a3d'});
+  dimg(EK(e.type,g.map),e.x+lx,e.y+bob-(e.fly?8:0),e.w,e.h,fl||ET[e.type].f);if(run&&e.burn>0&&Math.random()<.5)g.parts.push({x:e.x+rnd(0,e.w),y:e.y+rnd(0,e.h/2),vx:0,vy:-16,l:.3,c:'#ff9a3d'});
   if(e.stun>0)for(let i=0;i<3;i++)px(e.x+e.w/2+Math.cos(t*8+i*2)*4,e.y-3+Math.sin(t*8+i*2),1,1,'#ffd23f');
   if(e.hp<e.max){px(e.x,e.y-4,e.w,1,'#0009');px(e.x,e.y-4,e.w*e.hp/e.max,1,e.boss?'#c04bff':'#ff4d6d')}};
  const list=[...units().map(u=>({y:(dr&&g.drag.u===u?g.drag.y:u.y),f:()=>drawU(u)})),...g.en.map(e=>({y:efy(e),f:()=>drawE(e)}))].sort((a,b)=>a.y-b.y);list.forEach(o=>o.f());
