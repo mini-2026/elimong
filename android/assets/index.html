@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="theme-color" content="#141022">
-<meta name="app-version" content="2.6">
+<meta name="app-version" content="2.7">
 <title>엘리몽</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/dF.png">
@@ -15,7 +15,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #app{height:100%;display:flex;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #field{flex:1;display:flex;flex-direction:column;min-width:0}
-#side{overflow-y:auto;width:clamp(190px,26vw,260px);display:flex;flex-direction:column;padding:8px 10px 8px;gap:6px;background:#191329;border-left:3px solid #000}
+#side{overflow-y:auto;width:clamp(150px,19vw,200px);display:flex;flex-direction:column;padding:8px 10px 8px;gap:6px;background:#191329;border-left:3px solid #000}
 .btn{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer;min-height:44px;font-family:inherit}
 .btn.main{background:var(--gold);color:#1a1400;border:0;font-weight:700}.wide{width:100%;margin-top:8px}.btn:disabled{opacity:.4}
 #hud{display:flex;align-items:center;gap:8px;padding:6px 10px}
@@ -26,7 +26,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 #help{font-size:12px;color:var(--sub);line-height:1.5}
 #info{font-size:12px;min-height:30px;font-weight:700;line-height:1.35}#info small{color:var(--sub);font-weight:400}
 #bottom{display:flex;flex-direction:column;gap:8px;margin-top:auto}
-#tray{position:relative;height:130px;border-radius:12px;background:radial-gradient(#2c5a3a,#1b3a26);border:3px solid #3a2a1a;box-shadow:inset 0 0 12px #0008;perspective:400px;cursor:pointer;overflow:hidden}
+#tray{position:relative;height:112px;border-radius:12px;background:radial-gradient(#2c5a3a,#1b3a26);border:3px solid #3a2a1a;box-shadow:inset 0 0 12px #0008;perspective:400px;cursor:pointer;overflow:hidden}
 #tray.off{filter:grayscale(.7) brightness(.7);cursor:default}
 #dw{position:absolute;left:50%;top:60%;width:48px;height:48px;margin:-30px 0 0 -24px}
 #dw.go{animation:toss 1s cubic-bezier(.2,.7,.3,1)}
@@ -76,6 +76,32 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
  body.port #app{flex-direction:column}body.port #side{width:auto;border-left:0;border-top:3px solid #000}body.port #cv{flex:none;height:38vh}body.port #field{flex:none}body.port #side{padding-bottom:34px}}
 @media (max-height:380px){.hd+p{display:none}#tray{height:96px}#go{min-height:46px}#help{font-size:11px;line-height:1.35}}
 @media (max-height:440px){.sheet .card{padding:5px 10px}.sheet p{font-size:13px;line-height:1.4}.nd{width:44px;height:44px;font-size:20px}.ln{height:7px}.tree{padding:6px 8px}.root{padding:2px;margin:0 10% 4px}.col>b{margin-bottom:3px}}
+
+/* 보상 카드: 작게 */
+.sheet.cmp{width:min(76vw,430px);padding:10px 12px 12px}.sheet.cmp h2{font-size:16px}.sheet.cmp p{font-size:12px;margin:0 0 8px}
+.rc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.rc .card{flex-direction:column;text-align:center;justify-content:center;padding:10px 6px;gap:4px;font-size:13px;font-weight:700;border-radius:12px;min-height:88px}
+.rc .card:active{border-color:var(--gold);background:#3a2f5c}.rc .ri{font-size:24px;line-height:1}.rc .ri .ic{height:26px}
+/* 해금 화면 */
+.sheet.ush{width:min(96vw,780px);padding:10px 12px;background:radial-gradient(120% 90% at 30% 0%,#2a2150,#17112a 70%)}
+.uh{display:flex;align-items:center;gap:8px;margin:0 44px 8px 0}.uh h2{margin:0;font-size:18px;white-space:nowrap}
+.gp{background:#0e3a4a;color:#bff0ff;border:1px solid #2f8fb0;border-radius:99px;padding:3px 10px;font-weight:800;font-size:14px;white-space:nowrap}
+.up{flex:1;height:8px;border-radius:99px;background:#0006;overflow:hidden;min-width:40px}.up i{display:block;height:100%;background:linear-gradient(90deg,#4fd6a6,#F5B400,#b48aff)}.uh small{color:var(--sub);font-size:12px}
+.ub{display:flex;gap:10px;align-items:stretch}.lanes{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;min-width:0}
+.lane{display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#1b1530),#1b153088);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:12px;padding:6px 2px 8px}
+.lane>b{font-size:12px;color:var(--c);text-align:center;line-height:1.2;margin-bottom:6px;min-height:28px;display:flex;flex-direction:column;justify-content:center}.lane em{font-style:normal;font-size:10px;color:var(--sub);font-weight:600}
+.lk{display:block;width:3px;height:9px;background:#3a3156;border-radius:2px}.lk.on{background:var(--c);box-shadow:0 0 6px var(--c)}
+.rn{position:relative;width:44px;height:52px;padding:0;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-family:inherit;color:var(--txt)}
+.rn .gm{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;background:#241c3a;border:2px solid #3a3156;transition:box-shadow .2s}
+.rn .gm .ic{height:22px}.rn .tg{font-size:10px;font-weight:800;color:var(--sub);margin-top:2px;white-space:nowrap}
+.rn.own .gm{border-color:var(--c);background:color-mix(in srgb,var(--c) 35%,#241c3a);box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent)}.rn.own .tg{color:var(--c)}
+.rn.open .gm{border-color:var(--gold);animation:pulse2 1.6s infinite}.rn.open .tg{color:var(--gold)}
+.rn.poor .gm{border-color:color-mix(in srgb,var(--c) 60%,#3a3156);border-style:dashed}.rn.lock,.rn.cond{opacity:.4}
+.rn.sel .gm{outline:2px solid #fff;outline-offset:2px}.rn.got .gm{animation:shine 1s ease-out}
+@keyframes pulse2{50%{box-shadow:0 0 12px #F5B400}}@keyframes shine{0%{box-shadow:0 0 0 0 #fff}100%{box-shadow:0 0 0 14px #fff0}}
+.dp{width:190px;flex:none;display:flex;flex-direction:column;gap:8px}#nd{flex:1;background:#0f0b1d;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px}
+#nd p{font-size:13px;margin:6px 0 8px}#nd .btn{width:100%;margin-top:0}.dh{display:flex;gap:8px;align-items:center}.dh>span{width:42px;height:42px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;background:color-mix(in srgb,var(--c) 30%,#241c3a);border:2px solid var(--c)}
+.dh small{display:block;color:var(--c);font-size:11px;font-weight:700}.dh b{font-size:15px}
+.dp>.btn{width:100%;margin-top:0}
 </style></head><body>
 <div id="app">
 <div id="field"><div id="hud"><span class="chip" id="stg">1/10</span><span class="chip" id="coin">💰 0</span><span class="chip" id="cnt">소환수 0/12</span><span style="flex:1"></span><button class="btn" id="snd" style="min-height:34px;padding:4px 10px;margin-right:6px">🔊 소리 켬</button><button class="btn" id="spd" style="min-height:34px;padding:4px 10px;margin-right:6px">⏩ 1배속</button><button class="btn" id="pause" style="min-height:34px;padding:4px 10px">일시정지</button></div>
