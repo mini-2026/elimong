@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="theme-color" content="#141022">
-<meta name="app-version" content="1.0">
+<meta name="app-version" content="1.1">
 <title>엘리몽</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/dF.png">
@@ -11,17 +11,19 @@
 /* VOICE 도트 판타지, 경쾌 / IDEA 원소 소환진과 주사위 / PICTURE 가로 도트 전장 / COLOUR 밤 남색+원소 4색+금 / LAYOUT 왼쪽 전장, 오른쪽 진영판·주사위 */
 :root{--bg:#141022;--panel:#201a33;--line:#3a3156;--txt:#f3efe6;--sub:#aaa3c4;--gold:#F5B400}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;user-select:none;overflow:hidden}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;user-select:none;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #app{height:100%;display:flex;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #field{flex:1;display:flex;flex-direction:column;min-width:0}
 #side{overflow-y:auto;width:clamp(190px,26vw,260px);display:flex;flex-direction:column;padding:8px 10px 8px;gap:6px;background:#191329;border-left:3px solid #000}
 .btn{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer;min-height:44px;font-family:inherit}
-.btn.main{background:var(--gold);color:#1a1400;border:0;font-weight:700}.wide{width:100%;margin-top:10px}.btn:disabled{opacity:.4}
+.btn.main{background:var(--gold);color:#1a1400;border:0;font-weight:700}.wide{width:100%;margin-top:8px}.btn:disabled{opacity:.4}
 #hud{display:flex;align-items:center;gap:8px;padding:6px 10px}
 .chip{font-size:13px;font-weight:700;background:#0006;border-radius:6px;padding:4px 8px;white-space:nowrap}
 .bar{height:12px;background:#0008;border:2px solid #000;flex:1;min-width:60px}.bar i{display:block;height:100%;width:0;background:#c04bff}
 #cv{flex:1;width:100%;min-height:0;display:block;image-rendering:pixelated;touch-action:none}
+#side>*{flex-shrink:0}
+#help{font-size:12px;color:var(--sub);line-height:1.5}
 #info{font-size:12px;min-height:30px;font-weight:700;line-height:1.35}#info small{color:var(--sub);font-weight:400}
 #bottom{display:flex;flex-direction:column;gap:8px;margin-top:auto}
 #tray{position:relative;height:130px;border-radius:12px;background:radial-gradient(#2c5a3a,#1b3a26);border:3px solid #3a2a1a;box-shadow:inset 0 0 12px #0008;perspective:400px;cursor:pointer;overflow:hidden}
@@ -38,10 +40,10 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 #go{min-height:52px;font-size:16px}
 #banner{position:fixed;left:32%;top:24%;transform:translate(-50%,-8px);font-size:20px;font-weight:800;opacity:0;transition:.3s;pointer-events:none;text-shadow:2px 2px 0 #000;text-align:center;white-space:nowrap;z-index:5}
 #banner.on{opacity:1;transform:translate(-50%,0)}
-#ver{position:fixed;left:calc(6px + env(safe-area-inset-left));bottom:2px;font-size:12px;color:var(--sub);background:none;border:0;padding:8px;z-index:8;cursor:pointer}
+#ver{position:fixed;left:calc(6px + env(safe-area-inset-left));bottom:2px;font-size:12px;color:var(--sub);background:none;border:0;padding:8px;z-index:10;cursor:pointer}
 #ov{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:9}#ov[hidden]{display:none}
-.sheet{background:var(--panel);width:min(94vw,640px);border-radius:16px;border:3px solid var(--line);padding:18px 16px 20px;max-height:92vh;overflow:auto}
-.sheet h2{margin:0 0 4px;font-size:20px}.sheet p{margin:4px 0 10px;color:var(--sub);font-size:14px;line-height:1.5}
+.sheet{background:var(--panel);width:min(94vw,640px);border-radius:16px;border:3px solid var(--line);padding:12px 14px 14px;max-height:94vh;overflow:auto}
+.sheet h2{margin:0 0 2px;font-size:19px}.sheet p{margin:2px 0 8px;color:var(--sub);font-size:14px;line-height:1.5}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .card{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#2a2242;border:2px solid var(--line);border-radius:10px;padding:10px;color:var(--txt);font-size:15px;cursor:pointer;font-family:inherit}
 .card canvas{flex:none;image-rendering:pixelated}.card small{display:block;color:var(--sub);margin-top:3px;font-size:12px;line-height:1.4}
@@ -50,7 +52,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 .tree{background:#171128;border-radius:12px;padding:10px;margin:6px 0}.root{text-align:center;font-weight:800;padding:6px;border-bottom:2px solid #3a3156;margin:0 10% 8px}
 .cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.col{display:flex;flex-direction:column;align-items:center;font-size:13px;gap:0}.col>b{margin-bottom:6px}
 .nd{width:52px;height:52px;border-radius:50%;border:3px solid #3a3156;background:#241c3a;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.nd.own{border-color:var(--c);background:color-mix(in srgb,var(--c) 30%,#241c3a);box-shadow:0 0 10px var(--c)}.nd.open{border-color:var(--c);animation:pulse 1.4s infinite}.nd.lock,.nd.cond{opacity:.45}.nd.sel{outline:3px solid #fff;outline-offset:2px}
+.nd.own{border-color:var(--c);background:color-mix(in srgb,var(--c) 30%,#241c3a);box-shadow:0 0 10px var(--c)}.nd.open{border-color:var(--c);animation:pulse 1.4s infinite}.nd.lock,.nd.cond{opacity:.45}.nd.poor{border-color:var(--c);opacity:.75}.nd.sel{outline:3px solid #fff;outline-offset:2px}
 @keyframes pulse{50%{box-shadow:0 0 12px var(--c)}}.ln{display:block;width:3px;height:12px;background:#3a3156}
 .ic{height:1.25em;width:auto;vertical-align:-.28em}
 #ver.new{color:#F5B400;font-weight:700}
@@ -71,13 +73,15 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 #rot b{font-size:20px}#rot .ph{width:60px;height:100px;border:4px solid var(--txt);border-radius:12px;animation:rt 2s infinite}
 @keyframes rt{50%{transform:rotate(-90deg)}}
 @media (orientation:portrait){body:not(.port) #rot{display:flex}
- body.port #app{flex-direction:column}body.port #side{width:auto;border-left:0;border-top:3px solid #000}body.port #cv{flex:none;height:38vh}}
+ body.port #app{flex-direction:column}body.port #side{width:auto;border-left:0;border-top:3px solid #000}body.port #cv{flex:none;height:38vh}body.port #field{flex:none}body.port #side{padding-bottom:34px}}
+@media (max-height:380px){#tray{height:96px}#go{min-height:46px}#help{font-size:11px;line-height:1.35}}
+@media (max-height:440px){.sheet .card{padding:5px 10px}.sheet p{font-size:13px;line-height:1.4}.nd{width:44px;height:44px;font-size:20px}.ln{height:7px}.tree{padding:6px 8px}.root{padding:2px;margin:0 10% 4px}.col>b{margin-bottom:3px}}
 </style></head><body>
 <div id="app">
-<div id="field"><div id="hud"><span class="chip" id="stg">스테이지 1/10</span><span class="chip" id="coin">💰 0</span><span class="chip" id="cnt">소환수 0/20</span><span style="flex:1"></span><button class="btn" id="pause" style="min-height:34px;padding:4px 10px">일시정지</button></div>
+<div id="field"><div id="hud"><span class="chip" id="stg">스테이지 1/10</span><span class="chip" id="coin">💰 0</span><span class="chip" id="cnt">소환수 0/12</span><span style="flex:1"></span><button class="btn" id="pause" style="min-height:34px;padding:4px 10px">일시정지</button></div>
 <canvas id="cv"></canvas></div>
 <div id="side"><div id="info"></div>
-<div id="help" style="font-size:12px;color:var(--sub);line-height:1.5">· 전장의 소환수를 끌어서 원하는 곳에 놓아요<br>· 같은 소환수 3마리를 모아 하나를 다른 하나 위에 놓으면 진화해요<br>· 누르면 공격 사거리가 보여요<br>· 적은 가까운 소환수에게 달려들어요<br>· 소환수가 모두 쓰러지면 끝나요</div>
+<div id="help">· 전장의 소환수를 끌어서 원하는 곳에 놓아요<br>· 같은 소환수 3마리를 모아 하나를 다른 하나 위에 놓으면 진화해요<br>· 누르면 공격 사거리가 보여요<br>· 적은 가까운 소환수에게 달려들어요<br>· 소환수가 모두 쓰러지면 끝나요</div>
 <div id="bottom"><div id="tray"><div id="hint">주사위를 눌러 굴려요</div><div id="dw"><div id="cube"></div></div><div id="cost"></div></div><button class="btn" id="shopb" style="display:none;min-height:44px"><img src="img/iShop.png" class="ic" alt=""> 상점</button><button class="btn main" id="go">▶ 시작</button></div></div>
 </div>
 <div id="rot"><div class="ph"></div><b>휴대폰을 가로로 돌려 주세요</b><button class="btn" id="port">세로로 그냥 할게요</button></div>
