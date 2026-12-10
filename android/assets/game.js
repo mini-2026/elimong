@@ -44,7 +44,7 @@ function icon(name,pal,px){const i=document.createElement('img'),h=HU[name]?HIMG
 
 let WW=140,WH=100,GY=86,SC=3,TOP=10;
 const cv=$('cv'),cx=cv.getContext('2d');let bg=null;
-function fitDice(){const t=$('tray');if(t)t.style.setProperty('--d',Math.max(48,Math.min(t.clientWidth,t.clientHeight)-12)+'px')}
+function fitDice(){const t=$('tray');if(t)t.style.setProperty('--d',Math.max(48,Math.min(t.clientWidth,t.clientHeight)*.72)+'px')}
 function resize(){fitDice();const d=Math.min(2,devicePixelRatio||1);cv.width=1;cv.height=1;const w=cv.clientWidth,h=cv.clientHeight||200;
  SC=w/WW;WH=Math.max(70,Math.floor(h/SC));GY=WH-2;TOP=Math.round(WH*.17);cv.width=w*d;cv.height=WH*SC*d;cx.setTransform(d,0,0,d,0,0);cx.imageSmoothingEnabled=false;
 {const v=$('ver');ZX=v?Math.max(8,Math.ceil((v.getBoundingClientRect().right-cv.getBoundingClientRect().left)/SC)+2):8}makeBg();if(G){const z=zone();for(const u of G.units){u.x=Math.max(z.x0,Math.min(z.x1,u.x));u.y=Math.max(z.y0,Math.min(z.y1,u.y))}for(const e of G.en)e.y=Math.max(TOP,Math.min(WH-e.h-1,e.y))}}
@@ -259,7 +259,7 @@ function end(win,quit){if(G.over)return;achCheck();G.over=true;clearRun();const 
 const HC={};function hs(id,k,v){if(HC[id+k]===v)return;HC[id+k]=v;const el=$(id);if(k==='h')el.innerHTML=v;else if(k==='t')el.textContent=v;else if(k==='d')el.style.display=v;else if(k==='x')el.disabled=v;else el.classList.toggle(k,v)}
 function hud(){if(!G)return;const g=G;saveRun();hs('stg','h',`${MAPS[g.map].e} ${g.stage}/${LAST} `+g.els.map(e=>ICO('e'+e)).join(''));hs('coin','h',ICO('iCoin')+' '+g.coins);hs('cnt','t',`소환수 ${g.units.length}/${maxU()}`);
  const can=g.coins>=cost()&&!g.rolling&&empty();hs('tray','off',!can);hs('cost','t',g.rolling?'굴러가는 중…':cost()?`소환 💰${cost()}`:'첫 소환 무료');hs('hint','t',!empty()?'소환수가 꽉 찼어요':g.coins<cost()?'코인이 모자라요':'주사위를 눌러 굴려요');
- hs('help','d',g.stage>1||g.state!=='ready'?'none':'block');hs('go','x',g.state!=='ready');hs('shopb','d',has('shop')&&g.state==='ready'&&g.stage>1?'block':'none');hs('go','t',g.state==='ready'?`▶ ${g.stage}라운드`:'전투 중');
+ if(g.stage===1&&g.state!=='ready')try{localStorage.setItem('ea_help','1')}catch(e){}let hseen=0;try{hseen=localStorage.getItem('ea_help')==='1'}catch(e){}hs('help','d',hseen||g.stage>1||g.state!=='ready'?'none':'block');hs('go','x',g.state!=='ready');hs('shopb','d',has('shop')&&g.state==='ready'&&g.stage>1?'block':'none');hs('go','t',g.state==='ready'?`▶ ${g.stage}라운드`:'전투 중');
  const a=$('awb');if(a)a.disabled=g.coins<AWC;const ih=$('ihp');if(ih&&g.sel)ih.textContent=Math.max(0,Math.ceil(g.sel.hp))}
 $('shopb').onclick=shopIn;$('go').onclick=()=>{if(G&&G.state==='ready'&&!G.paused&&!G.cp){if(!units().length)return info('<small>소환수가 없어요. 먼저 소환해요</small>');nextStage()}};
 function wpos(e){const R=cv.getBoundingClientRect();return{x:(e.clientX-R.left)/SC,y:(e.clientY-R.top)/SC}}
