@@ -1,0 +1,8 @@
+{
+ "name": "엘리몽",
+ "short_name": "엘리몽",
+ "description": "주사위로 정령을 소환하는 가로 화면 게임",
+ "background_color": "#141022",
+ "theme_color": "#141022",
+ "orientation": "landscape"
+}
