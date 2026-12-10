@@ -14,6 +14,9 @@ ap.add_argument('--tiers', default='zero,mid,all')
 ap.add_argument('--cardpol', default='smart')  # smart | random
 ap.add_argument('--hid', type=int, default=1)  # 1=숨은 소환수 적극 합체, 0=안 함
 ap.add_argument('--duel', type=int, default=0)  # 1=소환수 단독 성능 측정
+ap.add_argument('--ds', type=int, default=7)  # duel 라운드 (높을수록 DPS 차이가 잘 보임)
+ap.add_argument('--place', default='smart')  # smart=진형 | random=아무렇게나
+ap.add_argument('--seed', type=int, default=0)  # 0이 아니면 Math.random 고정(전후 비교용)
 ap.add_argument('--out', default='/tmp/res.json')
 A = ap.parse_args()
 
@@ -32,6 +35,8 @@ function posUnit(u,i,n){const z=zone();if(u.el==='E'){u.x=R(z.x1-8,z.x1);}else{u
 function arrange(){const z=zone(),us=G.units,me=us.filter(u=>u.el==='E'),rg=us.filter(u=>u.el!=='E').sort((a,b)=>b.max-a.max);
  const rows=6,h=(z.y1-z.y0);me.forEach((u,i)=>{u.x=z.x1-(Math.floor(i/rows))*7;u.y=z.y0+((i%rows)+.5)*h/rows});
  const fx=me.length?z.x1-16:z.x1;rg.forEach((u,i)=>{u.x=fx-Math.floor(i/rows)*9;u.y=z.y0+((i%rows)+.5)*h/rows});}
+// deep: 흙(근접)은 맨 앞, 원거리는 사거리 끝(앞줄에서 50px 뒤)에 넓게
+function deep(){const z=zone(),me=G.units.filter(u=>u.el==='E'),rg=G.units.filter(u=>u.el!=='E'),h=z.y1-z.y0;me.forEach((u,i)=>{u.x=z.x1-Math.floor(i/6)*7;u.y=z.y0+((i%6)+.5)*h/6});const bx=Math.max(z.x0,z.x1-50);rg.forEach((u,i)=>{u.x=bx+Math.floor(i/8)*8;u.y=z.y0+((i%8)+.5)*h/8})}
 function doMerges(st){let any=true,c=0;while(any&&c<40){any=false;c++;
  // 3마리 진화: 높은 별 먼저
  for(const s of [2,1]){for(const el of 'FWAE'){const g=G.units.filter(u=>!u.hid&&u.el===el&&u.st===s);if(g.length>=3){if(merge(g[0],g[1])){any=true;posUnit(G.units[G.units.length-1]);break}}}if(any)break}
@@ -44,7 +49,7 @@ function doMerges(st){let any=true,c=0;while(any&&c<40){any=false;c++;
    const ca=t2.filter(u=>u.el===a.el).length,cb=t2.filter(u=>u.el===b.el).length;if(ca>=3||cb>=3)continue;
    const k=hidKind(a,b);if(k&&canMerge(a,b)){if(merge(a,b)){st.hid[k]=(st.hid[k]||0)+1;posUnit(G.units[G.units.length-1]);any=true;break outer}}}
 }}
-function rollOnce(st){if(!(G.coins>=cost()&&empty()))return false;const before=G.coins;roll();if(G.rolling){/*sync 패치 안됨*/}st.rolls++;st.spent+=Math.max(0,before-G.coins);const u=G.units[G.units.length-1];if(u&&!u._p){u._p=1;posUnit(u)}return true}
+function rollOnce(st){if(!(G.coins>=cost()&&empty()))return false;const before=G.coins;roll();if(G.rolling){/*sync 패치 안됨*/}st.rolls++;st.spent+=Math.max(0,before-G.coins);const u=G.units[G.units.length-1];if(u)st.seq+=(u.hid?'h':u.el);if(u&&!u._p){u._p=1;posUnit(u)}return true}
 function awaken(st){if(!has('awk'))return;for(const u of G.units){if(u.st===3&&!u.hid&&!u.aw&&G.coins>=AWC+5){G.sel=u;showInfo(u);const b=document.getElementById('awb');if(b){b.click();st.awk++;st.spent+=AWC}}}}
 const PRI=['st','fe','atk','cap','fr','mp','tk','mg','gem'];
 function shopBuy(st){if(!has('shop')||G.stage<2||G.state!=='ready')return;shopIn();for(const id of PRI){const i=G.stock.findIndex(it=>it.id===id&&!it.sold);if(i<0)continue;const it=G.stock[i];if(G.coins<it.p+5)continue;if((id==='tk'||id==='st')&&!empty())continue;
@@ -59,12 +64,12 @@ function cardScore(t,pol){if(pol==='random')return Math.random();const els={};G.
  return s+Math.random()*.8}
 function pickCard(st,pol){cards();const bs=[...document.querySelectorAll('[data-c]')];let best=null,bv=-1;for(const b of bs){const t=b.innerText.replace(/\s+/g,' ').trim(),v=cardScore(t,pol);if(v>bv){bv=v;best=[b,t]}}
  if(best){st.cards.push(best[1].replace(/^\S+\s/,''));best[0].click()}}
-let __HID=1;function play(o){__HID=o.hid;window.__SYNC=1;window.__NOHUD=1;setMeta(o.ids);META.sel={map:o.map,L:o.L};start('normal');const g=G,st={map:o.map,L:o.L,tier:o.tier,rolls:0,spent:0,awk:0,hid:{},shop:{},cards:[],stages:[],els:g.els.join('')};
+let __HID=1;function play(o){__HID=o.hid;window.__SYNC=1;window.__NOHUD=1;setMeta(o.ids);META.sel={map:o.map,L:o.L};start('normal');const g=G,st={seq:'',place:o.place,map:o.map,L:o.L,tier:o.tier,rolls:0,spent:0,awk:0,hid:{},shop:{},cards:[],stages:[],els:g.els.join('')};
  const DT=.05;let guard=0;
  while(!g.over&&g.state!=='win'&&guard++<200){
   // 정비 시간
   if(g.cp)pickCard(st,o.cardpol);
-  const c0=g.coins;awaken(st);shopBuy(st);for(let k=0;k<40;k++){doMerges(st);if(!rollOnce(st))break}doMerges(st);arrange();
+  const c0=g.coins;awaken(st);shopBuy(st);for(let k=0;k<40;k++){doMerges(st);if(!rollOnce(st))break}doMerges(st);if(o.place==='smart')arrange();else if(o.place==='deep')deep();
   const S=g.stage,boss=S%10===0,elite=!boss&&S>=5&&S%5===0||(!boss&&S>=5);
   const rec={s:S,coinsReady:c0,coinsGo:g.coins,units:g.units.length,stars:g.units.reduce((a,u)=>a+(u.hid?6:[1,3,9][u.st-1]),0),t:0,lost:0};
   const n0=g.units.length;nextStage();let t=0,rt=0,mid=0;
@@ -79,7 +84,9 @@ let __HID=1;function play(o){__HID=o.hid;window.__SYNC=1;window.__NOHUD=1;setMet
 function duel(o){window.__SYNC=1;window.__NOHUD=1;setMeta(o.ids||[]);META.sel={map:o.map,L:30};start('normal');const g=G;g.stage=o.S;g.units=[];
  for(let i=0;i<(o.n||3);i++){const k=o.k,u=k.length===2?mkUnit(k[0],+k[1],undefined,false,!!o.aw):mkUnit(null,3,k);if(o.inv){u.max=u.hp=1e9}g.units.push(u)}arrange();
  nextStage();let t=0;while(g.state==='play'&&!g.over&&t<300){step(.05);t+=.05}const r={k:o.k,S:o.S,t:Math.round(t),win:g.state!=='play'&&!g.over,alive:g.units.length};g.over=true;return r}
-return{play,setMeta,duel};})();
+// state: 상태를 한 줄 글자로 · ev: 게임 안 변수 직접 다루기(테스트 페이지는 bypass_csp=True 필요)
+function state(){const g=G;return g?`R${g.stage} ${g.state} c${g.coins} u${g.units.length} e${(g.en||[]).filter(e=>e.hp>0).length}`:'none'}
+return{play,setMeta,duel,state,ev:s=>eval(s)};})();
 """
 
 def patched_js(src):
@@ -114,6 +121,8 @@ def main():
         b = p.chromium.launch()
         pg = b.new_page(viewport={'width': 900, 'height': 420})
         pg.add_init_script('window.__NOLOOP=1;try{localStorage.clear()}catch(e){}')
+        if A.seed:  # 시드 고정: 같은 시드면 같은 운
+            pg.add_init_script('(()=>{let a=%d>>>0;Math.random=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})()' % A.seed)
         pg.route('**/game.js', lambda r: r.fulfill(status=200, content_type='application/javascript', body=js))
         pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))
         pg.on('console', lambda m: m.type == 'error' and errs.append('console: ' + m.text))
@@ -124,7 +133,7 @@ def main():
             out = []
             for k in ks:
                 for inv in (1, 0):
-                    rr = [pg.evaluate('o=>__T.duel(o)', {'k': k, 'S': 7, 'map': 'forest', 'inv': inv}) for _ in range(6)]
+                    rr = [pg.evaluate('o=>__T.duel(o)', {'k': k, 'S': A.ds, 'map': 'forest', 'inv': inv}) for _ in range(6)]
                     out.append((k, inv, sum(x['t'] for x in rr)/6, sum(x['win'] for x in rr)/6))
             for k, inv, t, w in out:
                 print(k, '무적-처치시간' if inv else '실전-승률', round(t), round(w, 2))
@@ -136,7 +145,7 @@ def main():
         t0 = time.time()
         for i, (tier, m, L) in enumerate(jobs):
             try:
-                r = pg.evaluate('o=>__T.play(o)', {'ids': TIERS[tier], 'map': m, 'L': L, 'tier': tier, 'cardpol': A.cardpol, 'hid': A.hid})
+                r = pg.evaluate('o=>__T.play(o)', {'ids': TIERS[tier], 'map': m, 'L': L, 'tier': tier, 'cardpol': A.cardpol, 'hid': A.hid, 'place': A.place})
                 res.append(r)
             except Exception as e:
                 errs.append(f'bot {tier}/{m}/{L}: {e}'[:300])
