@@ -48,7 +48,7 @@ const MAPS={forest:{hp:1,n:'숲',e:'🌲',bf:null,ef:null,boss:'boss',elite:'eli
  lava:{hp:1.5,n:'화산',e:'🌋',bf:'sepia(.7) hue-rotate(-25deg) saturate(2.2) brightness(.75)',ef:'hue-rotate(-40deg) saturate(1.6)',boss:'bossL',elite:'eliteL',d:'보스가 불비를 내리고, 엘리트에게 맞으면 화상',need:'ice'}};
 const MAPK=['forest','ice','lava'],MODES=[10,20,30];
 const ET={slime:{hp:30,spd:9,dmg:5,col:'#8a5cc8',coin:2},bat:{hp:20,spd:15,dmg:4,col:'#3f9a9a',fly:1,coin:2},skel:{hp:55,spd:8,dmg:8,col:'#e8e2cf',coin:3},golem:{hp:160,spd:5,dmg:15,col:'#8a6a50',coin:6},boss:{hp:1300,spd:3.5,dmg:25,col:'#7a2fc0',s:2,coin:30},elite:{hp:350,spd:6,dmg:14,col:'#ff5d5d',coin:15,img:'golem',f:'hue-rotate(320deg) saturate(1.8)'},
- bossI:{hp:1300,spd:3.5,dmg:25,col:'#8fd8ff',s:2,coin:30,img:'boss',f:'hue-rotate(170deg) saturate(1.4) brightness(1.25)',bn:'서리 거인'},bossL:{hp:1300,spd:3.5,dmg:25,col:'#ff7a3d',s:2,coin:30,img:'boss',f:'hue-rotate(300deg) saturate(2.2)',bn:'화염 군주'},
+ bossI:{hp:1300,spd:3.5,dmg:25,col:'#8fd8ff',s:2,coin:30,img:'boss',f:'hue-rotate(170deg) saturate(1.4) brightness(1.25)',bn:'서리 거인'},bossL:{hp:1300,spd:3.5,dmg:25,col:'#ff7a3d',s:2,coin:30,img:'boss',f:'hue-rotate(300deg) saturate(2.2)',bn:'용암 거인'},
  eliteI:{hp:350,spd:6,dmg:14,col:'#8fd8ff',coin:15,img:'golem',f:'hue-rotate(180deg) saturate(1.3) brightness(1.3)',ice:1},eliteL:{hp:350,spd:6,dmg:14,col:'#ff7a3d',coin:15,img:'golem',f:'hue-rotate(330deg) saturate(2.4) brightness(1.1)',lava:1}};ET.boss.bn='슬라임 왕';
 let FACES=['F','W','A','E','star','coin'];const FE={F:'🔥',W:'💧',A:'🌪️',E:'🪨',star:'⭐',coin:'💰'},FCOL={F:'#ff8a5d',W:'#6dbdff',A:'#7fe6c0',E:'#d9a46a',star:'#fff3a0',coin:'#ffe066'};
 const ROT=[[0,0],[0,180],[0,-90],[0,90],[-90,0],[90,0]];
