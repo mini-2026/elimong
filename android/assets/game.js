@@ -32,7 +32,7 @@ const ROT=[[0,0],[0,180],[0,-90],[0,90],[-90,0],[90,0]];
 // 도트 캐시: 테두리 + 명암
 const shift=(h,f)=>{const n=parseInt(h.slice(1,7),16);const ch=v=>Math.max(0,Math.min(255,Math.round(f>0?v+(255-v)*f:v*(1+f)))).toString(16).padStart(2,'0');return'#'+ch(n>>16)+ch(n>>8&255)+ch(n&255)};
 
-const IMG={};['F1','F2','F3','W1','W2','W3','A1','A2','A3','E1','E2','E3','sun','moon','dark','light','slime','bat','skel','golem','boss','bg','magma','storm','sand','bossI','bossL','elite','eliteI','eliteL','slimeI','batI','skelI','golemI','slimeL','batL','skelL','golemL','bgI','bgL','tShield','tSplit','tHeal','tDash',...[...'FWAE'].flatMap(e=>[e+'1k1',e+'2k1',e+'3k1',e+'1k2',e+'2k2'])].forEach(k=>{const i=new Image();i.src='img/'+k+(/^bg/.test(k)?'.webp':'.png');IMG[k]=i});
+const IMG={};['F1','F2','F3','W1','W2','W3','A1','A2','A3','E1','E2','E3','sun','moon','dark','light','slime','bat','skel','golem','boss','bg','magma','storm','sand','bossI','bossL','elite','eliteI','eliteL','slimeI','batI','skelI','golemI','slimeL','batL','skelL','golemL','bgI','bgL','tShield','tSplit','tHeal','tDash',...[...'FWAE'].flatMap(e=>[e+'1k1',e+'2k1',e+'3k1',e+'1k2',e+'2k2',e+'3k2'])].forEach(k=>{const i=new Image();i.src='img/'+k+(/^bg/.test(k)?'.webp':'.png');IMG[k]=i});
 const UH={1:11,2:14,3:17},EH={slime:9,bat:9,skel:12,golem:14,boss:26,elite:20,bossI:26,bossL:26,eliteI:20,eliteL:20};
 const ok=i=>i&&i.complete&&i.naturalWidth;
 function dim(k,h){const i=IMG[k];return ok(i)?[h*i.naturalWidth/i.naturalHeight,h]:[h,h]}
@@ -86,7 +86,7 @@ for(const k in META)if(!['gem','n','clr','clrH','tut','mc','ach','sk','sel','br'
  const k0=META.sk&&typeof META.sk==='object'?META.sk:{},sk={};for(const e of'FWAE')sk[e]=[0,1,2].includes(+k0[e])?+k0[e]:0;sk.sp=k0.sp?1:0;META.sk=sk;
  const s0=META.sel||{};META.sel={map:['forest','ice','lava'].includes(s0.map)?s0.map:'forest',L:[10,20,30].includes(+s0.L)?+s0.L:10}}
 if(RF)try{localStorage.setItem('ea_tree',JSON.stringify(META))}catch(e){}
-const SKINS=[null,'hue-rotate(150deg)','hue-rotate(250deg) saturate(1.3)'],skinF=el=>META.sk&&META.sk[el]?SKINS[META.sk[el]]:null,SKIMG=new Set([...'FWAE'].flatMap(e=>[e+'1k1',e+'2k1',e+'3k1',e+'1k2',e+'2k2'])),skinK=(el,st)=>{const n=META.sk&&META.sk[el],k=el+st+'k'+n;return!n?[el+st,null]:SKIMG.has(k)?[k,null]:[el+st,SKINS[n]]};
+const SKINS=[null,'hue-rotate(150deg)','hue-rotate(250deg) saturate(1.3)'],skinF=el=>META.sk&&META.sk[el]?SKINS[META.sk[el]]:null,SKIMG=new Set([...'FWAE'].flatMap(e=>[e+'1k1',e+'2k1',e+'3k1',e+'1k2',e+'2k2',e+'3k2'])),skinK=(el,st)=>{const n=META.sk&&META.sk[el],k=el+st+'k'+n;return!n?[el+st,null]:SKIMG.has(k)?[k,null]:[el+st,SKINS[n]]};
 const mapOpen=m=>!MAPS[m].need||META.mc[MAPS[m].need]>=10,modeOpen=(m,L)=>L===10||META.mc[m]>=L-10;
 const saveMeta=()=>{try{localStorage.setItem('ea_tree',JSON.stringify(META))}catch(e){}};
 const TREE=[
