@@ -23,6 +23,7 @@ PATS = [
     (r"(const BUILD = ')([0-9.]*)(')", True),                  # 가늠 (저장소에서는 비워 둠)
     (r'(<meta name="app-version" content=")([0-9.]*)(")', True),  # 덤푸
     (r'(window\.APP_INFO=\{[^\n]*?"version": ")([0-9.]*)(")', True),  # 챙김이·Doodle·N빵
+    (r'(src="[\w-]+\.js\?v=)([0-9.]*)(")', True),         # 스크립트 캐시 갱신 (엘리몽)
     (r"(const NOTES = \[\s*\{ v: 'v)([0-9.]*)(')", False),     # 가늠 업데이트 내용 맨 위
 ]
 
