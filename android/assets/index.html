@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="theme-color" content="#141022">
-<meta name="app-version" content="2.18">
+<meta name="app-version" content="2.19">
 <title>엘리몽</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/dF.png">
@@ -78,6 +78,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 @media (max-height:440px){.sheet .card{padding:5px 10px}.sheet p{font-size:13px;line-height:1.4}.nd{width:44px;height:44px;font-size:20px}.ln{height:7px}.tree{padding:6px 8px}.root{padding:2px;margin:0 10% 4px}.col>b{margin-bottom:3px}}
 
 /* 보상 카드: 작게 */
+.ttl{width:100%;height:84px;object-fit:cover;object-position:50% 64%;border-radius:10px;display:block;margin:4px 0 6px;image-rendering:pixelated}.endimg{display:block;height:72px;max-width:100%;margin:0 auto 4px;image-rendering:pixelated}@media (max-height:440px){.ttl{height:52px;margin:2px 0 4px}.endimg{height:56px}}@media (max-height:440px){.ttl.nw{display:none}}
 .sheet.cmp{width:min(76vw,430px);padding:10px 12px 12px}.sheet.cmp h2{font-size:16px}.sheet.cmp p{font-size:12px;margin:0 0 8px}
 .rc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.rc .card{flex-direction:column;text-align:center;justify-content:center;padding:10px 6px;gap:4px;font-size:13px;font-weight:700;border-radius:12px;min-height:88px}
 .rc .card:active{border-color:var(--gold);background:#3a2f5c}.rc .ri{font-size:24px;line-height:1}.rc .ri .ic{height:26px}
@@ -118,7 +119,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 <div id="banner"></div>
 <button id="ver" type="button">v1.0</button>
 <div id="ov" hidden><div class="sheet" id="sheet"></div></div>
-<script src="config.js?v=2.18"></script>
-<script src="app-info.js?v=2.18"></script>
-<script src="game.js?v=2.18"></script>
+<script src="config.js?v=2.19"></script>
+<script src="app-info.js?v=2.19"></script>
+<script src="game.js?v=2.19"></script>
 </body></html>
