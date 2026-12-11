@@ -32,7 +32,7 @@ TIERS = {
 HOOK = r"""
 window.__T=(()=>{
 const R=(a,b)=>a+Math.random()*(b-a);
-function setMeta(ids){META.n={};ids.forEach(i=>META.n[i]=1);META.mc={forest:30,ice:30,lava:30};META.tut=1;}
+function setMeta(ids){META.n={};ids.forEach(i=>META.n[i]=1);META.mc={};MAPK.forEach(k=>META.mc[k]=30);META.tut=1;}
 function posUnit(u,i,n){const z=zone();if(u.el==='E'){u.x=R(z.x1-8,z.x1);}else{u.x=R(z.x1-38,z.x1-14);}u.y=R(z.y0,z.y1);}
 function arrange(){const z=zone(),us=G.units,me=us.filter(u=>u.el==='E'),rg=us.filter(u=>u.el!=='E').sort((a,b)=>b.max-a.max);
  const rows=6,h=(z.y1-z.y0);me.forEach((u,i)=>{u.x=z.x1-(Math.floor(i/rows))*7;u.y=z.y0+((i%rows)+.5)*h/rows});
