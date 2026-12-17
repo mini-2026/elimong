@@ -35,7 +35,7 @@
   }
 
   // 앱 안에서 새 버전 받기 (안드로이드 앱): 받는 중 % → 검사 → 설치 화면. 안 되면 브라우저로 받기
-  function inApp() { return isApp() && typeof window.Bridge.installUpdate === 'function'; }
+  function inApp() { return false; } /* 앱 안 바로 설치는 12/08에 뺐어요(브라우저로 받기만) */
   var UPD = { st: '', n: -1, why: '' }, UPD_KEY = 'elimong-upd-wait', updEl = null;
   var UPD_WHY = {
     net: '인터넷 연결을 확인하고 다시 해 주세요.',
