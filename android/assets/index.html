@@ -84,7 +84,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 .uh{display:flex;align-items:center;gap:8px;margin:0 44px 8px 0}.uh h2{margin:0;font-size:18px;white-space:nowrap}
 .gp{background:#0e3a4a;color:#bff0ff;border:1px solid #2f8fb0;border-radius:99px;padding:3px 10px;font-weight:800;font-size:14px;white-space:nowrap}
 .up{flex:1;height:8px;border-radius:99px;background:#0006;overflow:hidden;min-width:40px}.up i{display:block;height:100%;background:linear-gradient(90deg,#4fd6a6,#F5B400,#b48aff)}.uh small{color:var(--sub);font-size:12px}
-.ub{display:flex;gap:10px;align-items:stretch}.lanes{flex:1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;min-width:0}
+.ub{display:flex;gap:10px;align-items:stretch}.lanes{flex:1;display:grid;grid-template-columns:repeat(12,minmax(40px,1fr));gap:4px;min-width:0;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
 .lane{display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#1b1530),#1b153088);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:12px;padding:6px 2px 8px}
 .lane>b{font-size:12px;color:var(--c);text-align:center;line-height:1.2;margin-bottom:6px;min-height:28px;display:flex;flex-direction:column;justify-content:center}.lane em{font-style:normal;font-size:10px;color:var(--sub);font-weight:600}
 .lk{display:block;width:3px;height:9px;background:#3a3156;border-radius:2px}.lk.on{background:var(--c);box-shadow:0 0 6px var(--c)}
@@ -95,6 +95,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 .rn.open .gm{border-color:var(--gold);animation:pulse2 1.6s infinite}.rn.open .tg{color:var(--gold)}
 .rn.poor .gm{border-color:color-mix(in srgb,var(--c) 60%,#3a3156);border-style:dashed}.rn.lock,.rn.cond{opacity:.4}
 .rn.sel .gm{outline:2px solid #fff;outline-offset:2px}.rn.got .gm{animation:shine 1s ease-out}
+@media (max-width:820px){.ush .dp{width:146px}.ush .lanes{grid-template-columns:repeat(12,minmax(38px,1fr));gap:3px}.ush .ub{gap:7px}.lane>b{font-size:11px}}
 @media (max-height:400px){.rn{height:47px}.lk{height:5px}.lane>b{min-height:24px;margin-bottom:3px}}
 @keyframes pulse2{50%{box-shadow:0 0 12px #F5B400}}@keyframes shine{0%{box-shadow:0 0 0 0 #fff}100%{box-shadow:0 0 0 14px #fff0}}
 .dp{width:190px;flex:none;display:flex;flex-direction:column;gap:8px}#nd{flex:1;background:#0f0b1d;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px}

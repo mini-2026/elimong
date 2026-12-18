@@ -31,6 +31,10 @@ TIERS = {
     'all3': ['A', 'E', 'res', 'sell', 'card', 'shop', 'cap1', 'awk', 'cap2', 'gold1', 'hp1', 'luck', 'rb',
              'c1', 'c2', 's1', 'h_mg', 'h_st', 'h_sd', 'mut', 'rr', 'gd', 'chest', 'up',
              'cv', 'rs', 'cap3', 'int2', 'rl2', 'egg', 'boss', 'dt2'],
+    'all4': ['A', 'E', 'res', 'sell', 'card', 'shop', 'cap1', 'awk', 'cap2', 'gold1', 'hp1', 'luck', 'rb',
+             'c1', 'c2', 's1', 'h_mg', 'h_st', 'h_sd', 'mut', 'rr', 'gd', 'chest', 'up',
+             'cv', 'rs', 'cap3', 'int2', 'rl2', 'egg', 'boss', 'dt2',
+             'rs1', 'rs2', 'rs3', 'rs4', 'ec1', 'ec2', 'ec3', 'ec4', 'st1', 'st2', 'st3', 'st4'],
 }
 
 HOOK = r"""
