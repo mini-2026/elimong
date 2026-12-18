@@ -71,6 +71,7 @@ let __HID=1;function play(o){__HID=o.hid;window.__SYNC=1;window.__NOHUD=1;setMet
  const DT=.05;let guard=0;
  while(!g.over&&g.state!=='win'&&guard++<200){
   // 정비 시간
+  if(g.rp&&typeof relGain==='function'){const ks=RLK.filter(k=>!hasR(k));g.rp=0;if(ks.length)relGain(ks[Math.floor(Math.random()*ks.length)])}
   if(g.cp)pickCard(st,o.cardpol);
   const c0=g.coins;awaken(st);shopBuy(st);for(let k=0;k<40;k++){doMerges(st);if(!rollOnce(st))break}doMerges(st);if(o.place==='smart')arrange();else if(o.place==='deep')deep();
   const S=g.stage,boss=S%10===0,elite=!boss&&S>=5&&S%5===0||(!boss&&S>=5);
