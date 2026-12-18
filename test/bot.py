@@ -9,6 +9,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--dir', default='android/assets')
 ap.add_argument('--n', type=int, default=12)
 ap.add_argument('--n20', type=int, default=4)
+ap.add_argument('--n30', type=int, default=0)
 ap.add_argument('--maps', default='forest,ice,lava')
 ap.add_argument('--tiers', default='zero,mid,all')
 ap.add_argument('--cardpol', default='smart')  # smart | random
@@ -143,7 +144,7 @@ def main():
         jobs = []
         for tier in A.tiers.split(','):
             for m in A.maps.split(','):
-                jobs += [(tier, m, 10)] * A.n + [(tier, m, 20)] * A.n20
+                jobs += [(tier, m, 10)] * A.n + [(tier, m, 20)] * A.n20 + [(tier, m, 30)] * A.n30
         t0 = time.time()
         for i, (tier, m, L) in enumerate(jobs):
             try:
