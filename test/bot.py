@@ -9,6 +9,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--dir', default='android/assets')
 ap.add_argument('--n', type=int, default=12)
 ap.add_argument('--n20', type=int, default=4)
+ap.add_argument('--n30', type=int, default=0)
 ap.add_argument('--maps', default='forest,ice,lava')
 ap.add_argument('--tiers', default='zero,mid,all')
 ap.add_argument('--cardpol', default='smart')  # smart | random
@@ -70,6 +71,7 @@ let __HID=1;function play(o){__HID=o.hid;window.__SYNC=1;window.__NOHUD=1;setMet
  const DT=.05;let guard=0;
  while(!g.over&&g.state!=='win'&&guard++<200){
   // 정비 시간
+  if(g.rp&&typeof relGain==='function'){const ks=RLK.filter(k=>!hasR(k));g.rp=0;if(ks.length)relGain(ks[Math.floor(Math.random()*ks.length)])}
   if(g.cp)pickCard(st,o.cardpol);
   const c0=g.coins;awaken(st);shopBuy(st);for(let k=0;k<40;k++){doMerges(st);if(!rollOnce(st))break}doMerges(st);if(o.place==='smart')arrange();else if(o.place==='deep')deep();
   const S=g.stage,boss=S%10===0,elite=!boss&&S>=5&&S%5===0||(!boss&&S>=5);
@@ -143,7 +145,7 @@ def main():
         jobs = []
         for tier in A.tiers.split(','):
             for m in A.maps.split(','):
-                jobs += [(tier, m, 10)] * A.n + [(tier, m, 20)] * A.n20
+                jobs += [(tier, m, 10)] * A.n + [(tier, m, 20)] * A.n20 + [(tier, m, 30)] * A.n30
         t0 = time.time()
         for i, (tier, m, L) in enumerate(jobs):
             try:
