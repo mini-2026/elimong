@@ -35,7 +35,15 @@ TIERS = {
              'c1', 'c2', 's1', 'h_mg', 'h_st', 'h_sd', 'mut', 'rr', 'gd', 'chest', 'up',
              'cv', 'rs', 'cap3', 'int2', 'rl2', 'egg', 'boss', 'dt2',
              'rs1', 'rs2', 'rs3', 'rs4', 'ec1', 'ec2', 'ec3', 'ec4', 'st1', 'st2', 'st3', 'st4'],
+    'all5': ['A', 'E', 'res', 'sell', 'card', 'shop', 'cap1', 'awk', 'cap2', 'gold1', 'hp1', 'luck', 'rb',
+             'c1', 'c2', 's1', 'h_mg', 'h_st', 'h_sd', 'mut', 'rr', 'gd', 'chest', 'up',
+             'cv', 'rs', 'cap3', 'int2', 'rl2', 'egg', 'boss', 'dt2',
+             'rs1', 'rs2', 'rs3', 'rs4', 'ec1', 'ec2', 'ec3', 'ec4', 'st1', 'st2', 'st3', 'st4',
+             'res2', 'card4', 'awk2', 'int3', 'c3', 'egg2', 'dt3', 'rs5', 'ec5', 'st5'],
 }
+TIERS['all6'] = TIERS['all5'] + ['bh1', 'bh2', 'bh3', 'bh4', 'bh5', 'bd1', 'bd2', 'bd3', 'bd4', 'bd5', 'ct1', 'ct2', 'ct3', 'ct4', 'ct5']
+TIERS['mid2'] = TIERS['mid'] + ['bh1', 'bd1', 'ct1']
+TIERS['zero2'] = ['bh1', 'bd1', 'ct1']
 
 HOOK = r"""
 window.__T=(()=>{
@@ -60,7 +68,7 @@ function doMerges(st){let any=true,c=0;while(any&&c<40){any=false;c++;
    const k=hidKind(a,b);if(k&&canMerge(a,b)){if(merge(a,b)){st.hid[k]=(st.hid[k]||0)+1;posUnit(G.units[G.units.length-1]);any=true;break outer}}}
 }}
 function rollOnce(st){if(!(G.coins>=cost()&&empty()))return false;const before=G.coins;roll();if(G.rolling){/*sync 패치 안됨*/}st.rolls++;st.spent+=Math.max(0,before-G.coins);const u=G.units[G.units.length-1];if(u)st.seq+=(u.hid?'h':u.el);if(u&&!u._p){u._p=1;posUnit(u)}return true}
-function awaken(st){if(!has('awk'))return;for(const u of G.units){if(u.st===3&&!u.hid&&!u.aw&&G.coins>=AWC+5){G.sel=u;showInfo(u);const b=document.getElementById('awb');if(b){b.click();st.awk++;st.spent+=AWC}}}}
+function awaken(st){if(!has('awk'))return;for(const u of G.units){if(u.st===3&&!u.hid&&!u.aw&&G.coins>=awc()+5){G.sel=u;showInfo(u);const b=document.getElementById('awb');if(b){b.click();st.awk++;st.spent+=awc()}}}}
 const PRI=['st','fe','atk','cap','fr','mp','tk','mg','gem'];
 function shopBuy(st){if(!has('shop')||G.stage<2||G.state!=='ready')return;shopIn();for(const id of PRI){const i=G.stock.findIndex(it=>it.id===id&&!it.sold);if(i<0)continue;const it=G.stock[i];if(G.coins<it.p+5)continue;if((id==='tk'||id==='st')&&!empty())continue;
   const btn=document.querySelector(`[data-s="${i}"]`);if(!btn)continue;btn.click();if(id==='tk'){const e=document.querySelector('[data-e]');if(e)e.click()}if(it.sold){st.shop[id]=(st.shop[id]||0)+1;st.spent+=it.p}}
