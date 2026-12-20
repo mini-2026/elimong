@@ -41,6 +41,9 @@ TIERS = {
              'rs1', 'rs2', 'rs3', 'rs4', 'ec1', 'ec2', 'ec3', 'ec4', 'st1', 'st2', 'st3', 'st4',
              'res2', 'card4', 'awk2', 'int3', 'c3', 'egg2', 'dt3', 'rs5', 'ec5', 'st5'],
 }
+TIERS['all6'] = TIERS['all5'] + ['bh1', 'bh2', 'bh3', 'bh4', 'bh5', 'bd1', 'bd2', 'bd3', 'bd4', 'bd5', 'ct1', 'ct2', 'ct3', 'ct4', 'ct5']
+TIERS['mid2'] = TIERS['mid'] + ['bh1', 'bd1', 'ct1']
+TIERS['zero2'] = ['bh1', 'bd1', 'ct1']
 
 HOOK = r"""
 window.__T=(()=>{
