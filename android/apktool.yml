@@ -1,5 +1,5 @@
 version: 2.10.0
 # 버전은 여기 한 곳만 고쳐요 (Gradle 빌드·다운로드 페이지가 읽어요)
 versionInfo:
-  versionCode: '53'
-  versionName: '2.48'
+  versionCode: '30000'
+  versionName: '3.0.0'
