@@ -423,7 +423,7 @@ function book(inGame){let h='<h2>소환수 도감</h2><p>같은 소환수 3마�
  if(has('k3'))h+=`<button class="btn wide" id="spk">[[n_k3]] 반짝이 ${META.sk.sp?'끄기':'켜기'}</button>`;sheet(h+`<button class="btn main wide" id="back">${inGame?'게임으로 돌아가기':'뒤로'}</button>`,false);
  document.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const e=b.dataset.sk;META.sk[e]=(META.sk[e]+1)%(has('k2')?3:2);saveMeta();book(inGame)});if($('spk'))$('spk').onclick=()=>{META.sk.sp=META.sk.sp?0:1;saveMeta();book(inGame)};
  document.querySelectorAll('#sheet [data-ic]').forEach(s=>{const k=s.dataset.ic,pal=PAL[k.length>2?k:k[0]];s.replaceWith(icon(k,pal,2.4))});$('back').onclick=inGame?closeSheet:home}
-$('port').onclick=()=>{document.body.classList.add('port');setTimeout(resize,50)};
+
 resize();home();requestAnimationFrame(loop);
 window.__t&&Object.defineProperties(window.__t,Object.getOwnPropertyDescriptors({cards,shopIn,rollStock,showInfo,maxU,META,makeFaces,get FACES(){return FACES},castSkill,SK,start,step,roll,cost,rolled,merge,canMerge,nextStage,units,zone,get G(){return G},stat}));
 window.onBackKey=()=>{if(window.AppInfo&&AppInfo.close())return true;if(!$('ov').hidden){if(closable){closeSheet();return true}const b=$('sx2')||$('back')||$('qn')||$('again');if(b){b.click();return true}if(G&&!G.over&&menuPause){closeSheet();return true}return G?true:false}if(G&&!G.over){$('pause').click();return true}return false};
