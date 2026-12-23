@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="theme-color" content="#141022">
-<meta name="app-version" content="3.0.6">
+<meta name="app-version" content="3.0.7">
 <title>엘리몽</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/dF.webp">
@@ -40,7 +40,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 #go{min-height:52px;font-size:16px}
 #banner{position:fixed;left:32%;top:31%;transform:translate(-50%,-8px);font-size:20px;font-weight:800;opacity:0;transition:.3s;pointer-events:none;text-shadow:2px 2px 0 #000;text-align:center;white-space:nowrap;z-index:5}
 #banner.on{opacity:1;transform:translate(-50%,0)}
-#ver{position:fixed;left:calc(6px + env(safe-area-inset-left));bottom:2px;font-size:12px;color:var(--sub);background:none;border:0;padding:8px;z-index:10;cursor:pointer}
+#ver{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));font-size:12px;color:var(--sub);background:none;border:0;padding:8px;z-index:10;cursor:pointer}
 #ov{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:9}#ov[hidden]{display:none}
 .sheet{background:var(--panel);width:min(94vw,640px);border-radius:16px;border:3px solid var(--line);padding:12px 14px 14px;max-height:94vh;overflow:auto}
 .sheet h2{margin:0 0 2px;font-size:19px}.sheet p{margin:2px 0 8px;color:var(--sub);font-size:14px;line-height:1.5}
@@ -178,7 +178,7 @@ body:has(#ov[hidden]) #ver{display:none!important}
 <div id="banner"></div>
 <button id="ver" type="button">v1.0</button>
 <div id="ov" hidden><div class="sheet" id="sheet"></div></div>
-<script src="config.js?v=3.0.6"></script>
-<script src="app-info.js?v=3.0.6"></script>
-<script src="game.js?v=3.0.6"></script>
+<script src="config.js?v=3.0.7"></script>
+<script src="app-info.js?v=3.0.7"></script>
+<script src="game.js?v=3.0.7"></script>
 </body></html>
