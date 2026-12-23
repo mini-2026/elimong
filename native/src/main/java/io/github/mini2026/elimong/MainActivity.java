@@ -17,12 +17,18 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
+
+import org.json.JSONObject;
 
 /**
  * 엘리몽 안드로이드 앱. 게임 화면은 앱 안의 웹 파일(assets)이에요.
- * 여기서는 화면 띄우기, 뒤로 가기, 가로 전체 화면, 새 버전 받기(브라우저)만 해요.
+ * 여기서는 화면 띄우기, 뒤로 가기, 가로 전체 화면, 새 버전 받기(브라우저), 기록 백업 파일만 다뤄요.
  * 인터넷은 새 버전을 확인할 때만 써요.
  */
 public class MainActivity extends Activity {
@@ -69,6 +75,42 @@ public class MainActivity extends Activity {
 
     @Override public void onBackPressed() {
         web.evaluateJavascript("(window.onBackKey&&window.onBackKey())?1:0", v -> { if (!"1".equals(v)) finish(); });
+    }
+
+    // 기록 백업: 저장할 곳과 불러올 파일은 사용자가 휴대폰의 파일 창에서 직접 골라요(권한 없음)
+    static final int SAVE = 1, OPEN = 2, MAX = 262144;
+    String backup;
+
+    void js(String fn, String arg) { web.evaluateJavascript("window." + fn + "&&window." + fn + "(" + JSONObject.quote(arg) + ")", null); }
+
+    @Override protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != SAVE && req != OPEN) return;
+        String text = backup;
+        backup = null;
+        Uri u = res == RESULT_OK && data != null ? data.getData() : null;
+        if (u == null) { if (req == SAVE) js("onBackupSaved", "cancel"); return; }
+        if (!"content".equals(u.getScheme())) { if (req == SAVE) js("onBackupSaved", "fail"); else js("onBackupText", ""); return; }
+        new Thread(() -> {
+            String out;
+            if (req == SAVE) {
+                out = "fail";
+                if (text != null) try (OutputStream o = getContentResolver().openOutputStream(u, "wt")) {
+                    if (o != null) { o.write(text.getBytes(StandardCharsets.UTF_8)); o.flush(); out = "ok"; }
+                } catch (Exception e) { out = "fail"; }
+            } else {
+                out = "";
+                try (InputStream in = getContentResolver().openInputStream(u)) {
+                    ByteArrayOutputStream b = new ByteArrayOutputStream();
+                    byte[] buf = new byte[8192];
+                    int n;
+                    while (in != null && (n = in.read(buf)) > 0 && b.size() <= MAX) b.write(buf, 0, n);
+                    if (b.size() <= MAX) out = new String(b.toByteArray(), StandardCharsets.UTF_8);
+                } catch (Exception e) { out = ""; }
+            }
+            String r = out;
+            runOnUiThread(() -> { if (!isDestroyed()) js(req == SAVE ? "onBackupSaved" : "onBackupText", r); });
+        }).start();
     }
 
     void openExternal(String url) {
@@ -126,6 +168,23 @@ public class MainActivity extends Activity {
         @JavascriptInterface public boolean isApp() { return true; }
         @JavascriptInterface public String version() {
             try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; }
+        }
+        @JavascriptInterface public void saveBackup(String name, String text) {
+            runOnUiThread(() -> {
+                if (text == null || text.length() > MAX || name == null || !name.matches("elimong-backup-[0-9-]{10}\\.json")) { js("onBackupSaved", "fail"); return; }
+                backup = text;
+                try {
+                    startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType("application/json").putExtra(Intent.EXTRA_TITLE, name), SAVE);
+                } catch (Exception e) { backup = null; js("onBackupSaved", "fail"); }
+            });
+        }
+        @JavascriptInterface public void openBackup() {
+            runOnUiThread(() -> {
+                try {
+                    startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), OPEN);
+                } catch (Exception e) { js("onBackupText", ""); }
+            });
         }
         @JavascriptInterface public void openUrl(String url) { runOnUiThread(() -> openExternal(url)); }
         @JavascriptInterface public void updateInBrowser() { runOnUiThread(() -> openExternal("https://github.com/" + REPO + "/releases/latest/download/elimong.apk")); }
