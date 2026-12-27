@@ -3,7 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="theme-color" content="#141022">
-<meta name="app-version" content="3.0.12">
+<meta name="color-scheme" content="only light">
+<meta name="app-version" content="3.0.13">
 <title>엘리몽</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/dF.webp">
@@ -112,9 +113,9 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 .sheet .btn,.sheet .btn.wide{min-height:40px;padding:6px 10px;font-size:14px;margin-top:6px}.sheet .card{padding:7px;font-size:14px}.sheet .card small{font-size:11px}.sheet .row{padding:4px 0;font-size:13px}
 .sheet .xb{width:34px;height:34px;font-size:15px}
 
-/* 버전 표시 — 모든 앱·게임 공통(크기·모양·색 같게, 12/13). 평소: 흰 알약 / 업데이트 필요: 연노랑 바탕+노란 테두리 */
-#ver{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;height:26px!important;min-height:26px!important;width:auto!important;min-width:0!important;padding:0 10px!important;border:0!important;border-radius:999px!important;background:#FFFFFF!important;color:#6B6F76!important;box-shadow:inset 0 0 0 1.5px #D9DCE1!important;font:700 12px/1 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:0!important;text-decoration:none!important;text-shadow:none!important;opacity:1!important}
-#ver.new{background:#FFE58A!important;color:#7A4F00!important;box-shadow:inset 0 0 0 1.5px #F5B400!important}
+/* 버전 표시 — 모든 앱·게임 공통(크기·모양·색 같게, 12/13). 12/27부터 바탕 없이 글자만, 앞 두 자리만. 평소: 회색(어두운 화면 흰색) / 업데이트 필요: 노란 굵은 글씨 */
+#ver{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;height:26px!important;min-height:26px!important;width:auto!important;min-width:0!important;padding:0 10px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#fff!important;box-shadow:none!important;font:700 12px/1 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:0!important;text-decoration:none!important;text-shadow:0 1px 2px rgba(0,0,0,.65)!important;opacity:1!important}
+#ver.new{color:#FFD34D!important;-webkit-text-stroke:.5px #FFD34D;font-weight:900!important}
 #ver::after{content:"";position:absolute;inset:-11px -8px}
 body:has(#ov[hidden]) #ver{display:none!important}
 /* 처음 화면(시안 2번): 고른 맵이 배경, 노란색은 시작 버튼 하나만 */
@@ -185,7 +186,7 @@ body:has(#ov[hidden]) #ver{display:none!important}
 <div id="banner"></div>
 <button id="ver" type="button">v1.0</button>
 <div id="ov" hidden><div class="sheet" id="sheet"></div></div>
-<script src="config.js?v=3.0.12"></script>
-<script src="app-info.js?v=3.0.12"></script>
-<script src="game.js?v=3.0.12"></script>
+<script src="config.js?v=3.0.13"></script>
+<script src="app-info.js?v=3.0.13"></script>
+<script src="game.js?v=3.0.13"></script>
 </body></html>
