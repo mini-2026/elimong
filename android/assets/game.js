@@ -351,7 +351,7 @@ let BGC=null,BGK='';const BORN=new WeakMap();function draw(){cx.setTransform(1,0
  
  const g=G;if(!g)return;const run=!g.paused&&!g.over;cx.save();
  const z=zone(),dr=g.drag&&g.drag.moved;if(dr){const d=g.drag,lx=Math.max(z.x0,Math.min(z.x1,d.x)),ly=Math.max(z.y0,Math.min(z.y1,d.y));ring(lx,ly,7,3.2,'#ffd65a',.9,2)}
- {const u=dr?g.drag.u:g.sel;if(u&&g.units.includes(u)){const R=u.hid?75:stat(u).melee?16:60,rx=dr?Math.max(z.x0,Math.min(z.x1,g.drag.x)):u.x,ry=dr?Math.max(z.y0,Math.min(z.y1,g.drag.y)):u.y;ring(rx,ry,R,R*.55,'#1a1030',.45,4);ring(rx,ry,R,R*.55,uCol(u),.95,2)}}
+ {const u=dr?g.drag.u:g.sel;if(u&&g.units.includes(u)){const R=u.hid?75:stat(u).melee?16:60,rx=dr?Math.max(z.x0,Math.min(z.x1,g.drag.x)):u.x,ry=dr?Math.max(z.y0,Math.min(z.y1,g.drag.y)):u.y;cx.globalAlpha=.12;cx.fillStyle=uCol(u);cx.beginPath();cx.ellipse(rx*SC,ry*SC,R*SC,R*.55*SC,0,0,6.283);cx.fill();cx.globalAlpha=1;ring(rx,ry,R,R*.55,'#1a1030',.45,4);ring(rx,ry,R,R*.55,uCol(u),.95,2)}}
  if(!META.tut&&!dr&&g.state==='ready'){const gp={};let pr=null;for(const u of g.units){if(u.hid||u.st>=3)continue;const k=u.el+u.st;(gp[k]=gp[k]||[]).push(u);if(gp[k].length>=3){pr=gp[k];break}}
   if(pr){const[a,b]=pr,k=(t*.7)%1;cx.globalAlpha=.8;cx.strokeStyle='#fff';cx.lineWidth=2;cx.setLineDash([4,5]);cx.beginPath();cx.moveTo(a.x*SC,(a.y-6)*SC);cx.lineTo(b.x*SC,(b.y-6)*SC);cx.stroke();cx.setLineDash([]);cx.globalAlpha=1;glow(a.x+(b.x-a.x)*k,a.y-6+(b.y-a.y)*k,1.2,'#F5B400');const tx=Math.max(80,Math.min(WW*SC-80,(a.x+b.x)/2*SC)),ty=Math.max(16,(Math.min(a.y,b.y)-20)*SC);cx.font='800 13px sans-serif';cx.textAlign='center';}}
  const tgt=dr?g.units.find(o=>o!==g.drag.u&&Math.hypot(o.x-g.drag.x,(o.y-g.drag.y)*1.5)<9):null;
