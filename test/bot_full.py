@@ -30,6 +30,8 @@ A = ap.parse_args()
 
 TIERS = {
     'zero': [],
+    'wind': ['A'],
+    'cards': ['sell', 'card'],
     'mid': ['A', 'E', 'sell', 'card', 'cap1', 'gold1', 'hp1'],
     'all': ['A', 'E', 'res', 'sell', 'card', 'shop', 'cap1', 'awk', 'cap2', 'gold1', 'hp1', 'luck', 'rb',
             'c1', 'c2', 's1', 'h_mg', 'h_st', 'h_sd'],
@@ -103,7 +105,8 @@ let __HID=1;function play(o){__HID=o.hid;window.__SYNC=1;window.__NOHUD=1;setMet
   flush(st,o);
   if(g.rp&&typeof relGain==='function'){const ks=RLK.filter(k=>!hasR(k));g.rp=0;if(ks.length)relGain(ks[Math.floor(Math.random()*ks.length)])}
   if(g.cp)pickCard(st,o.cardpol);
-  const c0=g.coins;awaken(st);shopBuy(st);for(let k=0;k<40;k++){doMerges(st);if(!rollOnce(st))break}doMerges(st);if(o.place==='smart')arrange();else if(o.place==='deep')deep();
+  flush(st,o);if(g.ev&&typeof evt==='function'){evt();pickAny(st,o)}
+  const c0=g.coins;awaken(st);shopBuy(st);for(let k=0;k<40;k++){doMerges(st);if(!rollOnce(st))break}doMerges(st);if(typeof puOk==='function'&&!o.nopu)for(let k=0;k<20;k++){const u=g.units.find(puOk);if(!u||g.coins<puc())break;g.coins-=puc();g.pu=(g.pu||0)+1;st.pu=(st.pu||0)+1;const n=mkUnit(u.el,2,null,u.rb,u.aw);n.x=u.x;n.y=u.y;g.units[g.units.indexOf(u)]=n;doMerges(st);while(rollOnce(st))doMerges(st)}if(o.place==='smart')arrange();else if(o.place==='deep')deep();
   const S=g.stage,boss=S%10===0,elite=!boss&&S>=5&&S%5===0||(!boss&&S>=5);
   const rec={s:S,coinsReady:c0,coinsGo:g.coins,units:g.units.length,stars:g.units.reduce((a,u)=>a+(u.hid?6:[1,3,9][u.st-1]),0),t:0,lost:0};
   const n0=g.units.length;goNext();pickAny(st,o);for(let q=0;q<3&&g.state==='ready'&&!g.over&&TQ.length;q++){flush(st,o);pickAny(st,o)}if(g.state!=='play'&&!g.over){st.stuck=(st.stuck||0)+1;g.paused=false;closeSheet();nextStage()}st.hc=(g.hc||[]).slice();st.rel=(g.rel||[]).slice();let t=0,rt=0,mid=0;

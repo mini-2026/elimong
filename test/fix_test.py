@@ -64,6 +64,26 @@ with sync_playwright() as p:
      E(pg, "META.n={A:1,E:1};G.risk=2;G.state='play';G.en=[];G.q=[];stageClear()"); op(pg); E(pg, "window.__c=0;var _c=chest;start('normal',loadRun())"); a = E(pg, "G.pend.join()"); pg.wait_for_timeout(1500); ck('보물 상자 직전에 꺼져도 받음', a == 'chest' and E(pg, "G.pend.length") == 0, a)
      # 31마리 저장
      ck('31마리 저장도 이어짐', E(pg, "G.units=Array.from({length:31},()=>mkUnit('F',1));G.units.forEach(u=>{u.x=50;u.y=90});saveRun();(loadRun()||{units:[]}).units.length") == 31); pg.context.close()
+    if PART in ('all', 'top'):
+     pg = new(740, 360)
+     ck('원소 3개까지는 모두 나옴', E(pg, "[['A'],['A','E'],[]].map(n=>{META.n={};n.forEach(k=>META.n[k]=1);const c=new Set();for(let i=0;i<200;i++)c.add(pickEls('forest').length);return [...c].sort().join('')}).join()") == '3,34,2')
+     ck('추천 해금은 판매 → 보상 카드 → 바람 → 흙', E(pg, "(()=>{META.n={};const o=[];for(let i=0;i<4;i++){const k=recN();o.push(k);META.n[k]=1}return o.join()})()") == 'sell,card,A,E')
+     # 라운드 끝 → 카드 → 이벤트, 새로고침해도 같은 카드·이벤트
+     E(pg, ALL + "META.n={A:1,E:1,card:1,sell:1,fork:1,cap1:1};saveMeta();META.sel={map:'forest',L:10,ld:'m'};start('normal');G.units=[mkUnit('F',2)];Object.assign(G.units[0],{x:60,y:90});G.stage=5;G.coins=200;G.state='play';G.en=[];G.q=[];window.__r=Math.random;Math.random=()=>.1;stageClear();Math.random=window.__r"); pg.wait_for_timeout(1200)
+     CN = "[...document.querySelectorAll('[data-c]')].map(x=>x.textContent).join('|')"; c1 = E(pg, CN); op(pg); E(pg, "start('normal',loadRun())"); pg.wait_for_timeout(800); c2 = E(pg, CN); ck('새로고침해도 같은 카드', bool(c1) and c1 == c2, c1)
+     pg.click('[data-c]'); pg.wait_for_function("document.querySelector('[data-rl]')"); r1 = E(pg, "G.rpk.join()"); op(pg); E(pg, "start('normal',loadRun())"); pg.wait_for_timeout(1300); ck('새로고침해도 같은 유물', r1 and E(pg, "[...document.querySelectorAll('[data-rl]')].map(x=>x.dataset.rl).join()") == r1, r1)
+     pg.click('[data-rl]'); pg.wait_for_function("document.querySelector('[data-v]')"); ck('이벤트가 유물 다음, 소환 전에 뜸', E(pg, "G.state") == 'ready'); v = E(pg, "G.ev"); op(pg); E(pg, "start('normal',loadRun())"); pg.wait_for_timeout(900); ck('새로고침해도 같은 이벤트', E(pg, "document.querySelectorAll('[data-v]').length>0&&G.ev") == v, v)
+     E(pg, "[...document.querySelectorAll('[data-v]')].filter(b=>!b.disabled).pop().click()"); pg.wait_for_timeout(1200); ck('이벤트는 한 번만', E(pg, "G.ev===''&&$('ov').hidden&&!G.paused"))
+     E(pg, "$('go').click()"); f1 = E(pg, "[...document.querySelectorAll('[data-f]')].map(x=>x.dataset.f).join()"); op(pg); E(pg, "start('normal',loadRun())"); pg.wait_for_timeout(300); E(pg, "$('go').click()"); ck('새로고침해도 같은 갈림길', f1 and E(pg, "[...document.querySelectorAll('[data-f]')].map(x=>x.dataset.f).join()") == f1, f1)
+     if os.environ.get('SHOT'): pg.screenshot(path=os.environ['SHOT'] + '_fork.png')
+     pg.click('[data-f]'); pg.wait_for_timeout(200); ck('길을 고르면 전투 시작', E(pg, "G.state+G.fk.length") == 'play0')
+     # 승급
+     E(pg, "G.state='ready';G.en=[];G.q=[];G.coins=200;G.units=Array.from({length:maxU()},(_,i)=>mkUnit('F',i?2:1));G.units.forEach((u,i)=>{u.x=20+(i%6)*15;u.y=zone().y0+20+Math.floor(i/6)*18});showInfo(G.units[0]);hud()"); pg.wait_for_timeout(200)
+     if os.environ.get('SHOT'): pg.screenshot(path=os.environ['SHOT'] + '_pu.png')
+     q = E(pg, "['pub','slb','go'].every(i=>{const a=$(i).getBoundingClientRect(),e=document.elementFromPoint(a.x+a.width/2,a.y+a.height/2);return e&&e.closest('#'+i)})"); ck('승급·팔기·▶가 모두 눌리는 자리에 보임', q)
+     pg.click('#pub'); ck('승급하면 ★2, 다음 값이 오름', E(pg, "[G.units[0].st,G.coins,puc(),!!$('pub')].join()") == '2,140,75,false')
+     ck('자리가 남으면 승급이 없음', E(pg, "G.units.pop(),G.units[0]=mkUnit('F',1),showInfo(G.units[0]),!$('pub')"))
+     ck('망가진 저장값은 걸러짐', E(pg, "(()=>{G.units=[mkUnit('F',1)];saveRun();const d=JSON.parse(localStorage.getItem('ea_run'));Object.assign(d,{ev:'__proto__',cpk:[1,'x'.repeat(99),{}],rpk:['constructor'],fk:[9,'1'],pu:-5});localStorage.setItem('ea_run',JSON.stringify(d));const r=loadRun();return [r.ev,r.cpk.length,r.rpk.length,r.fk.length,r.pu].join()})()") == ',0,0,0,0'); pg.context.close()
     if PART in ('all', 'ui'):
      # 작은 화면에서 ▶가 화면 안
      for w, h in ((740, 360), (860, 370), (600, 300)):
