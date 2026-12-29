@@ -24,7 +24,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 .bar{height:12px;background:#0008;border:2px solid #000;flex:1;min-width:60px}.bar i{display:block;height:100%;width:0;background:#c04bff}
 #pf{flex:1;min-height:0}#cv{position:fixed;left:0;top:0;width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none}
 #side>*{flex-shrink:0}
-#info{flex:0 0 auto}#bottom{flex-shrink:0}
+#info{flex:0 1 auto;min-height:0;overflow-y:auto}#bottom{flex-shrink:0}
 #info{font-size:12px;min-height:30px;font-weight:700;line-height:1.35}#info small{color:var(--sub);font-weight:400}
 #bottom{display:flex;flex-direction:column;gap:8px;margin-top:auto}
 #tray{position:relative;aspect-ratio:1;max-height:190px;border-radius:12px;background:radial-gradient(#2c5a3a,#1b3a26);border:3px solid #3a2a1a;box-shadow:inset 0 0 12px #0008;perspective:400px;cursor:pointer;overflow:hidden}
@@ -115,7 +115,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 #ver{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;height:26px!important;min-height:26px!important;width:auto!important;min-width:0!important;padding:0 10px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#fff!important;box-shadow:none!important;font:700 12px/1 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;letter-spacing:0!important;text-decoration:none!important;text-shadow:0 1px 2px rgba(0,0,0,.65)!important;opacity:1!important}
 #ver.new{color:#FFD34D!important;-webkit-text-stroke:.5px #FFD34D;font-weight:900!important}
 #ver::after{content:"";position:absolute;inset:-11px -8px}
-body:has(#ov[hidden]) #ver,body:has(#sheet.ush) #ver,body:has(#sheet.cmp) #ver,body:has(#sheet .shh) #ver{display:none!important}
+body:has(#ov[hidden]) #ver,body:has(#sheet.ush) #ver,body:has(#sheet.cmp) #ver,body:has(#sheet.how) #ver,body:has(#sheet .shh) #ver{display:none!important}
 /* 처음 화면(시안 2번): 고른 맵이 배경, 노란색은 시작 버튼 하나만 */
 .sheet.home{width:100%;height:100%;max-height:none;border:0;border-radius:0;background:#0b0718;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;padding:max(10px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 .home>*{position:relative}.home>.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.36}.home button{font-family:inherit;cursor:pointer}
