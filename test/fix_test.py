@@ -53,6 +53,8 @@ with sync_playwright() as p:
      # 굴리는 중 카드 창 → 저장
      E(pg, ALL + "META.n={A:1,E:1,card:1,sell:1};META.sel={map:'forest',L:10,ld:'m'};start('normal');G.units=[mkUnit('F',2)];G.units[0].x=60;G.units[0].y=100;G.coins=200;G.sum=2;G.state='play';G.en=[];G.q=[];roll();stageClear()"); pg.wait_for_timeout(3200)
      r = E(pg, "[G.stage,JSON.parse(localStorage.getItem('ea_run')||'{}').stage,G.rolling,$('ov').hidden,G.cp].join()"); ck('굴리는 중 라운드가 끝나도 저장되고 카드가 나옴', r == '2,2,false,false,1', r)
+     E(pg, "$('ov').hidden=true;G.paused=false;G.cp=0;G.coins=200;G.state='play';roll();stageClear();window.onAppPause()"); pg.wait_for_timeout(2000)
+     r = E(pg, "[G.stage,JSON.parse(localStorage.getItem('ea_run')).stage].join()"); ck('굴리는 중 화면이 꺼져도 깬 라운드가 저장됨', r == '3,3', r); E(pg, "closeSheet()"); pg.wait_for_timeout(700)
      E(pg, "G.rr=1;cards(1)"); pg.click('#rrb'); pg.wait_for_timeout(200); ck('카드 다시 뽑기', E(pg, "G.rr+','+document.querySelectorAll('[data-c]').length") == '0,3')
      # 일시정지 창을 카드가 덮지 않음
      E(pg, "$('ov').hidden=true;G.paused=false;G.cp=0;G.state='play';stageClear();window.onBackKey()"); pg.wait_for_timeout(1500)
@@ -71,6 +73,8 @@ with sync_playwright() as p:
              E(pg, f"$('{k}').click()"); q = E(pg, "(()=>{const r=$('go').getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom),innerHeight]})()"); ck(f'{w}x{h} {k} 설명을 열어도 ▶가 보임', q[1] <= q[2], q)
          E(pg, "G.units=[mkUnit('F',3)];Object.assign(G.units[0],{x:60,y:90});G.coins=999;showInfo(G.units[0]);hud()")
          q = E(pg, "(()=>{const f=x=>x&&Math.round(x.getBoundingClientRect().bottom);return [f($('slb')),f($('info')),f($('go')),innerHeight]})()"); ck(f'{w}x{h} 소환수 정보에서 ▶·팔기 보임', q[2] <= q[3] and (w < 700 or q[0] <= q[1] + 1), q)
+         E(pg, "G.units=[mkUnit('F',1),mkUnit('W',1)];G.units.forEach((u,i)=>Object.assign(u,{x:60,y:90+i*20}));showInfo(G.units[0]);hud()")
+         q = E(pg, "(()=>{const f=x=>{const a=x.getBoundingClientRect(),e=document.elementFromPoint(a.x+a.width/2,a.y+a.height/2);return !!e&&!!e.closest('#'+x.id)};return [f($('cvb')),f($('slb')),f($('go')),$('slb').disabled]})()"); ck(f'{w}x{h} 바꾸기·팔기가 눌리는 자리에 보임', q == [True, True, True, False], q)
          if os.environ.get('SHOT'): pg.screenshot(path=f"{os.environ['SHOT']}_{w}.png")
          pg.context.close()
     ck('오류 0개', not errs, errs[:2]); b.close()
