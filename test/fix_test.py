@@ -84,6 +84,20 @@ with sync_playwright() as p:
      pg.click('#pub'); ck('승급하면 ★2, 다음 값이 오름', E(pg, "[G.units[0].st,G.coins,puc(),!!$('pub')].join()") == '2,140,75,false')
      ck('자리가 남으면 승급이 없음', E(pg, "G.units.pop(),G.units[0]=mkUnit('F',1),showInfo(G.units[0]),!$('pub')"))
      ck('망가진 저장값은 걸러짐', E(pg, "(()=>{G.units=[mkUnit('F',1)];saveRun();const d=JSON.parse(localStorage.getItem('ea_run'));Object.assign(d,{ev:'__proto__',cpk:[1,'x'.repeat(99),{}],rpk:['constructor'],fk:[9,'1'],pu:-5});localStorage.setItem('ea_run',JSON.stringify(d));const r=loadRun();return [r.ev,r.cpk.length,r.rpk.length,r.fk.length,r.pu].join()})()") == ',0,0,0,0'); pg.context.close()
+    if PART in ('all', 'hx'):
+     pg = new(740, 360)
+     HB = "document.querySelector('[data-l=\"30\"]')"
+     E(pg, "META.n={A:1,E:1};MAPK.forEach(k=>{META.mc[k]=0;META.hx[k]=0});META.mc.forest=20;META.tut=1;META.sel={map:'forest',L:30,ld:'m',hx:0};saveMeta();home()")
+     E(pg, HB + ".click()"); ck('Hard를 깨기 전에는 단계가 없음', E(pg, HB + ".textContent+META.sel.hx") == 'Hard0')
+     E(pg, "start('normal');G.units=[mkUnit('F',3)];G.stage=30;G.state='play';stageClear()"); pg.wait_for_timeout(1500); t = E(pg, "$('sheet').textContent"); ck('Hard를 깨면 +1이 열림', 'Hard +1 단계가 열렸어요' in t and E(pg, "META.hx.forest+','+META.hx.ice") == '1,0', t[:60])
+     op(pg); ck('다시 켜도 Hard +1이 골라져 있음', 'Hard +1' in E(pg, HB + ".textContent"), E(pg, "document.querySelector('.mdesc').textContent"))
+     if os.environ.get('SHOT'): pg.screenshot(path=os.environ['SHOT'] + '_hx.png')
+     q = E(pg, "(()=>{const s=$('sheet'),b=$('st').getBoundingClientRect(),h="+HB+";return [s.scrollHeight<=s.clientHeight+1,b.bottom<=innerHeight,h.scrollWidth<=h.clientWidth+1]})()"); ck('처음 화면이 안 잘림', q == [True] * 3, q)
+     E(pg, HB + ".click()"); a = E(pg, HB + ".textContent"); E(pg, HB + ".click()"); ck('누를 때마다 Hard ↔ Hard +1', '+' not in a and '+1' in E(pg, HB + ".textContent"), a)
+     E(pg, "start('normal');G.units=[mkUnit('F',3)];saveRun()"); ck('이어해도 Hard +1', E(pg, "loadRun().hx") == 1); E(pg, "const _d=JSON.parse(localStorage.getItem('ea_run'));_d.hx=5;localStorage.setItem('ea_run',JSON.stringify(_d))"); ck('안 연 단계는 저장값으로 못 엶', E(pg, "loadRun().hx") == 1)
+     E(pg, "G.stage=30;G.state='play';stageClear()"); pg.wait_for_timeout(1500); ck('Hard +1을 깨면 +2가 열림', E(pg, "META.hx.forest") == 2)
+     E(pg, "META.hx.forest=5;META.sel.hx=5;saveMeta();start('normal');G.units=[mkUnit('F',3)];G.stage=30;G.state='play';stageClear()"); pg.wait_for_timeout(1500); ck('+5가 끝', E(pg, "META.hx.forest+','+(G.newX||0)") == '5,0')
+     E(pg, "localStorage.setItem('ea_run','');META.mc.ice=30;META.hx={__proto__:9,forest:'x',ice:99,lava:3};META.sel.hx=-4;saveMeta()"); op(pg); ck('망가진 단계 기록은 바로잡힘', E(pg, "[META.hx.forest,META.hx.ice,META.hx.lava,META.sel.hx].join()") == '1,5,0,0', E(pg, "JSON.stringify(META.hx)")); pg.context.close()
     if PART in ('all', 'ui'):
      # 작은 화면에서 ▶가 화면 안
      for w, h in ((740, 360), (860, 370), (600, 300)):
