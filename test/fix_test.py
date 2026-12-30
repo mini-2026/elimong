@@ -98,6 +98,46 @@ with sync_playwright() as p:
      E(pg, "G.stage=30;G.state='play';stageClear()"); pg.wait_for_timeout(1500); ck('Hard +1을 깨면 +2가 열림', E(pg, "META.hx.forest") == 2)
      E(pg, "META.hx.forest=5;META.sel.hx=5;saveMeta();start('normal');G.units=[mkUnit('F',3)];G.stage=30;G.state='play';stageClear()"); pg.wait_for_timeout(1500); ck('+5가 끝', E(pg, "META.hx.forest+','+(G.newX||0)") == '5,0')
      E(pg, "localStorage.setItem('ea_run','');META.mc.ice=30;META.hx={__proto__:9,forest:'x',ice:99,lava:3};META.sel.hx=-4;saveMeta()"); op(pg); ck('망가진 단계 기록은 바로잡힘', E(pg, "[META.hx.forest,META.hx.ice,META.hx.lava,META.sel.hx].join()") == '1,5,0,0', E(pg, "JSON.stringify(META.hx)")); pg.context.close()
+    if PART in ('all', 'new'):
+     pg = new(900, 420); E(pg, ALL + "META.sel={map:'forest',L:30,ld:'m',hx:0};start('normal');closeSheet();G.paused=false")
+     # 강한 소환수 팔기 확인
+     E(pg, "G.units=[mkUnit('F',3),mkUnit('W',1),mkUnit('A',1)];G.units.forEach((u,i)=>Object.assign(u,{x:40+i*25,y:90}));G.coins=0;showInfo(G.units[0])"); pg.click('#slb'); ck('★3은 팔기 전에 물어봄', E(pg, "!!$('bkov')&&G.units.length===3"), E(pg, "$('bkov')&&$('bkov').textContent"))
+     if os.environ.get('SHOT'): pg.screenshot(path=os.environ['SHOT'] + '_sell.png')
+     pg.click('#bkov .main'); ck('돌아가기는 안 팔림', E(pg, "G.units.length") == 3); pg.click('#slb'); pg.click('#bkov .bad'); ck('팔기를 누르면 팔림', E(pg, "G.units.length+','+(G.coins>0)") == '2,true')
+     E(pg, "showInfo(G.units[0])"); pg.click('#slb'); ck('★1은 바로 팔림', E(pg, "!$('bkov')&&G.units.length===1"))
+     ck('✦1은 바로, ✦2·각성은 물어봄', E(pg, "[['sun',1,0],['sun',2,0],['sun',1,1]].map(a=>{G.units=[mkUnit(null,3,a[0],0,!!a[2],a[1]),mkUnit('F',1)];showInfo(G.units[0]);$('slb').click();const q=!!$('bkov');q&&$('bkov').remove();return +q}).join('')") == '011')
+     # 숨은 합체 힌트
+     ck('못 만난 숨은 소환수 짝만 힌트', E(pg, "(()=>{G.units=[mkUnit('F',2),mkUnit('W',2),mkUnit('A',1)];G.units.forEach((u,i)=>Object.assign(u,{x:40+i*30,y:100}));const k=hidKind(G.units[0],G.units[1]);seen.delete(k);const a=!!hintP();seen.add(k);const b=!!hintP();seen.delete(k);return a+','+b})()") == 'true,false', E(pg, "JSON.stringify([...seen])+!!hintP()"))
+     E(pg, "G.units.forEach((u,i)=>Object.assign(u,{x:40+i*30,y:100}));G.sel=null;G.rp=0;$('ov').hidden=true;G.paused=false;info0();hud()"); pg.wait_for_timeout(1800)
+     if os.environ.get('SHOT'): pg.screenshot(path=os.environ['SHOT'] + '_hint.png')
+     # 특수 엘리트
+     r = E(pg, "(()=>{const f=(L,S)=>{G.L=L;G.stage=S;const c={};for(let i=0;i<400;i++){G.en=[];spawn('elite');const e=G.en[0];if(e)c[e.tr]=1}G.en=[];return !!(c.snipe&&c.pull)};const o=[f(10,8),f(30,5),f(30,8),f(20,12)].join();G.L=30;return o})()"); ck('특수 엘리트는 Normal·Hard 7라운드부터', r == 'false,false,true,true', r)
+     E(pg, "G.units=[mkUnit('E',3),mkUnit('E',3)];Object.assign(G.units[0],{x:zone().x0,y:90});Object.assign(G.units[1],{x:zone().x1-6,y:90});G.stage=8;G.L=30;G.state='play';G.q=[];spawn('elite');window._e=G.en[0];_e.tr='snipe';_e.x=zone().x1;_e.y=80")
+     ck('암살 엘리트는 맨 뒤를 노림', E(pg, "aggro(_e)===G.units[0]")); E(pg, "_e.tr='dash'"); ck('보통 엘리트는 가까운 쪽', E(pg, "aggro(_e)===G.units[1]"))
+     r = E(pg, "(()=>{_e.tr='pull';_e.hp=_e.max=1e9;_e.pt=.01;_e.spd=0;closeSheet();$('ov').hidden=true;G.rp=0;G.cp=0;G.paused=false;const u=G.units[0],x=u.x;u.hp=u.max=1e9;G.units[1].hp=1e9;for(let i=0;i<30;i++)step(.05);const m=u.x-x;_e.hp=0;G.en=[];G.q=[];step(.05);return [Math.round(m),G.state,Math.round(u.x-x)]})()"); ck('끌려간 뒤 라운드가 끝나면 제자리', 15 < r[0] < 40 and r[1] != 'play' and r[2] == 0, r)
+     # 활약 순위·숙련
+     pg.context.close(); pg = new(740, 360); E(pg, ALL + "META.sel={map:'forest',L:10,ld:'m'};META.mc={forest:0,ice:0,lava:0,desert:0,sea:0,night:0};META.ms={F:29};start('normal');closeSheet();G.paused=false;G.units=[mkUnit('F',3),mkUnit(null,3,'sun'),mkUnit('W',2)];G.units.forEach((u,i)=>Object.assign(u,{x:50+i*20,y:80+i*8}));G.stage=10;nextStage();for(let i=0;i<6000&&G.state==='play';i++){G.units.forEach(u=>u.hp=u.max);step(.05)}"); pg.wait_for_timeout(1700)
+     r = E(pg, "[Object.values(G.dm).every(v=>v>0),Object.keys(G.dm).sort().join(),META.ms.F,META.ms.sun,document.querySelectorAll('.mvp span').length]"); ck('활약 순위·숙련 기록', r == [True, 'F3,W2,sun', 30, 1, 3], r); ck('숙련 동 배지', E(pg, "msT('F')") == 1)
+     pg.wait_for_timeout(500)
+     if os.environ.get('SHOT'): pg.screenshot(path=os.environ['SHOT'] + '_end.png')
+     q = E(pg, "['again','re','nxm'].map(k=>{const e=$(k);if(!e)return 0;const a=e.getBoundingClientRect();return +(a.bottom<=innerHeight&&a.height<60&&e.scrollWidth<=e.clientWidth+1)}).join('')"); ck('결과 창 버튼 3개가 보임', q == '111', q)
+     n = E(pg, "$('nxm').textContent"); pg.click('#nxm'); pg.wait_for_timeout(300); ck('다음 맵으로 바로 시작', E(pg, "MAPS[G.map].n") in n and E(pg, "G.map") != 'forest' and E(pg, "G.stage") == 1, n)
+     E(pg, "closeSheet();home();book(false)"); pg.wait_for_timeout(500)
+     if os.environ.get('SHOT'): pg.screenshot(path=os.environ['SHOT'] + '_book.png')
+     # 오늘의 도전
+     pg.context.close(); pg = new(740, 360); ck('첫 클리어 전에는 오늘의 도전이 안 보임', E(pg, "!$('dy')")); E(pg, "META.tut=1;META.n={A:1};META.gem=12345;META.mc.forest=10;saveMeta();home()"); q = E(pg, "(()=>{const s=$('sheet'),b=$('st').getBoundingClientRect();return [s.scrollHeight<=s.clientHeight+1,b.bottom<=innerHeight,[...document.querySelectorAll('.htop button')].filter(x=>[...x.childNodes].some(c=>{const g=document.createRange();g.selectNode(c);const a=g.getBoundingClientRect(),b=x.getBoundingClientRect();return a.right>b.right+1||a.height>30})||x.getBoundingClientRect().right>innerWidth).length===0]})()"); ck('처음 화면이 안 잘림(오늘의 도전)', q == [True] * 3, q)
+     pg.wait_for_timeout(500)
+     if os.environ.get('SHOT'): pg.screenshot(path=os.environ['SHOT'] + '_home.png')
+     pg.click('#dy'); pg.wait_for_timeout(400)
+     if os.environ.get('SHOT'): pg.screenshot(path=os.environ['SHOT'] + '_day.png')
+     ck('날짜가 같으면 조건도 같고 골고루 나옴', E(pg, "(()=>{const a=[],j=x=>JSON.stringify(x);let ok=j(dayCfg('2027-01-05'))===j(dayCfg('2027-01-05')),bad=0;for(let i=0;i<360;i++){const c=dayCfg('20'+(27+(i/336|0))+'-'+String((i/28|0)%12+1).padStart(2,'0')+'-'+String(i%28+1).padStart(2,'0'));a.push(c);if(c.els.length!==3||(RUL[c.map].up&&!c.els.includes(RUL[c.map].up)))bad++}const n=f=>{const o={};a.forEach(c=>o[f(c)]=(o[f(c)]||0)+1);return Math.min(...Object.values(o))};return [ok,bad,n(c=>c.map)>35,n(c=>c.mut)>60,n(c=>c.ld)>85].join()})()") == 'true,0,true,true,true')
+     pg.click('#dgo'); pg.wait_for_timeout(300); r = E(pg, "(()=>{const c=dayCfg(today());return [G.day===today(),G.map===c.map,G.els.join()===c.els.join(),G.mut===c.mut,G.ld===c.ld,has('card'),has('shop')]})()"); ck('해금이 없어도 정해진 조건으로 시작', r == [True] * 6 + [False], r)
+     E(pg, "closeSheet();G.paused=false;G.units=[mkUnit(G.els[0],3)];Object.assign(G.units[0],{x:50,y:90});G.stage=4;saveRun()"); a = E(pg, "[G.map,G.els.join(),G.mut,G.ld].join('|')"); op(pg); ck('이어하기 버튼에 오늘의 도전', '오늘의 도전' in E(pg, "$('sheet').textContent")); ck('처음 화면에서는 내 해금으로 돌아옴', E(pg, "DAY+has('card')") == 'false')
+     E(pg, "start('normal',loadRun())"); ck('이어해도 조건이 같음', E(pg, "[G.map,G.els.join(),G.mut,G.ld].join('|')+DAY") == a + E(pg, "today()"), a)
+     g0 = E(pg, "META.gem"); E(pg, "closeSheet();G.paused=false;G.sum=7;G.kills=0;G.coins=0;G.stage=10;G.state='play';stageClear()"); pg.wait_for_timeout(1700); g1 = E(pg, "META.gem"); r = E(pg, "[META.day.r,META.day.s,META.day.w,Object.entries(META.mc).some(([k,v])=>k==='forest'?v!==10:v>0),META.br[G.map],!!$('nxm')].join()"); d1 = g1 - g0; ck('첫 클리어 보상·기록, 맵 해금은 안 바뀜', g1 - g0 >= 50 and r == '10,7,1,false,0,false', [g1 - g0, r])
+     pg.click('#re'); pg.wait_for_timeout(300); ck('다시 하기도 오늘의 도전', E(pg, "G.day===today()")); g0 = E(pg, "META.gem"); E(pg, "closeSheet();G.paused=false;G.sum=9;G.kills=0;G.coins=0;G.stage=10;G.state='play';stageClear()"); pg.wait_for_timeout(1700); ck('보상은 하루 한 번', '첫 클리어 💎' not in E(pg, "$('sheet').textContent") and E(pg, "META.gem") - g0 <= d1 - 50 and E(pg, "META.day.s") == 7, E(pg, "META.gem") - g0)
+     E(pg, "META.day={d:'x',r:99};META.ms={__proto__:{F:5},F:-3,W:1e9,zz:4,sun:'a'};saveMeta()"); op(pg); ck('망가진 기록은 바로잡힘', E(pg, "JSON.stringify([META.day,META.ms])") == '[{"d":"","r":0,"s":0,"w":0},{"W":99999}]', E(pg, "JSON.stringify([META.day,META.ms])"))
+     pg.context.close()
     if PART in ('all', 'ui'):
      # 작은 화면에서 ▶가 화면 안
      for w, h in ((740, 360), (860, 370), (600, 300)):
