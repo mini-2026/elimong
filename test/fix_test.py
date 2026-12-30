@@ -156,6 +156,16 @@ with sync_playwright() as p:
      E(pg, "[...document.querySelectorAll('.grp')].pop().scrollIntoView()"); pg.wait_for_timeout(400)
      if os.environ.get('SHOT'): pg.screenshot(path=os.environ['SHOT'] + '_duob.png')
      E(pg, "META.duo={ecl:1,zz:1,constructor:1};saveMeta()"); op(pg); ck('망가진 짝꿍 기록은 바로잡힘', E(pg, "JSON.stringify(META.duo)") == '{"ecl":1}'); pg.context.close()
+    if PART in ('all', 'dice'):
+     pg = new(740, 360); E(pg, ALL + "META.n={A:1};META.sel={map:'forest',L:10,ld:'m'};start('normal');closeSheet();$('ov').hidden=true;G.paused=false;window._b=(k,t='boss')=>{G.units=['F3','W2','E2','F2','W1','E1'].map((h,i)=>Object.assign(mkUnit(h[0],+h[1]),{x:20+i*14,y:40+i%2*10}));G.units.forEach(u=>{u.hp=u.max=1e9;u.atkT=1e9;u.mp=-1e9});G.stage=10;G.state='play';G.q=[];G.en=[];G.rain=[];G.over=false;spawn(t);const e=G.en[0];e.hp=5e8;e.max=1e9;e.dk=k;e.dr=0;e.spd=0;return e}")
+     r = E(pg, "(()=>{const e=_b('sm');const c={};for(let i=0;i<3000;i++){bossRoll(e);c[e.dk]=(c[e.dk]||0)+1}const re=BFL.every(k=>{for(let i=0;i<60;i++){bossRoll(e,k);if(e.dk===k)return false}return true});e.rage=1;let h=0;for(let i=0;i<300;i++){bossRoll(e);h+=e.dk==='heal'}return [Object.keys(c).length,c.sm>c.miss*1.5,re,h].join()})()"); ck('면 5종·다시 굴리면 다른 면·화난 뒤 회복 없음', r == '5,true,true,0', r)
+     r = E(pg, "['sm','wide','call','heal','miss'].map(k=>{const e=_b(k),h=e.hp;e.sum=.01;step(.05);return [G.rain.length,G.q.length+G.en.length-1,+(e.hp>h),+(e.stun>2),+(!!e.dk&&e.sum>5)].join('')}).join()"); ck('면마다 정해진 일만 함(원·부하·회복·꽝)', r == '32001,52001,04001,00101,00011', r)
+     r = E(pg, "Object.keys(BZ).map(t=>BFL.map(k=>{const e=_b(k,t);e.sum=.01;for(let i=0;i<100;i++)step(.05);return +(G.en.includes(e))}).join('')).join()"); ck('보스 6종 × 모든 면 오류 없음', set(r) == {'1', ','}, r)
+     E(pg, "_b('heal').sum=1e6;G.coins=100;G.bdn=0;hud()"); t = E(pg, "$('go').textContent+$('go').disabled"); pg.click('#go'); r = E(pg, "[G.coins,G.bdn,G.en[0].dk!=='heal',$('go').disabled].join()"); ck('버튼으로 보스 주사위를 다시 굴림', '다시 굴리기' in t and '20' in t and r == '80,1,true,true', [t, r])
+     E(pg, "G.en[0].dr=0;hud()"); ck('다시 굴릴수록 비싸짐', E(pg, "bdCost()") == 40); E(pg, "G.coins=39;hud()"); ck('코인이 모자라면 못 누름', E(pg, "$('go').disabled&&!bossRe()&&G.coins===39"))
+     E(pg, "G.coins=70;hud()"); pg.wait_for_timeout(500); q = E(pg, "(()=>{const b=$('go'),a=b.getBoundingClientRect();return a.bottom<=innerHeight&&b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1})()"); ck('버튼 글자가 안 잘림', q)
+     E(pg, "G.en=[];G.q=[];step(.05)"); pg.wait_for_timeout(300); ck('보스가 없으면 버튼이 돌아옴', E(pg, "!$('go').classList.contains('bdb')&&bossE()===undefined||bossE()===null")); E(pg, "G.over=false;$('ov').hidden=true;G.paused=false;G.cp=0;G.stage=3;G.state='ready';G.units.forEach(u=>u.hp=u.max);hud()"); t = E(pg, "$('go').textContent"); pg.click('#go'); ck('▶로 다음 라운드 시작·값 처음으로', '3라운드' in t and E(pg, "G.state+G.bdn") == 'play0', t); E(pg, "hud()"); ck('보통 라운드는 전투 중', E(pg, "$('go').textContent+$('go').disabled") == '전투 중true')
+     pg.context.close()
     if PART in ('all', 'ui'):
      # 작은 화면에서 ▶가 화면 안
      for w, h in ((740, 360), (860, 370), (600, 300)):
