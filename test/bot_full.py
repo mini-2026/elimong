@@ -19,6 +19,7 @@ ap.add_argument('--ds', type=int, default=7)  # duel 라운드 (높을수록 DPS
 ap.add_argument('--place', default='smart')  # smart=진형 | random=아무렇게나
 ap.add_argument('--hx', type=int, default=0)  # Hard +1~+5
 ap.add_argument('--day', type=int, default=0)  # 1=오늘의 도전(날짜를 하루씩 바꿔 가며)
+ap.add_argument('--bd', type=int, default=1)  # 1=보스 주사위가 나쁘면 코인으로 다시 굴림
 ap.add_argument('--seed', type=int, default=0)  # 0이 아니면 Math.random 고정(전후 비교용)
 ap.add_argument('--fork', default='')
 ap.add_argument('--ld', default='m')
@@ -112,7 +113,7 @@ let __HID=1;function play(o){__HID=o.hid;window.__SYNC=1;window.__NOHUD=1;setMet
   const S=g.stage,boss=S%10===0,elite=!boss&&S>=5&&S%5===0||(!boss&&S>=5);
   const rec={s:S,coinsReady:c0,coinsGo:g.coins,units:g.units.length,stars:g.units.reduce((a,u)=>a+(u.hid?6:[1,3,9][u.st-1]),0),t:0,lost:0};
   const n0=g.units.length;goNext();pickAny(st,o);for(let q=0;q<3&&g.state==='ready'&&!g.over&&TQ.length;q++){flush(st,o);pickAny(st,o)}if(g.state!=='play'&&!g.over){st.stuck=(st.stuck||0)+1;g.paused=false;closeSheet();nextStage()}st.hc=(g.hc||[]).slice();st.rel=(g.rel||[]).slice();let t=0,rt=0,mid=0;
-  while(g.state==='play'&&!g.over&&t<900){step(DT);if(g.rain)for(const r of g.rain)if(!r.seen&&r.t<1.8){r.seen=1;if(Math.random()<(window.__dodge||0)){const z=zone();for(const u of g.units)if(Math.hypot(u.x-r.x,(u.y-r.y)*2)<10){const c=[[0,8],[0,-8],[-16,0],[16,0]].map(d=>[u.x+d[0],u.y+d[1]]).filter(p=>p[0]>=z.x0&&p[0]<=z.x1&&p[1]>=z.y0&&p[1]<=z.y1&&!g.rain.some(q=>Math.hypot(p[0]-q.x,(p[1]-q.y)*2)<10));if(c[0]){u.x=c[0][0];u.y=c[0][1]}break}}}t+=DT;rt+=DT;if(rt>1.5){rt=0;const nb=g.units.length;doMerges(st);if(rollOnce(st))mid++;doMerges(st)}}
+  while(g.state==='play'&&!g.over&&t<900){if(o.bd&&typeof bossE==='function'){const e=bossE();if(e){if(e.dk!==e._k){e._k=e.dk;st.bf=st.bf||{};st.bf[e.dk]=(st.bf[e.dk]||0)+1}if(['wide','heal'].includes(e.dk)&&!(e.dr>0)&&g.coins>=bdCost()+cost()&&bossRe())st.re=(st.re||0)+1}}step(DT);if(g.rain)for(const r of g.rain)if(!r.seen&&r.t<1.8){r.seen=1;if(Math.random()<(window.__dodge||0)){const z=zone();for(const u of g.units)if(Math.hypot(u.x-r.x,(u.y-r.y)*2)<10){const c=[[0,8],[0,-8],[-16,0],[16,0]].map(d=>[u.x+d[0],u.y+d[1]]).filter(p=>p[0]>=z.x0&&p[0]<=z.x1&&p[1]>=z.y0&&p[1]<=z.y1&&!g.rain.some(q=>Math.hypot(p[0]-q.x,(p[1]-q.y)*2)<10));if(c[0]){u.x=c[0][0];u.y=c[0][1]}break}}}t+=DT;rt+=DT;if(rt>1.5){rt=0;const nb=g.units.length;doMerges(st);if(rollOnce(st))mid++;doMerges(st)}}
   TQ=TQ||[];rec.t=Math.round(t);rec.mid=mid;rec.end=g.units.length;rec.coinsEnd=g.coins;st.stages.push(rec);
   if(t>=900&&g.state==='play'){st.timeout=S;break}
  }
@@ -187,7 +188,7 @@ def main():
         t0 = time.time()
         for i, (tier, m, L) in enumerate(jobs):
             try:
-                r = pg.evaluate('o=>__T.play(o)', {'day': f'2027-{i//28%12+1:02d}-{i%28+1:02d}' if A.day else '', 'fork': A.fork, 'hx': A.hx, 'ld': A.ld, 'ids': [x for x in TIERS[tier] + [e for e in A.extra.split(',') if e] if x not in A.drop.split(',')], 'map': m, 'L': L, 'tier': tier, 'cardpol': A.cardpol, 'hid': A.hid, 'place': A.place})
+                r = pg.evaluate('o=>__T.play(o)', {'day': f'2027-{i//28%12+1:02d}-{i%28+1:02d}' if A.day else '', 'fork': A.fork, 'hx': A.hx, 'bd': A.bd, 'ld': A.ld, 'ids': [x for x in TIERS[tier] + [e for e in A.extra.split(',') if e] if x not in A.drop.split(',')], 'map': m, 'L': L, 'tier': tier, 'cardpol': A.cardpol, 'hid': A.hid, 'place': A.place})
                 res.append(r)
             except Exception as e:
                 errs.append(f'bot {tier}/{m}/{L}: {e}'[:300])
