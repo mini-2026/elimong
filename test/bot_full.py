@@ -18,6 +18,7 @@ ap.add_argument('--duel', type=int, default=0)  # 1=소환수 단독 성능 측�
 ap.add_argument('--ds', type=int, default=7)  # duel 라운드 (높을수록 DPS 차이가 잘 보임)
 ap.add_argument('--place', default='smart')  # smart=진형 | random=아무렇게나
 ap.add_argument('--hx', type=int, default=0)  # Hard +1~+5
+ap.add_argument('--day', type=int, default=0)  # 1=오늘의 도전(날짜를 하루씩 바꿔 가며)
 ap.add_argument('--seed', type=int, default=0)  # 0이 아니면 Math.random 고정(전후 비교용)
 ap.add_argument('--fork', default='')
 ap.add_argument('--ld', default='m')
@@ -100,7 +101,7 @@ function cardScore(t,pol){if(pol==='random')return Math.random();const els={};G.
  return s+Math.random()*.8}
 function pickCard(st,pol,no){if(!no)cards();const bs=[...document.querySelectorAll('[data-c]')];let best=null,bv=-1;for(const b of bs){const t=b.innerText.replace(/\s+/g,' ').trim(),v=cardScore(t,pol);if(v>bv){bv=v;best=[b,t]}}
  if(best){st.cards.push(best[1].replace(/^\S+\s/,''));best[0].click()}}
-let __HID=1;function play(o){__HID=o.hid;window.__SYNC=1;window.__NOHUD=1;setMeta(o.ids);META.sel={map:o.map,L:o.L,ld:o.ld||'m',hx:o.hx||0};if(typeof HXM==='number')MAPK.forEach(k=>META.hx[k]=HXM);window.__CH=o.place==='chaos';TQ=[];start('normal');const g=G,st={ev:[],path:[],ld:o.ld,mut:g.mut,seq:'',place:o.place,map:o.map,L:o.L,tier:o.tier,rolls:0,spent:0,awk:0,hid:{},shop:{},cards:[],stages:[],els:g.els.join('')};
+let __HID=1;function play(o){__HID=o.hid;window.__SYNC=1;window.__NOHUD=1;setMeta(o.ids);META.sel={map:o.map,L:o.L,ld:o.ld||'m',hx:o.hx||0};if(typeof HXM==='number')MAPK.forEach(k=>META.hx[k]=HXM);window.__CH=o.place==='chaos';TQ=[];o.day?start('day',null,o.day):start('normal');const g=G,st={ev:[],path:[],ld:o.ld,mut:g.mut,seq:'',place:o.place,map:g.map,L:o.L,tier:o.day?'day-'+g.mut:o.tier,ld:g.ld,day:o.day||'',rolls:0,spent:0,awk:0,hid:{},shop:{},cards:[],stages:[],els:g.els.join('')};
  const DT=.05;let guard=0;
  while(!g.over&&g.state!=='win'&&guard++<200){
   flush(st,o);
@@ -186,7 +187,7 @@ def main():
         t0 = time.time()
         for i, (tier, m, L) in enumerate(jobs):
             try:
-                r = pg.evaluate('o=>__T.play(o)', {'fork': A.fork, 'hx': A.hx, 'ld': A.ld, 'ids': [x for x in TIERS[tier] + [e for e in A.extra.split(',') if e] if x not in A.drop.split(',')], 'map': m, 'L': L, 'tier': tier, 'cardpol': A.cardpol, 'hid': A.hid, 'place': A.place})
+                r = pg.evaluate('o=>__T.play(o)', {'day': f'2027-{i//28%12+1:02d}-{i%28+1:02d}' if A.day else '', 'fork': A.fork, 'hx': A.hx, 'ld': A.ld, 'ids': [x for x in TIERS[tier] + [e for e in A.extra.split(',') if e] if x not in A.drop.split(',')], 'map': m, 'L': L, 'tier': tier, 'cardpol': A.cardpol, 'hid': A.hid, 'place': A.place})
                 res.append(r)
             except Exception as e:
                 errs.append(f'bot {tier}/{m}/{L}: {e}'[:300])
