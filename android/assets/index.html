@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="theme-color" content="#141022">
 <meta name="color-scheme" content="only light">
-<meta name="app-version" content="3.0.31">
+<meta name="app-version" content="3.0.32">
 <title>엘리몽</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/dF.webp">
@@ -104,7 +104,7 @@ body:has(#ov[hidden]) #ver,body:has(#sheet.ush) #ver,body:has(#sheet.cmp) #ver,b
 .htop{align-self:stretch;display:flex;align-items:center;gap:8px}.htop h2{flex:1;font-size:24px!important;font-weight:900;text-shadow:0 2px 0 #0008}.htop button{position:relative;min-width:40px;height:36px;border:0;border-radius:18px;background:#120c22b8;color:var(--txt);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 10px}.htop button::after,.ldb::after{content:"";position:absolute;inset:-5px -3px}.htop .ic{height:20px}
 .hmaps{width:min(100%,680px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.hmaps button{background:none;border:0;padding:0;color:var(--txt);opacity:.66}.hmaps .on{opacity:1}.hmaps .off{opacity:.42}.hmaps span{display:block;position:relative}.hmaps span>img:first-child{display:block;width:100%;aspect-ratio:2;object-fit:cover;border-radius:10px}.hmaps .on span>img{box-shadow:0 0 0 2.5px #fff}.hmaps span .ic{position:absolute;left:50%;top:50%;height:22px;transform:translate(-50%,-50%)}.hmaps b{display:block;font-size:12px;margin-top:6px;white-space:nowrap}
 .hinf{text-align:center}.hinf>b{font-size:20px}.hinf .mdesc{font-size:13px!important;line-height:1.45;color:#d8d2ea;margin:2px 0 0!important;min-height:0}
-.hopt{display:flex;align-items:center;justify-content:center;gap:9px}.seg{display:flex;width:270px;background:#0d0819b8;border-radius:12px;padding:3px;margin-right:8px}.seg button{flex:1;min-height:36px;padding:0;border:0;border-radius:9px;background:none;color:#c3bcd8;font-size:13px;font-weight:700}.seg .hxs{font-style:normal;opacity:.6}.seg .clr{position:relative}.seg .clr::after{content:'';position:absolute;left:50%;bottom:4px;width:34px;height:3px;margin-left:-17px;border-radius:2px;background:#35c46a}.seg .on{background:#fff;color:#1c1530}.seg button:disabled{opacity:.45}.seg .ic{height:13px;margin-right:3px}
+.hopt{display:flex;align-items:center;justify-content:center;gap:9px}.seg{display:flex;width:270px;background:#0d0819b8;border-radius:12px;padding:3px;margin-right:8px}.seg button{flex:1;min-height:36px;padding:0;border:0;border-radius:9px;background:none;color:#c3bcd8;font-size:13px;font-weight:700}.seg .clr{position:relative}.seg .clr::after{content:'';position:absolute;left:50%;bottom:4px;width:34px;height:3px;margin-left:-17px;border-radius:2px;background:#35c46a}.seg .on{background:#fff;color:#1c1530}.seg button:disabled{opacity:.45}.seg .ic{height:13px;margin-right:3px}
 .ldb{position:relative;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:#0d0819b8;display:flex;align-items:center;justify-content:center}.ldb img{height:32px}.ldb .ic{height:17px}.ldb.on{box-shadow:0 0 0 2.5px #fff;background:#fff3}.ldb.off{opacity:.45}
 .hgo{display:flex;gap:10px;justify-content:center;width:min(100%,440px)}.sheet .hgo .btn{flex:1;margin:0;min-height:46px;font-size:17px;font-weight:800;border-radius:14px;width:auto}.sheet .hgo .btn:not(.main){flex:0 0 120px;font-size:14px;background:#0d0819b8}.hgo small{font-size:12px;font-weight:700;opacity:.75}
 @media (min-height:560px){.sheet.home{justify-content:center;gap:30px}.htop{position:absolute!important;top:16px;left:18px;right:18px}.hmaps{width:min(100%,820px)}}
@@ -194,6 +194,7 @@ body:has(#ov[hidden]) #ver,body:has(#sheet.ush) #ver,body:has(#sheet.cmp) #ver,b
 .swd .btn{flex:none;width:auto;min-width:88px;max-width:140px;min-height:48px;margin:0;padding:4px 14px;font-size:15px;line-height:1.2}.swd .ok{flex:none;font-size:13px;font-weight:700;color:var(--c)}
 .chp{position:absolute;height:30px;padding:0 13px;border-radius:99px;border:1.5px solid #6a63a0;background:#150f2ecc;color:#d6cfea;font-size:13px;font-weight:700;z-index:4}.chp::after{content:"";position:absolute;inset:-8px -6px}.chp.on{border-color:#F5B400;color:#ffd666}.chp.sel{background:#F5B400;border-color:#F5B400;color:#201400}.swz h3 .gst{color:#ffd34d}
 .fall{position:absolute;text-align:center;color:#fff}.fall[hidden]{display:none}.fall>.ic{height:96px;display:block;margin:0 auto 10px}.fall small{display:block;color:var(--c);font-size:13px;font-weight:700}.fall b{display:block;font-size:22px;margin:2px 0 6px}.fall p{font-size:14px;color:#d6cfea;margin:0 auto 16px;max-width:360px}.fall .btn{display:inline-block;width:auto;min-width:200px;margin:0}.swd .btn{min-width:74px;padding:4px 12px}.ldb.gvo{box-shadow:0 0 0 2.5px #F5B400}
+.evo{display:grid;grid-template-columns:48px 16px 48px 16px 48px;align-items:center;justify-items:center;flex:none}.evo.two{grid-template-columns:48px 16px 48px}.evo>b{grid-column:1/-1;font-size:20px}.evo canvas,.evo img{max-width:48px;object-fit:contain}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="app">
@@ -207,7 +208,7 @@ body:has(#ov[hidden]) #ver,body:has(#sheet.ush) #ver,body:has(#sheet.cmp) #ver,b
 <div id="banner"></div>
 <button id="ver" type="button">v1.0</button>
 <div id="ov" hidden><div class="sheet" id="sheet"></div></div>
-<script src="config.js?v=3.0.31"></script>
-<script src="app-info.js?v=3.0.31"></script>
-<script src="game.js?v=3.0.31"></script>
+<script src="config.js?v=3.0.32"></script>
+<script src="app-info.js?v=3.0.32"></script>
+<script src="game.js?v=3.0.32"></script>
 </body></html>
