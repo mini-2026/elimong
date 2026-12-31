@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="theme-color" content="#141022">
 <meta name="color-scheme" content="only light">
-<meta name="app-version" content="3.0.26">
+<meta name="app-version" content="3.0.27">
 <title>엘리몽</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/dF.webp">
@@ -24,7 +24,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 .bar{height:12px;background:#0008;border:2px solid #000;flex:1;min-width:60px}.bar i{display:block;height:100%;width:0;background:#c04bff}
 #pf{flex:1;min-height:0}#cv{position:fixed;left:0;top:0;width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none}
 #side>*{flex-shrink:0}
-#info{flex:0 1 auto;min-height:0;overflow-y:auto}.sy.duo .ic+.ic{margin-left:-6px}.mst{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid #1a1030;margin:0 3px;vertical-align:0}.msl{display:block;color:#c9b8ff!important}.mvp{display:flex;gap:6px;margin:8px 0;justify-content:center}.mvp span{flex:1 1 0;min-width:0;max-width:150px;background:#ffffff0d;border-radius:10px;padding:5px 4px;text-align:center;font-size:12px;line-height:1.3}.mvp .top{box-shadow:inset 0 0 0 2px #ffcf4a}.mvp img{height:30px;display:block;margin:0 auto 2px}.mvp b,.mvp small{display:block}.ibt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;position:sticky;bottom:0}#bottom{flex-shrink:0}
+#info{flex:0 1 auto;min-height:0;overflow-y:auto}.sy.duo .ic+.ic{margin-left:-6px}.mst{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid #1a1030;margin:0 3px;vertical-align:0}.msl{display:block;color:#c9b8ff!important}.mvp{display:flex;gap:6px;margin:8px 0;justify-content:center}.mvp span{flex:1 1 0;min-width:0;max-width:150px;background:#ffffff0d;border-radius:10px;padding:5px 4px;text-align:center;font-size:12px;line-height:1.3}.mvp .top{box-shadow:inset 0 0 0 2px #ffcf4a}.mvp img,.mvp canvas{height:30px;display:block;margin:0 auto 2px}.mvp b,.mvp small{display:block}.ibt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;position:sticky;bottom:0}#bottom{flex-shrink:0}
 #info{font-size:12px;min-height:30px;font-weight:700;line-height:1.35}#info small{color:var(--sub);font-weight:400}
 #bottom{display:flex;flex-direction:column;gap:8px;margin-top:auto}
 #tray{position:relative;aspect-ratio:1;max-height:190px;border-radius:12px;background:radial-gradient(#2c5a3a,#1b3a26);border:3px solid #3a2a1a;box-shadow:inset 0 0 12px #0008;perspective:400px;cursor:pointer;overflow:hidden}
@@ -178,7 +178,7 @@ body:has(#ov[hidden]) #ver,body:has(#sheet.ush) #ver,body:has(#sheet.cmp) #ver,b
 #hud .chip,#hud>.btn,#dctl .btn,#shopb,#hint,#cost{background:none;border-color:transparent;box-shadow:none}
 #hud .chip,#hud>.btn,#dctl .btn,#shopb,#hint,#cost,#info,#info small{color:#fff;text-shadow:-1px -1px 0 #1a1030,1px -1px 0 #1a1030,-1px 1px 0 #1a1030,1px 1px 0 #1a1030,0 2px 3px #000a}
 #info .btn{text-shadow:none}
-#hud svg,#hud img,#dctl svg,#shopb img,#cost img{filter:drop-shadow(0 0 1px #1a1030) drop-shadow(0 1px 1px #1a1030)}
+#hud svg,#hud img,#hud canvas,#dctl svg,#shopb img,#cost img{filter:drop-shadow(0 0 1px #1a1030) drop-shadow(0 1px 1px #1a1030)}
 #syn .sy{opacity:.7}#syn .sy.on{opacity:1;color:#fff}#syn .sy.z{opacity:.5}
 #cost.no,#hud #cnt.no{color:#ff8a9a}
 #tray.off{filter:none}#tray.off #dw{filter:grayscale(.7) brightness(.7)}
@@ -205,7 +205,7 @@ body:has(#ov[hidden]) #ver,body:has(#sheet.ush) #ver,body:has(#sheet.cmp) #ver,b
 <div id="banner"></div>
 <button id="ver" type="button">v1.0</button>
 <div id="ov" hidden><div class="sheet" id="sheet"></div></div>
-<script src="config.js?v=3.0.26"></script>
-<script src="app-info.js?v=3.0.26"></script>
-<script src="game.js?v=3.0.26"></script>
+<script src="config.js?v=3.0.27"></script>
+<script src="app-info.js?v=3.0.27"></script>
+<script src="game.js?v=3.0.27"></script>
 </body></html>
