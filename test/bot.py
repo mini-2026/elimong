@@ -17,6 +17,7 @@ ap.add_argument('--hid', type=int, default=1)  # 1=숨은 소환수 적극 합�
 ap.add_argument('--duel', type=int, default=0)  # 1=소환수 단독 성능 측정
 ap.add_argument('--ds', type=int, default=7)  # duel 라운드 (높을수록 DPS 차이가 잘 보임)
 ap.add_argument('--place', default='smart')  # smart=진형 | random=아무렇게나
+ap.add_argument('--gv', default='')  # 수호 별자리(el,hid,card,…)
 ap.add_argument('--seed', type=int, default=0)  # 0이 아니면 Math.random 고정(전후 비교용)
 ap.add_argument('--out', default='/tmp/res.json')
 A = ap.parse_args()
@@ -42,7 +43,11 @@ TIERS = {
              'res2', 'card4', 'awk2', 'int3', 'c3', 'egg2', 'dt3', 'rs5', 'ec5', 'st5'],
 }
 TIERS['all6'] = TIERS['all5'] + ['bh1', 'bh2', 'bh3', 'bh4', 'bh5', 'bd1', 'bd2', 'bd3', 'bd4', 'bd5', 'ct1', 'ct2', 'ct3', 'ct4', 'ct5']
+TIERS['full'] = TIERS['all6'] + ['mut', 'fork2', 'k1', 'k2', 'k3']
 TIERS['mid2'] = TIERS['mid'] + ['bh1', 'bd1', 'ct1']
+# 별자리를 띄엄띄엄 40개쯤 연 사람
+TIERS['mid3'] = TIERS['all'] + ['rr', 'gd', 'chest', 'fork', 'mut', 'up', 'rs', 'int2', 'rs1', 'rs2', 'rl2', 'ec1', 'ec2', 'st1', 'st2', 'bh1', 'bh3', 'bd1', 'bd2', 'ct1', 'ct2', 'ct3']
+TIERS['mid4'] = TIERS['all5']  # 55개쯤
 TIERS['zero2'] = ['bh1', 'bd1', 'ct1']
 
 HOOK = r"""
@@ -82,12 +87,12 @@ function cardScore(t,pol){if(pol==='random')return Math.random();const els={};G.
  else if(/★1/.test(t))s=1;else if(/흙 소환수 받는/.test(t))s=1+(els.E||0)/10;else if(/숨은 소환수 한도/.test(t))s=1.4;else if(/폭발/.test(t))s=2.3;
  return s+Math.random()*.8}
 function pickCard(st,pol){cards();const bs=[...document.querySelectorAll('[data-c]')];let best=null,bv=-1;for(const b of bs){const t=b.innerText.replace(/\s+/g,' ').trim(),v=cardScore(t,pol);if(v>bv){bv=v;best=[b,t]}}
- if(best){st.cards.push(best[1].replace(/^\S+\s/,''));best[0].click()}}
-let __HID=1;function play(o){__HID=o.hid;window.__SYNC=1;window.__NOHUD=1;setMeta(o.ids);META.sel={map:o.map,L:o.L};start('normal');const g=G,st={seq:'',place:o.place,map:o.map,L:o.L,tier:o.tier,rolls:0,spent:0,awk:0,hid:{},shop:{},cards:[],stages:[],els:g.els.join('')};
+ if(best){st.cards.push(best[1].replace(/^\S+\s/,''));best[0].click();if(G.cp){const o=[...document.querySelectorAll('[data-c]')].filter(x=>!x.disabled);if(o.length)o[0].click()}}}
+let __HID=1;function play(o){__HID=o.hid;window.__SYNC=1;window.__NOHUD=1;setMeta(o.ids);META.sel={map:o.map,L:o.L,gv:o.gv||'',nm:1,ld:o.ld||'m',hx:0};META.hs={};META.gs={};META.tr='';start('normal');const g=G,st={seq:'',place:o.place,map:o.map,L:o.L,tier:o.tier,rolls:0,spent:0,awk:0,hid:{},shop:{},cards:[],stages:[],els:g.els.join('')};
  const DT=.05;let guard=0;
  while(!g.over&&g.state!=='win'&&guard++<200){
   // 정비 시간
-  if(g.rp&&typeof relGain==='function'){const ks=RLK.filter(k=>!hasR(k));g.rp=0;if(ks.length)relGain(ks[Math.floor(Math.random()*ks.length)])}
+  if(g.rp&&typeof relGain==='function'){const ks=relPool();while(g.rp>0){g.rp--;if(ks.length)relGain(ks.splice(Math.floor(Math.random()*ks.length),1)[0])}}
   if(g.cp)pickCard(st,o.cardpol);
   const c0=g.coins;awaken(st);shopBuy(st);for(let k=0;k<40;k++){doMerges(st);if(!rollOnce(st))break}doMerges(st);if(o.place==='smart')arrange();else if(o.place==='deep')deep();
   const S=g.stage,boss=S%10===0,elite=!boss&&S>=5&&S%5===0||(!boss&&S>=5);
@@ -97,7 +102,7 @@ let __HID=1;function play(o){__HID=o.hid;window.__SYNC=1;window.__NOHUD=1;setMet
   rec.t=Math.round(t);rec.mid=mid;rec.end=g.units.length;rec.coinsEnd=g.coins;st.stages.push(rec);
   if(t>=900&&g.state==='play'){st.timeout=S;break}
  }
- st.hidp=o.hid;st.win=g.state==='win';st.stage=g.stage;st.kills=g.kills;st.final=g.units.map(u=>u.hid||(u.el+u.st)+(u.aw?'*':''));
+ st.hidp=o.hid;st.hs=Object.keys(META.hs);st.win=g.state==='win';st.stage=g.stage;st.kills=g.kills;st.final=g.units.map(u=>u.hid||(u.el+u.st)+(u.aw?'*':''));
  if(!st.win&&g.en){st.killer=g.en.filter(e=>e.hp>0).map(e=>e.type);}
  if(!g.over&&!st.win)g.over=true;return st}
 // 같은 소환수 3마리만 두고 스테이지 S를 돌려 처치 시간(DPS)·생존을 잰다. inv=1이면 무적
@@ -165,7 +170,7 @@ def main():
         t0 = time.time()
         for i, (tier, m, L) in enumerate(jobs):
             try:
-                r = pg.evaluate('o=>__T.play(o)', {'ids': TIERS[tier], 'map': m, 'L': L, 'tier': tier, 'cardpol': A.cardpol, 'hid': A.hid, 'place': A.place})
+                r = pg.evaluate('o=>__T.play(o)', {'ids': TIERS[tier], 'map': m, 'L': L, 'tier': tier, 'cardpol': A.cardpol, 'hid': A.hid, 'place': A.place, 'gv': A.gv})
                 res.append(r)
             except Exception as e:
                 errs.append(f'bot {tier}/{m}/{L}: {e}'[:300])
