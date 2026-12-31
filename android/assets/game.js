@@ -186,20 +186,20 @@ const ND={};[
  {id:'ct4',i:'n_ct4',n:'마나 출발',d:'라운드를 시작하면 모든 소환수 스킬 충전 40%',c:150},
  {id:'ct5',i:'n_ct5',n:'마무리 일격',d:'체력 15% 이하인 적에게 주는 피해 +50%',c:200}].forEach(n=>ND[n.id]=n);
 const ULN=[
- {t:'원소',c:'#4fd6a6',k:[[['A'],['E'],['res','res2'],['cv']]]},
- {t:'숨은 소환수',c:'#ff9a5d',k:[[['h_mg'],['h_st'],['h_sd'],['egg','egg2']]]},
- {t:'카드 주사위',c:'#b48aff',k:[[['card','card4'],['rr'],['c1','c2','c3'],['luck'],['dt2','dt3']]]},
- {t:'상점',c:'#ffe066',k:[[['shop'],['s1'],['gd'],['rs'],['ec2']]]},
- {t:'성장',c:'#ff7a8a',k:[[['cap1','cap2','cap3'],['hp1'],['awk','awk2'],['up']]]},
- {t:'코인 결정',c:'#f0b35a',k:[[['sell'],['gold1','ec1'],['ec3','ec5'],['int2','int3'],['ec4']]]},
- {t:'유물',c:'#ffcf3d',k:[[['rs1'],['rl2','rs4'],['rs2','rs5'],['boss'],['rs3']]]},
- {t:'모험',c:'#9be36b',k:[[['chest'],['fork','fork2'],['mut']]]},
- {t:'출발',c:'#c9b8ff',k:[[['st1'],['st2'],['st3'],['st5'],['st4']]]},
- {t:'보스',c:'#ff6b6b',k:[[['bh1','bh2'],['bh3'],['bh4'],['bh5']],[['bd1','bd3'],['bd2'],['bd4'],['bd5']]]},
- {t:'전투 기술',c:'#5fb8ff',k:[[['ct1'],['ct2'],['ct3'],['ct4'],['ct5']]]},
- {t:'꾸미기',c:'#7fd0ff',k:[[['k1','k2'],['k3'],['rb']]]}];
+ {t:'원소',i:'ev_swirl',c:'#4fd6a6',k:[[['A'],['E'],['res','res2'],['cv']]]},
+ {t:'숨은 소환수',i:'dark2',c:'#ff9a5d',k:[[['h_mg'],['h_st'],['h_sd'],['egg','egg2']]]},
+ {t:'카드 주사위',i:'iCard',c:'#b48aff',k:[[['card','card4'],['rr'],['c1','c2','c3'],['luck'],['dt2','dt3']]]},
+ {t:'상점',i:'iShop',c:'#ffe066',k:[[['shop'],['s1'],['gd'],['rs'],['ec2']]]},
+ {t:'성장',i:'n_hp1',c:'#ff7a8a',k:[[['cap1','cap2','cap3'],['hp1'],['awk','awk2'],['up']]]},
+ {t:'코인 결정',i:'n_ec1',c:'#f0b35a',k:[[['sell'],['gold1','ec1'],['ec3','ec5'],['int2','int3'],['ec4']]]},
+ {t:'유물',i:'iChestO',c:'#ffcf3d',k:[[['rs1'],['rl2','rs4'],['rs2','rs5'],['boss'],['rs3']]]},
+ {t:'모험',i:'n_fork',c:'#9be36b',k:[[['chest'],['fork','fork2'],['mut']]]},
+ {t:'출발',i:'n_st1',c:'#c9b8ff',k:[[['st1'],['st2'],['st3'],['st5'],['st4']]]},
+ {t:'보스',i:'boss',c:'#ff6b6b',k:[[['bh1','bh2'],['bh3'],['bh4'],['bh5']],[['bd1','bd3'],['bd2'],['bd4'],['bd5']]]},
+ {t:'전투 기술',i:'n_ct2',c:'#5fb8ff',k:[[['ct1'],['ct2'],['ct3'],['ct4'],['ct5']]]},
+ {t:'꾸미기',i:'n_k1',c:'#7fd0ff',k:[[['k1','k2'],['k3'],['rb']]]}];
 // p: 먼저 열어야 하는 해금(같은 칸의 앞 단계, 첫 단계면 바로 위 칸의 첫 단계)
-const TREE=ULN.map(l=>({t:l.t,c:l.c,k:l.k,n:l.k.flat(2).map(i=>ND[i])}));ULN.forEach(l=>l.k.forEach(q=>q.forEach((c,i)=>c.forEach((id,j)=>{const n=ND[id];n.ln=l;n.cell=c;n.p=j?c[j-1]:i?q[i-1][0]:''}))));
+const TREE=ULN.map(l=>({t:l.t,i:l.i,c:l.c,k:l.k,n:l.k.flat(2).map(i=>ND[i])}));ULN.forEach(l=>l.k.forEach(q=>q.forEach((c,i)=>c.forEach((id,j)=>{const n=ND[id];n.ln=l;n.cell=c;n.p=j?c[j-1]:i?q[i-1][0]:''}))));
 const MUT={fast:{e:'🏃',n:'빠른 적',d:'적이 30% 빨라요 · 적을 쓰러뜨리면 💰 +1'},glass:{e:'⚔️',n:'유리 대포',d:'소환수 공격 +30% · 체력 -20%'},rich:{e:'💰',n:'부자 출발',d:'시작 💰 +40 · 적 체력 +15%'},cheap:{e:'🎲',n:'싼 주사위',d:'소환 비용 -2 · 적 공격 +20%'},giant:{e:'🗿',n:'거인 습격',d:'적 수 -25% · 적 체력 +40%'}},MUTK=Object.keys(MUT);const HCS={shield:{i:'tShield',n:'방패 부대',d:'일반 적 25%가 방패를 들어요(받는 피해 -40%)'},dash:{i:'tDash',n:'돌격 명령',d:'일반 적 20%가 자주 돌진해요'},heal:{i:'tHeal',n:'치유 주술',d:'일반 적 8%가 주변 적을 회복해요'},swarm:{i:'tSplit',n:'대군',d:'적 수 +20%'},rage:{i:'m_glass',n:'분노',d:'적 공격 +25%'}},HCK=Object.keys(HCS),HCR=[6,12,18,24],HCo=k=>!!(G&&G.hc&&G.hc.includes(k)),RL={rF:{i:'r_F',n:'불씨 부적',d:'불 소환수 공격 +25%'},rW:{i:'r_W',n:'물방울 목걸이',d:'물 소환수 공격 +25%'},rA:{i:'r_A',n:'바람 깃털',d:'바람 소환수 공격 +25%'},rE:{i:'r_E',n:'대지의 심장',d:'흙 소환수 공격 +25%'},rAtk:{i:'r_atk',n:'전투 깃발',d:'모든 소환수 공격 +10%'},rHp:{i:'r_hp',n:'거북 등껍질',d:'모든 소환수 체력 +20%'},rSpd:{i:'r_spd',n:'바람 모래시계',d:'공격 속도 +10%'},rMp:{i:'i_mp',n:'마나 수정',d:'스킬 충전 +25%'},rPig:{i:'n_gold1',n:'황금 저금통',d:'라운드를 깰 때마다 💰 +5'},rDice:{i:'r_dice',n:'행운 주사위',d:'소환 비용 -1'},rGem:{i:'iGem',n:'반짝 보석',d:'판이 끝나면 💎 +12'},rCap:{i:'r_cap',n:'확장 깃대',d:'소환 한도 +2',nw:1},rInt:{i:'r_int',n:'황금 이자',d:'이자 상한 💰 +5',nw:1},rStar:{i:'r_star',n:'별 조각',d:'라운드를 깰 때마다 무료 주사위 1번',nw:1},rSell:{i:'r_sell',n:'상인의 저울',d:'소환수 판매 가격 2배',nw:1},rBurn:{i:'r_burn',n:'화염 인장',d:'화상 피해 2배',nw:2},rChain:{i:'r_chain',n:'폭탄 씨앗',d:'쓰러진 적이 주변에 폭발',nw:2},rCrown:{i:'r_crown',n:'정령 왕관',d:'숨은 소환수 한도 +1',nw:2},rMag:{i:'r_mag',n:'황금 자석',d:'적을 쓰러뜨릴 때 💰 +1',nw:2}},RLK=Object.keys(RL),relDup=k=>hasR(k)||!!(G&&G.buff[{rBurn:'burn2',rChain:'chain',rCrown:'hcap',rMag:'coinb'}[k]]),relPool=()=>RLK.filter(k=>!relDup(k)&&(!('FWAE'.includes(k[1])&&k.length===2)||!G||(G.els||[]).includes(k[1]))&&(!G||(k!=='rBurn'||canBurn())&&(k!=='rCrown'||canHid()))&&(!RL[k].nw||has(RL[k].nw===2?'rs4':'rl2'))),hasR=k=>!!(G&&G.rel&&G.rel.includes(k)),relItem=k=>({id:'rl',r:k,i:RL[k].i,n:RL[k].n,d:'유물 · '+RL[k].d,p:has('rs3')?60:90,sold:false});function relGain(k){const g=G;if(!g||!RL[k]||hasR(k))return;g.rel=g.rel||[];g.rel.push(k);const b=g.buff;if('FWAE'.includes(k[1])&&k.length===2)b[k[1]]*=1.25;else if(k==='rAtk')b.atk+=.1;else if(k==='rHp'){b.hp*=1.2;for(const u of g.units){u.max*=1.2;u.hp*=1.2}}else if(k==='rSpd')b.spd*=1.1;else if(k==='rMp')b.mp+=.25;else if(k==='rGem')g.bonusGem=(g.bonusGem||0)+12;else if(k==='rCap')b.cap+=2;else if(k==='rBurn')b.burn2=1;else if(k==='rChain')b.chain=1;else if(k==='rCrown')b.hcap=1;else if(k==='rMag')b.coinb=1;banner(`[[${RL[k].i}]] 유물: ${RL[k].n}`);hud()}function relPick(){const g=G;if(!g||g.over||!g.rp)return;if(!$('ov').hidden){setTimeout(()=>{if(G===g)relPick()},500);return}const rn=has('rs5')?5:has('rs2')?4:3,rp0=relPool(),o=(g.rpk||[]).length&&g.rpk.every(k=>rp0.includes(k))?g.rpk.slice(0,rn):shuf(rp0).slice(0,rn);if(!o.length){g.rp=0;return}g.rpk=o;g.paused=true;saveRun();sheet(`<h2>[[iChestO]] 유물을 하나 골라요</h2><p>이번 판 동안 계속 효과가 있어요</p><div class="rc" style="grid-template-columns:repeat(${o.length},minmax(0,1fr))">${o.map(k=>`<button class="card" data-rl="${k}"><b class="ri">${ICO(RL[k].i)}</b><span>${RL[k].n}<br><small>${RL[k].d}</small></span></button>`).join('')}</div>`,false);$('sheet').classList.add('cmp');document.querySelectorAll('[data-rl]').forEach(x=>x.onclick=()=>{g.rp=0;g.rpk=[];g.paused=false;closeSheet();relGain(x.dataset.rl);saveRun()})}hcTr=()=>{const r=Math.random();let a=0;for(const[k,p]of[['shield',.25],['dash',.2],['heal',.08]])if(HCo(k)){a+=p;if(r<a)return k}return ''};
 const MU=k=>G&&G.mut===k;TREE.forEach(c=>c.n.forEach(n=>{if(!n.i)n.i={card:'iCard',shop:'iShop',awk:'iAwk'}[n.id]||'n_'+n.id}));Object.assign(MUT.fast,{i:'m_fast'});MUT.glass.i='m_glass';MUT.rich.i='n_gold1';MUT.cheap.i='c_disc';MUT.giant.i='m_giant';MUTK.forEach(k=>MUT[k].e=`[[${MUT[k].i}]]`);
 // 오늘의 도전: 날짜로 맵·원소·규칙·리더가 정해지고, 모두 같은 해금으로 해요
@@ -548,24 +548,57 @@ const cellNow=c=>ND[c.find(id=>!has(id))||c[c.length-1]];
 function firstNeed(nd){for(let i=0;i<30;i++){const st=nodeState(nd);if(st==='lock')nd=ND[nd.p];else if(st==='cond'&&ND[nd.need])nd=ND[nd.need];else break}return nd}
 // 처음에는 판이 바로 달라지는 해금부터 추천해요(판매 → 보상 카드 → 바람 → 흙)
 const recN=()=>['sell','card','A','E'].find(k=>['open','poor'].includes(nodeState(ND[k])))||'';
-function shop(sel,fresh){const all=Object.values(ND),own=all.filter(n=>has(n.id)).length,opn=all.filter(n=>nodeState(n)==='open');
- if(!sel)sel=recN()||(opn.length?opn.reduce((x,y)=>y.c<x.c?y:x).id:'');if(sel)sel=cellNow(ND[sel].cell).id;
+// 해금 화면 '별자리 바퀴': 바퀴를 돌려 12종류 중 하나를 고르면 오른쪽에 그 별자리(해금 칸)가 크게 나와요
+const SWP={3:[[[.16,.68],[.5,.24],[.84,.66]],[[.16,.26],[.5,.7],[.84,.3]]],4:[[[.1,.68],[.37,.24],[.64,.66],[.9,.26]],[[.1,.26],[.38,.62],[.65,.22],[.9,.64]]],5:[[[.06,.3],[.28,.72],[.5,.26],[.72,.72],[.94,.3]],[[.06,.7],[.27,.3],[.5,.74],[.73,.28],[.94,.7]],[[.06,.24],[.28,.66],[.5,.3],[.72,.74],[.94,.3]]],8:[[[.07,.12],[.36,.02],[.65,.12],[.94,.02],[.07,.74],[.36,.86],[.65,.74],[.94,.86]]]};
+const swP=i=>{const s=SWP[TREE[i].k.flat().length];return s[i%s.length]},swL=nd=>TREE.findIndex(l=>l.n.includes(nd));
+// 별 하나의 상태: own 다 열림 · part 다음 단계 있음 · lock 앞 칸부터 · open 살 수 있는 칸
+const swS=c=>{const nd=cellNow(c),st=nodeState(nd);return st==='own'?'own':has(c[0])?'part':st==='lock'||st==='cond'?'lock':'new'};
+const swCan=l=>l.n.some(n=>nodeState(n)==='open'),swPick=l=>{const f=l.k.flat(),q=x=>f.find(c=>x(nodeState(cellNow(c)),c));return cellNow(q((t,c)=>t==='open'&&!has(c[0]))||q(t=>t==='open')||q(t=>t==='poor')||f[0]).id};
+let SWA=0;
+function swWheel(at){const r1=172,r0=74,g=a=>a*Math.PI/180,X=(r,a)=>(200+r*Math.cos(g(a))).toFixed(1),Y=(r,a)=>(200+r*Math.sin(g(a))).toFixed(1),ln=(x,y,z,w,c,o,k)=>`<line x1="${x}" y1="${y}" x2="${z}" y2="${w}" stroke="${c}" stroke-width="${k}" opacity="${o}"/>`,GD='#e8c56a';
+ let s=`<circle cx="200" cy="200" r="${r1}" fill="#0c0730" opacity=".75"/>`+[[r1,2,1],[r1+22,1,.5],[r0,1.5,1]].map(([r,w,o])=>`<circle cx="200" cy="200" r="${r}" fill="none" stroke="${GD}" stroke-width="${w}" opacity="${o}"/>`).join(''),h='';for(let i=0;i<72;i++){const r=r1+(i%6?16:9);s+=ln(X(r,i*5),Y(r,i*5),X(r1+22,i*5),Y(r1+22,i*5),GD,.6,1)}
+ TREE.forEach((l,i)=>{const a=i*30,c=Math.cos(g(a+90)),n=Math.sin(g(a+90)),m=swP(i).map(([x,y])=>{const u=(x-.5)*60,v=(y-.45)*42;return[+X(141,a)+u*c-v*n,+Y(141,a)+u*n+v*c]}),cs=l.k.flat();
+  if(i===at)s+=`<path d="M${X(r0,a-15)} ${Y(r0,a-15)}L${X(r1,a-15)} ${Y(r1,a-15)}A${r1} ${r1} 0 0 1 ${X(r1,a+15)} ${Y(r1,a+15)}L${X(r0,a+15)} ${Y(r0,a+15)}A${r0} ${r0} 0 0 0 ${X(r0,a-15)} ${Y(r0,a-15)}Z" fill="${l.c}" opacity=".2"/>`;s+=ln(X(r0,a-15),Y(r0,a-15),X(r1,a-15),Y(r1,a-15),GD,.3,1);
+  let b=0;l.k.forEach(q=>{q.forEach((x,j)=>{if(j){const p=m[b+j-1],z=m[b+j],on=has(x[0]);s+=ln(p[0],p[1],z[0],z[1],on?l.c:'#7d76b0',.85,on?2:1)}});b+=q.length});
+  cs.forEach((x,j)=>{const on=has(x[0]);if(on)s+=`<circle cx="${m[j][0]}" cy="${m[j][1]}" r="7" fill="${l.c}" opacity=".3"/>`;s+=`<circle cx="${m[j][0]}" cy="${m[j][1]}" r="${on?3.6:2.4}" fill="${on?'#fff':'#9a93c8'}"/>`});
+  if(swCan(l))s+=`<circle cx="${X(r1+11,a)}" cy="${Y(r1+11,a)}" r="4.5" fill="#F5B400"/>`;
+  h+=`<button class="swb" data-w="${i}" style="left:${X(122,a)}px;top:${Y(122,a)}px" aria-label="${l.t}"></button><span class="swi" style="left:${X(96,a)}px;top:${Y(96,a)}px;transform:rotate(${-SWA}deg);opacity:${i===at?1:.75}">${ICO(l.i)}</span>`});
+ return`<div id="swh" style="transform:rotate(${SWA}deg)"><svg width="400" height="400" aria-hidden="true">${s}</svg>${h}</div>`}
+let SKY='';
+function shop(sel,fresh){const all=Object.values(ND),own=all.filter(n=>has(n.id)).length,opn=all.filter(n=>nodeState(n)==='open'),first=!$('sheet').classList.contains('ush')||$('ov').hidden;
+ if(!sel)sel=recN()||(opn.length?opn.reduce((x,y)=>y.c<x.c?y:x).id:'A');sel=cellNow(ND[sel].cell).id;
+ const nd=ND[sel],at=swL(nd),l=TREE[at],st=nodeState(nd),cs=l.k.flat(),two=l.k.length>1,lv=nd.cell.filter(has).length,f=firstNeed(nd),done=l.n.every(n=>has(n.id));
+ // 바퀴는 고른 별자리가 화살표(오른쪽)에 오도록 가까운 쪽으로 돌아가요
+ const from=first?-at*30:SWA,to=from+((-at*30-from)%360+540)%360-180;SWA=from;
+ const bw=innerWidth,bh=innerHeight,sc=Math.min(bh/400,bw/860),VW=bw/sc,VH=bh/sc,dy=Math.round((VH-400)/2),ws=Math.min((VH-58)/392,VW*.4/392,1.1),R=196*ws,CX=R+8,CY=VH/2+(dy>30?10:22),X0=CX+R+36,W0=VW-X0-12,SX=X0+50,SW=W0-100,SY=(two?104:120)+dy,SH=two?172:138,P=swP(at);
  const dots=c=>c.length>1?`<span class="dt">${c.map(id=>`<i${has(id)?' class="on"':''}></i>`).join('')}</span>`:'';
- const nb=c=>{const nd=cellNow(c),st=nodeState(nd),lk=(st==='lock'||st==='cond')&&!has(c[0]);return`<button class="rn ${lk?st:st==='own'?'own':(st==='open'?'open':'poor')+(has(c[0])?' part':'')}${sel===nd.id?' sel':''}${fresh&&c.includes(fresh)?' got':''}" data-n="${nd.id}" aria-label="${nd.n}"><span class="gm">${ICO(lk?'iLock':nd.i)}${lk?'':dots(c)}</span><span class="tg">${st==='own'?'✓':lk?'':'💎'+nd.c}</span></button>`};
- let h=`<div class="uh"><h2>${ICO('iTree')} 해금</h2><span class="gp">${ICO('iGem')} ${META.gem}</span><div class="up"><i style="width:${Math.round(own/all.length*100)}%"></i></div><small>${own}/${all.length}</small></div><div class="ub"><div class="lanes">`;
- h+=TREE.map(l=>`<div class="lane${l.k.length>1?' w2':''}" style="--c:${l.c}"><b>${l.t.split(' ').map(x=>`<i>${x}</i>`).join('')}<em>${l.n.filter(n=>has(n.id)).length}/${l.n.length}</em></b><div class="lc">`+l.k.map(q=>'<div>'+q.map((c,i)=>(i?`<i class="lk${has(q[i-1][0])?' on':''}"></i>`:'')+nb(c)).join('')+'</div>').join('')+'</div></div>').join('');
- h+=`</div><div class="dp"><div id="nd">${opn.length?'':`<p>${own===all.length?'모든 해금을 열었어요':'판을 끝내면 💎 원소 결정을 받아요. 모아서 새 기능을 열어요'}</p>`}</div><button class="btn" id="back">뒤로</button></div></div>`;
- // 칸을 눌러 다시 그릴 때는 보던 자리를 그대로 두고, 처음 열 때만 고른 칸으로 옮겨요
- const pl=document.querySelector('.ush .lanes'),px=pl&&[pl.scrollLeft,pl.scrollTop,$('sheet').scrollTop];
- sheet(h,false);$('sheet').classList.add('ush');if(px){const l=document.querySelector('.ush .lanes');l.scrollLeft=px[0];l.scrollTop=px[1];$('sheet').scrollTop=px[2]}else{const se=document.querySelector('.rn.sel');if(se)se.scrollIntoView({block:'nearest',inline:'nearest'})}$('back').onclick=home;
+ if(!SKY){let r=7;const q=()=>(r=r*16807%2147483647)/2147483647;for(let i=0;i<190;i++)SKY+=`<circle cx="${(q()*100).toFixed(1)}%" cy="${(q()*100).toFixed(1)}%" r="${(q()*1.2+.3).toFixed(1)}" fill="#fff" opacity="${(q()*.6+.1).toFixed(2)}"/>`}
+ let lk='',b=0;l.k.forEach(q=>{q.forEach((c,i)=>{if(i){const p=P[b+i-1],z=P[b+i],on=has(c[0]);lk+=`<line x1="${SX+p[0]*SW}" y1="${SY+p[1]*SH}" x2="${SX+z[0]*SW}" y2="${SY+z[1]*SH}" stroke="${on?l.c:'#6a63a0'}" stroke-width="${on?4:2}" stroke-linecap="round"${on?'':' stroke-dasharray="1 9"'}/>`}});b+=q.length});
+ const stars=cs.map((c,i)=>{const n=cellNow(c),t=swS(c),pr=t==='new'||t==='part';return`<button class="sws ${t}${c===nd.cell?' sel':''}${fresh&&c.includes(fresh)?' got':''}" data-n="${n.id}" style="left:${(SX+P[i][0]*SW).toFixed(1)}px;top:${(SY+P[i][1]*SH).toFixed(1)}px"><span class="so">${ICO(n.i)}${t==='lock'?'':dots(c)}</span><span class="sn">${n.n}${pr?`<br><em>${ICO('iGem')}${n.c}</em>`:''}</span></button>`}).join('');
+ const act=st==='own'?(nd.id==='mut'?`<button class="btn" id="nmb">${META.sel.nm?'꺼짐 · 켜기':'켜짐 · 끄기'}</button>`:'<span class="ok">✓ 해금했어요</span>'):st==='lock'||st==='cond'?(f===nd?`<span class="ok">${nd.nd} 필요</span>`:`<button class="btn" id="fst">먼저 열기<br><b>${f.n}</b></button>`):`<button class="btn${META.gem>=nd.c?' main':''}" id="buy" ${META.gem<nd.c?'disabled':''}>${META.gem<nd.c?`💎 ${nd.c-META.gem}개<br>더 필요해요`:'💎 '+nd.c}</button>`;
+ sheet(`<svg class="sky" aria-hidden="true">${SKY}</svg><div class="swz" style="width:${VW}px;height:${VH}px;transform:scale(${sc});--c:${l.c}"><div class="uh" style="right:${66/sc}px"><h2>해금</h2><span class="gp">💎 ${META.gem}</span><small>${own}/${all.length}</small></div>`+
+ `<div class="swq" style="left:${CX-200}px;top:${CY-200}px;transform:scale(${ws})">${swWheel(at)}<div class="hub">${ICO(l.i)}</div><i class="ptr"></i></div>`+
+ `<div class="em${done?' full':''}" style="left:${X0+W0/2}px;top:${196+dy}px">${ICO(l.i)}</div><h3 style="left:${X0}px;width:${W0}px;top:${50+dy}px">${l.t}<small>${l.n.filter(n=>has(n.id)).length}/${l.n.length}</small></h3><svg class="lks" width="${VW}" height="${VH}" aria-hidden="true"><g>${lk}</g></svg>${stars}`+
+ `<div class="swd" style="left:${X0}px;width:${W0}px;bottom:${10+dy}px">${ICO(nd.i)}<div><b>${nd.n}</b>${dots(nd.cell)}${recN()===nd.id?'<em>추천</em>':''}<p>${nd.d}${nd.cell.length>1&&lv&&st!=='own'?`<br><small>✓ ${ND[nd.cell[lv-1]].d}</small>`:''}${st!=='own'&&!needOk(nd)?`<br><small>조건: ${nd.nd}</small>`:''}</p></div>${act}</div><button id="back" hidden>뒤로</button></div>`,false);
+ $('sheet').classList.add('ush');$('back').onclick=home;
+ // 설명이 길거나 글자를 크게 해서 별 이름이 설명 칸에 닿으면 별자리 높이를 조금 줄여요
+ {const el=[...document.querySelectorAll('.sws')],bt=document.querySelector('.swd').getBoundingClientRect().top,ov=(Math.max(...el.map(x=>x.getBoundingClientRect().bottom))-bt)/sc+4;if(ov>0){const m=Math.max(...P.map(x=>x[1]))*SH,k=Math.max(.6,(m-ov)/m);el.forEach((x,i)=>x.style.top=(SY+P[i][1]*SH*k).toFixed(1)+'px');document.querySelector('.lks g').setAttribute('transform',`translate(0 ${SY}) scale(1 ${k}) translate(0 ${-SY})`)}}
+ const wh=$('swh'),spin=(a,go)=>{wh.classList.toggle('go',!!go);wh.style.transform=`rotate(${a}deg)`;wh.querySelectorAll('.swi').forEach(x=>x.style.transform=`rotate(${-a}deg)`)};
+ if(to!==from){wh.offsetWidth;requestAnimationFrame(()=>spin(to,1))}SWA=to;
+ const go=i=>shop(swPick(TREE[(i+12)%12]));let mv=0,D=null;
+ // 손가락으로 돌리기: 놓으면 가장 가까운 별자리로 맞춰요
+ const q=document.querySelector('.swq'),an=e=>{const r=q.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+ q.onpointerdown=e=>{D={a:an(e),s:SWA,x:e.clientX,y:e.clientY};mv=0};
+ q.onpointermove=e=>{if(!D)return;if(!mv&&Math.hypot(e.clientX-D.x,e.clientY-D.y)>8){mv=1;try{q.setPointerCapture(e.pointerId)}catch(x){}}if(mv){const a=an(e);D.s+=((a-D.a)%360+540)%360-180;D.a=a;SWA=D.s;spin(SWA)}};
+ q.onpointerup=q.onpointercancel=()=>{if(D&&mv)go(((Math.round(-SWA/30)%12)+12)%12);D=null};
+ document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{if(!mv&&+b.dataset.w!==at)go(+b.dataset.w)});
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>shop(b.dataset.n));
- if(sel){const nd=ND[sel],st=nodeState(nd),c=nd.cell,lv=c.filter(has).length,f=firstNeed(nd);
-  $('nd').innerHTML=TX(`<div class="dh" style="--c:${nd.ln.c}"><span>${ICO(nd.i)}</span><div><small>${nd.ln.t}${recN()===nd.id?' · 추천':''}</small><b>${nd.n}</b>${dots(c)}</div></div>${c.length>1&&lv&&st!=='own'?`<p class="had">✓ ${ND[c[lv-1]].d}</p>`:''}<p>${nd.d}${st!=='own'&&!needOk(nd)?`<br><small>조건: ${nd.nd}</small>`:''}</p>${st==='own'?(nd.id==='mut'?`<button class="btn" id="nmb">${META.sel.nm?'꺼져 있어요 · 켜기':'켜져 있어요 · 끄기'}</button>`:'')+`<button class="btn" disabled>✓ ${c.length>1?'최고 단계예요':'해금했어요'}</button>`:st==='lock'||st==='cond'?`<p>💎 ${nd.c}</p>`+(f===nd?`<button class="btn" disabled>${nd.nd} 필요</button>`:`<button class="btn" id="fst">먼저 열기: <i>${f.n}</i></button>`):`<button class="btn${META.gem>=nd.c?' main':''}" id="buy" ${META.gem<nd.c?'disabled':''}>${META.gem<nd.c?'💎 '+(nd.c-META.gem)+'개 더 필요해요':'💎 '+nd.c+'로 해금'}</button>`}`);
-  if($('nmb'))$('nmb').onclick=()=>{META.sel.nm=META.sel.nm?0:1;saveMeta();shop('mut')};
-  if($('fst'))$('fst').onclick=()=>{shop(f.id);const x=document.querySelector('.rn.sel');if(x)x.scrollIntoView({block:'nearest',inline:'center'})};
-  // 같은 자리에서 다음 단계가 이어지니, 두 번 눌러 함께 사지 않게 산 직후 잠깐 쉬어요
-  const by=$('buy');if(by&&fresh&&META.gem>=nd.c){by.disabled=true;setTimeout(()=>{by.disabled=false},700)}
-  if(by)by.onclick=()=>{if(nodeState(nd)!=='open')return;META.gem-=nd.c;META.n[nd.id]=1;saveMeta();sfx('evo');banner(`해금! [[${nd.i}]] ${nd.n}`);shop(sel,sel)}}}
+ if($('nmb'))$('nmb').onclick=()=>{META.sel.nm=META.sel.nm?0:1;saveMeta();shop('mut')};
+ if($('fst'))$('fst').onclick=()=>shop(f.id);
+ // 같은 자리에서 다음 단계가 이어지니, 두 번 눌러 함께 사지 않게 산 직후 잠깐 쉬어요
+ const by=$('buy');if(by&&fresh&&META.gem>=nd.c){by.disabled=true;setTimeout(()=>{by.disabled=false},700)}
+ if(by)by.onclick=()=>{if(nodeState(nd)!=='open')return;META.gem-=nd.c;META.n[nd.id]=1;saveMeta();sfx('evo');shop(sel,sel);banner(l.n.every(n=>has(n.id))?`[[${l.i}]] ${l.t} 별자리를 모두 켰어요!`:`해금! [[${nd.i}]] ${nd.n}`)}}
+addEventListener('resize',()=>{if(!$('ov').hidden&&$('sheet').classList.contains('ush')){const x=document.querySelector('.sws.sel');if(x)shop(x.dataset.n)}});
 const msL=k=>{const n=META.ms[k]||0,t=msT(k),x=MST[t];return`<small class="msl">${msB(k)}숙련${t?' '+MST[t-1][1]:''} · ${x?`${n}/${x[0]}라운드`:`${n}라운드`}</small>`};
 function book(inGame){let h='<h2>소환수 도감</h2><p>같은 소환수 3마리를 모으면 진화하고 모습이 바뀌어요</p>';
  for(const el of ORDER){h+=`<div class="row">${[1,2,3].map(i=>seen.has(el+i)?`<span data-ic="${el}${i}"></span>`:`<img class="sil" src="img/${el}${i}.webp" alt="?">`).join('→')}<div><b>${[0,1,2].map(i=>seen.has(el+(i+1))?unm(el,i):'???').join(' → ')}</b><small>${UD[el]}</small>${msL(el)}</div>${has('k1')?`<button class="btn" data-sk="${el}" style="margin:0 0 0 auto;min-height:36px;padding:4px 10px;width:auto" aria-label="모습 바꾸기">${ICO('n_k1')}</button>`:''}</div>`}
