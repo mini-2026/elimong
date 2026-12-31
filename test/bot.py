@@ -60,6 +60,7 @@ function doMerges(st){let any=true,c=0;while(any&&c<40){any=false;c++;
  for(const s of [2,1]){for(const el of 'FWAE'){const g=G.units.filter(u=>!u.hid&&u.el===el&&u.st===s);if(g.length>=3){if(merge(g[0],g[1])){any=true;posUnit(G.units[G.units.length-1]);break}}}if(any)break}
  if(any)continue;
  // 해·달 -> 빛
+ const mg=G.units.find(u=>u.hid==='magma'&&u.hs===1&&!u.aw),tm=G.units.find(u=>u.hid==='storm'&&u.hs===1&&!u.aw);if(__HID&&mg&&tm&&typeof HPAIR!=='undefined'&&merge(mg,tm)){any=true;st.hid.dark2=(st.hid.dark2||0)+1;posUnit(G.units[G.units.length-1]);continue}
  const su=G.units.find(u=>u.hid==='sun'),mo=G.units.find(u=>u.hid==='moon');if(su&&mo&&merge(su,mo)){any=true;st.hid.light=(st.hid.light||0)+1;posUnit(G.units[G.units.length-1]);continue}
  // 숨은 소환수: ★2 짝(남는 것끼리)
  const t2=__HID?G.units.filter(u=>!u.hid&&u.st===2):[];
