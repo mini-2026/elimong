@@ -103,25 +103,103 @@ for(const k in META)if(!['gem','n','clr','clrH','tut','mc','ach','sk','sel','br'
 {const o=META.mc&&typeof META.mc==='object'?META.mc:{},mc={};for(const k of MAPK)mc[k]=[0,10,20,30].includes(+o[k])?+o[k]:0;if(META.clr&&!mc.forest)mc.forest=10;META.mc=mc;{const h0=META.hx&&typeof META.hx==='object'?META.hx:{},hx={};for(const k of MAPK){const v=Math.floor(+h0[k]);hx[k]=mc[k]>=30?Math.min(HXM,v>=1?v:1):0}META.hx=hx}{const d0=META.day&&typeof META.day==='object'?META.day:{},n=(x,b)=>{x=Math.floor(+x);return x>0?Math.min(x,b):0};META.day=/^\d{4}-\d\d-\d\d$/.test(d0.d)?{d:d0.d,r:n(d0.r,10),s:n(d0.s,9999),w:d0.w?1:0}:{d:'',r:0,s:0,w:0};const m0=META.ms&&typeof META.ms==='object'?META.ms:{},ms={};for(const k of MSK)if(Object.prototype.hasOwnProperty.call(m0,k)&&n(m0[k],99999))ms[k]=n(m0[k],99999);META.ms=ms;const u0=META.duo&&typeof META.duo==='object'?META.duo:{},uo={};for(const k of DUOK)if(Object.prototype.hasOwnProperty.call(u0,k)&&u0[k])uo[k]=1;META.duo=uo}const b0=META.br&&typeof META.br==='object'?META.br:{},br={};for(const k of MAPK){const v=Math.floor(+b0[k]);br[k]=v>=0&&v<=30?v:0}META.br=br;
  const a=META.ach&&typeof META.ach==='object'?META.ach:{},ac={};for(const k in a)if(/^[a-z0-9]{1,12}$/.test(k))ac[k]=1;META.ach=ac;
  const k0=META.sk&&typeof META.sk==='object'?META.sk:{},sk={};for(const e of'FWAE')sk[e]=[0,1,2].includes(+k0[e])?+k0[e]:0;sk.sp=k0.sp?1:0;META.sk=sk;
- const s0=META.sel||{};META.sel={map:MAPK.includes(s0.map)?s0.map:'forest',L:[10,20,30].includes(+s0.L)?+s0.L:10,ld:LDK.includes(s0.ld)?s0.ld:'m',hx:Math.max(0,Math.min(HXM,Math.floor(+s0.hx)||0))};const e0=META.end&&typeof META.end==='object'?META.end:{},en={};for(const k of ENDK)if(e0[k])en[k]=1;META.end=en}
+ const s0=META.sel||{};META.sel={map:MAPK.includes(s0.map)?s0.map:'forest',L:[10,20,30].includes(+s0.L)?+s0.L:10,ld:LDK.includes(s0.ld)?s0.ld:'m',hx:Math.max(0,Math.min(HXM,Math.floor(+s0.hx)||0)),nm:s0.nm?1:0};const e0=META.end&&typeof META.end==='object'?META.end:{},en={};for(const k of ENDK)if(e0[k])en[k]=1;META.end=en}
 if(RF)try{localStorage.setItem('ea_tree',JSON.stringify(META))}catch(e){}
 const SKINS=[null,'hue-rotate(150deg)','hue-rotate(250deg) saturate(1.3)'],skinF=el=>META.sk&&META.sk[el]?SKINS[META.sk[el]]:null,SKIMG=new Set([...'FWAE'].flatMap(e=>[e+'1k1',e+'2k1',e+'3k1',e+'1k2',e+'2k2',e+'3k2'])),skinK=(el,st)=>{const n=META.sk&&META.sk[el],k=el+st+'k'+n;return!n?[el+st,null]:SKIMG.has(k)?[k,null]:[el+st,SKINS[n]]};
 const ldOpen=k=>!!DAY||k==='m'||(k==='g'?Object.values(META.mc).some(v=>v>=10):Object.values(META.mc).filter(v=>v>=10).length>=2);
 const mapOpen=m=>!!DAY||!MAPS[m].need||META.mc[MAPS[m].need]>=10,modeOpen=(m,L)=>L===10||META.mc[m]>=L-10;
 const saveMeta=()=>{try{localStorage.setItem('ea_tree',JSON.stringify(META));if(window.saveOk)saveOk()}catch(e){if(window.saveFail)saveFail()}};
-const TREE=[
- {t:'원소',c:'#4fd6a6',n:[{id:'A',i:'eA',e:'🌪️',n:'바람 원소',d:'주사위에 바람새가 나와요',c:30},{id:'E',i:'eE',e:'🪨',n:'흙 원소',d:'주사위에 새싹돌이 나와요',c:40},{id:'res',e:'🔗',n:'원소 공명',d:'같은 원소 소환수가 3마리 이상이면 그 원소 공격 +20%',c:70},{id:'cv',n:'원소 바꾸기',d:'정비 시간에 ★1·★2 소환수를 눌러 💰10으로 다른 원소로 바꿔요(별은 그대로)',c:100},{id:'res2',i:'n_res',n:'원소 공명 II',d:'같은 원소 소환수가 5마리 이상이면 그 원소 공격 +20% 더',c:180,need:'res',nd:'원소 공명 해금'}]},
- {t:'정비',c:'#ffe066',n:[{id:'sell',e:'🏷️',n:'판매',d:'소환수를 눌러 코인으로 팔 수 있어요',c:15},{id:'card',e:'🃏',n:'보상 카드',d:'라운드를 깰 때마다 강화 카드 3장 중 1장을 골라요',c:35},{id:'shop',e:'🏪',n:'상점',d:'라운드 사이에 상점이 열려 소환권·물약을 코인으로 사요',c:60},{id:'rs',n:'상점 새로고침',d:'상점 물건을 💰로 새로 바꿔요(5 → 10 → 15…, 라운드마다 초기화)',c:90,need:'shop',nd:'상점 해금'},{id:'card4',i:'iCard',n:'카드 4장',d:'보상 카드를 3장이 아니라 4장 중에서 골라요',c:150,need:'card',nd:'보상 카드 해금'}]},
- {t:'성장',c:'#F5B400',n:[{id:'cap1',e:'🚩',n:'소환 한도 I',d:'전장에 둘 수 있는 소환수 12 → 16',c:25},{id:'awk',e:'🌟',n:'각성',d:'★3 소환수를 💰로 각성시켜요. 체력·공격 1.5배, 황금 오라 (체력은 회복되지 않아요)',c:70},{id:'cap2',e:'🏰',n:'소환 한도 II',d:'소환수 16 → 20',c:90},{id:'cap3',n:'소환 한도 III',d:'소환수 20 → 24',c:140},{id:'awk2',i:'iAwk',n:'각성 할인',d:'각성 가격 💰50 → 💰35',c:150,need:'awk',nd:'각성 해금'}]},
- {t:'강화',c:'#ff7a8a',n:[{id:'gold1',e:'💰',n:'시작 자금',d:'판을 시작할 때 💰 +20',c:15},{id:'hp1',e:'❤️',n:'튼튼한 몸',d:'모든 소환수 체력 +15%',c:35},{id:'luck',e:'⭐',n:'행운의 주사위',d:'주사위의 💰 면이 ⭐ 면으로 바뀌어요',c:70},{id:'int2',n:'이자 II',d:'라운드를 깰 때 받는 이자 상한 💰8 → 💰15 (💰10마다 +1)',c:110},{id:'int3',i:'n_int2',n:'이자 III',d:'라운드를 깰 때 받는 이자 상한 💰15 → 💰25',c:170}]},
- {t:'특수',c:'#b48aff',n:[{id:'c1',e:'🎴',n:'특수 카드 I',d:'보상 카드에 규칙이 바뀌는 카드 3장 추가: 화상 피해 2배 · 소환 비용 -3 · ★1·★2 공격 +30%',c:40,need:'card',nd:'보상 카드 해금'},{id:'s1',e:'🧰',n:'새 물건',d:'상점에 무료 주사위 · 부활 깃털 · 💰 자석이 나와요',c:50,need:'shop',nd:'상점 해금'},{id:'c2',e:'🃏',n:'특수 카드 II',d:'카드 3장 추가: 흙 받는 피해 -30% · 숨은 소환수 한도 +1 · 쓰러진 적 연쇄 폭발',c:80},{id:'rl2',n:'새 유물',d:'유물 4개 추가: 확장 깃대 · 황금 이자 · 별 조각 · 상인의 저울',c:100},{id:'c3',i:'n_c2',n:'특수 카드 III',d:'카드 3장 추가: 코인 +150 · 다음 소환 3번 ★2 확정 · 부활 깃털 +2',c:160,need:'card',nd:'보상 카드 해금'}]},
- {t:'숨은 소환수',c:'#ff9a5d',n:[{id:'h_mg',e:'🌋',n:'마그마 정령',d:'불★2 + 흙★2로 마그마 정령을 만들 수 있어요',c:45},{id:'h_st',e:'⛈️',n:'폭풍 정령',d:'물★2 + 바람★2로 폭풍 정령을 만들 수 있어요',c:60},{id:'h_sd',e:'🏜️',n:'모래 정령',d:'바람★2 + 흙★2로 모래 정령을 만들 수 있어요',c:75},{id:'egg',n:'정령의 알',d:'상점에 정령의 알(💰90)이 나와요. 열어 둔 숨은 소환수 중 하나가 바로 태어나요',c:120,need:'shop',nd:'상점 해금'},{id:'egg2',i:'n_egg',n:'알 할인',d:'상점 정령의 알 가격 💰90 → 💰60',c:140,need:'shop',nd:'상점 해금'}]},
- {t:'꾸미기',c:'#7fd0ff',n:[{id:'k1',e:'🎨',n:'직업 옷',d:'도감에서 원소마다 소환수를 직업 모습으로 바꿔요: 불 도적 · 물 마법사 · 바람 궁수 · 흙 전사',c:25},{id:'k2',e:'🖌️',n:'화려한 옷',d:'화려하게 빛나는 모습이 하나 더 생겨요',c:40},{id:'k3',e:'✨',n:'반짝이',d:'도감에서 켜면 소환수 주변에 반짝이가 생겨요',c:30},{id:'rb',e:'🌈',n:'무지개 소환수',d:'소환할 때 3% 확률로 무지개 소환수(능력치 1.6배)',c:150,need:'m20',nd:'아무 맵 Normal 클리어'}]},
- {t:'모험',c:'#9be36b',n:[{id:'chest',e:'🎁',n:'보물 상자',d:'5라운드마다 깨면 보물 상자가 열려요: 무료 주사위 · ★2 소환수 · 💰 · 💎 중 하나',c:40},{id:'fork',e:'🧭',n:'갈림길',d:'▶를 누르면 3갈래 길 중 골라요: 평범 · 위험(💰 1.5배) · 보물 · 수련(승급) · 행운(무료 주사위) (보스 라운드 제외)',c:60},{id:'mut',e:'📜',n:'이번 판 규칙',d:'판마다 좋은 점과 나쁜 점이 있는 규칙 1개가 무작위로 붙어요. 판이 끝나면 💎 +20%',c:90},{id:'boss',n:'보스 전리품',d:'10라운드마다 깨면 유물을 하나 더 골라요',c:120},{id:'fork2',i:'n_fork',n:'넓은 갈림길',d:'갈림길이 3갈래 → 4갈래로 늘어나요',c:150}]},
- {t:'도구',c:'#ff9ad5',n:[{id:'rr',e:'🔄',n:'카드 다시 뽑기',d:'보상 카드를 판마다 2번 다시 뽑을 수 있어요',c:35,need:'card',nd:'보상 카드 해금'},{id:'gd',e:'🎲',n:'황금 주사위',d:'상점에 황금 주사위가 나와요. 다음 소환이 ★2로 확정',c:55,need:'shop',nd:'상점 해금'},{id:'up',e:'⬆️',n:'승급',d:'10라운드마다 깨면 ★1 소환수 하나가 ★2로 올라가요',c:80},{id:'dt2',n:'주사위 손재주',d:'다시 굴리기와 원소 고정을 라운드마다 2번씩',c:110},{id:'dt3',i:'n_dt2',n:'주사위 달인',d:'다시 굴리기와 원소 고정을 라운드마다 3번씩',c:180}]},
- {t:'유물',c:'#ffcf3d',n:[{id:'rs1',n:'유물 출발',d:'판을 시작하면 유물 하나를 골라요',c:80},{id:'rs2',n:'유물 4개 중 고르기',d:'유물을 고를 때 3개 → 4개 중에서 골라요',c:100},{id:'rs3',n:'유물 할인',d:'상점 유물 가격 💰90 → 💰60',c:90,need:'shop',nd:'상점 해금'},{id:'rs4',n:'새 유물 II',d:'유물 4개 추가: 화염 인장 · 폭탄 씨앗 · 정령 왕관 · 황금 자석',c:130},{id:'rs5',i:'n_rs2',n:'유물 5개 중 고르기',d:'유물을 고를 때 4개 → 5개 중에서 골라요',c:170}]},
- {t:'경제',c:'#f0b35a',n:[{id:'ec1',n:'시작 자금 II',d:'판을 시작할 때 💰 +30 더',c:60},{id:'ec2',n:'상점 할인',d:'상점 물건 가격 -20% (유물 제외)',c:90,need:'shop',nd:'상점 해금'},{id:'ec3',n:'결정 환전',d:'판이 끝날 때 남은 💰 50개 → 25개마다 💎 1개',c:100},{id:'ec4',n:'엘리트 현상금',d:'엘리트를 쓰러뜨리면 💰 +10',c:110},{id:'ec5',i:'iGem',n:'결정 보너스',d:'판이 끝날 때 받는 💎 +15%',c:200}]},
- {t:'출발',c:'#c9b8ff',n:[{id:'st1',n:'수호 깃털',d:'판을 시작할 때 부활 깃털 1개를 갖고 시작해요',c:70},{id:'st2',n:'무료 주사위',d:'판을 시작할 때 무료 주사위 2번',c:80},{id:'st3',n:'별 출발',d:'판을 시작할 때 ★2 소환수 1마리와 함께 시작해요',c:120},{id:'st4',n:'정령 출발',d:'판을 시작할 때 열어 둔 숨은 소환수 1마리와 함께 시작해요',c:180},{id:'st5',i:'n_gd',n:'황금 출발',d:'판을 시작할 때 다음 소환 2번 ★2 확정',c:160}]},{t:'보스 사냥',c:'#ff6b6b',n:[{id:'bh1',i:'boss',n:'보스 약점',d:'보스에게 주는 피해 +10%',c:60},{id:'bh2',i:'n_bh2',n:'보스 약점 II',d:'보스에게 주는 피해 +10% 더',c:110},{id:'bh3',i:'n_bh3',n:'느긋한 보스',d:'보스가 화나는 시간 50초 → 70초',c:150},{id:'bh4',i:'n_bh4',n:'보스 체력 깎기',d:'보스 체력 -7%',c:180},{id:'bh5',i:'n_bh5',n:'보스 사냥꾼',d:'보스에게 치명타가 더 잘 터져요 (20%로)',c:240}]},{t:'보스 방어',c:'#5fb8ff',n:[{id:'bd1',i:'n_bd1',n:'단단한 진형',d:'보스에게 받는 피해 -10%',c:60},{id:'bd2',i:'n_bd2',n:'보스 기술 막기',d:'보스의 얼리기·먹물·모래 폭풍 효과가 절반으로 줄어요',c:100},{id:'bd3',i:'n_bd3',n:'단단한 진형 II',d:'보스에게 받는 피해 -10% 더',c:140},{id:'bd4',i:'n_bd4',n:'보스 앞 정비',d:'보스 라운드를 시작하면 모든 소환수 체력 가득 · 스킬 충전 절반',c:170},{id:'bd5',i:'ev_feather',n:'보스 수호 깃털',d:'보스 라운드마다 부활 깃털 +1',c:220}]},{t:'전투 기술',c:'#ffd166',n:[{id:'ct1',i:'kHit',n:'날카로운 일격',d:'치명타 확률 10% → 15%',c:50},{id:'ct2',i:'n_ct2',n:'강한 치명타',d:'치명타 피해 2배 → 2.5배',c:90},{id:'ct3',i:'n_ct3',n:'엘리트 사냥',d:'엘리트에게 주는 피해 +25%',c:110},{id:'ct4',i:'n_ct4',n:'마나 출발',d:'라운드를 시작하면 모든 소환수 스킬 충전 40%',c:150},{id:'ct5',i:'n_ct5',n:'마무리 일격',d:'체력 15% 이하인 적에게 주는 피해 +50%',c:200}]}];
+// 해금: ND는 해금 하나하나(저장 키), ULN은 화면에 묶는 방식이에요. 안쪽 배열 하나가 한 칸이고, 여러 개면 위 단계부터 차례로 올려요
+const ND={};[
+ {id:'A',i:'eA',e:'🌪️',n:'바람 원소',d:'주사위에 바람새가 나와요',c:30},
+ {id:'E',i:'eE',e:'🪨',n:'흙 원소',d:'주사위에 새싹돌이 나와요',c:40},
+ {id:'res',e:'🔗',n:'원소 공명',d:'같은 원소 소환수가 3마리 이상이면 그 원소 공격 +20%',c:70},
+ {id:'cv',n:'원소 바꾸기',d:'정비 시간에 ★1·★2 소환수를 눌러 💰10으로 다른 원소로 바꿔요(별은 그대로)',c:100},
+ {id:'res2',i:'n_res',n:'원소 공명 II',d:'같은 원소 소환수가 5마리 이상이면 그 원소 공격 +20% 더',c:180,need:'res',nd:'원소 공명 해금'},
+ {id:'sell',e:'🏷️',n:'판매',d:'소환수를 눌러 코인으로 팔 수 있어요',c:15},
+ {id:'card',e:'🃏',n:'보상 카드',d:'라운드를 깰 때마다 강화 카드 3장 중 1장을 골라요',c:35},
+ {id:'shop',e:'🏪',n:'상점',d:'라운드 사이에 상점이 열려 소환권·물약을 코인으로 사요',c:60},
+ {id:'rs',n:'상점 새로고침',d:'상점 물건을 💰로 새로 바꿔요(5 → 10 → 15…, 라운드마다 초기화)',c:90,need:'shop',nd:'상점 해금'},
+ {id:'card4',i:'iCard',n:'카드 4장',d:'보상 카드를 3장이 아니라 4장 중에서 골라요',c:150,need:'card',nd:'보상 카드 해금'},
+ {id:'cap1',e:'🚩',n:'소환 한도 I',d:'전장에 둘 수 있는 소환수 12 → 16',c:25},
+ {id:'awk',e:'🌟',n:'각성',d:'★3·✦3 소환수를 💰로 각성시켜요. 체력·공격 1.5배, 황금 오라 (체력은 회복되지 않아요)',c:70},
+ {id:'cap2',e:'🏰',n:'소환 한도 II',d:'소환수 16 → 20',c:90},
+ {id:'cap3',n:'소환 한도 III',d:'소환수 20 → 24',c:140},
+ {id:'awk2',i:'iAwk',n:'각성 할인',d:'각성 가격 💰50 → 💰35',c:150,need:'awk',nd:'각성 해금'},
+ {id:'gold1',e:'💰',n:'시작 자금',d:'판을 시작할 때 💰 +20',c:15},
+ {id:'hp1',e:'❤️',n:'튼튼한 몸',d:'모든 소환수 체력 +15%',c:35},
+ {id:'luck',e:'⭐',n:'행운의 주사위',d:'주사위의 💰 면이 ⭐ 면으로 바뀌어요',c:70},
+ {id:'int2',n:'이자 II',d:'라운드를 깰 때 받는 이자 상한 💰8 → 💰15 (💰10마다 +1)',c:110},
+ {id:'int3',i:'n_int2',n:'이자 III',d:'라운드를 깰 때 받는 이자 상한 💰15 → 💰25',c:170},
+ {id:'c1',e:'🎴',n:'특수 카드 I',d:'보상 카드에 규칙이 바뀌는 카드 3장 추가: 화상 피해 2배 · 소환 비용 -3 · ★1·★2 공격 +30%',c:40,need:'card',nd:'보상 카드 해금'},
+ {id:'s1',e:'🧰',n:'새 물건',d:'상점에 무료 주사위 · 부활 깃털 · 💰 자석이 나와요',c:50,need:'shop',nd:'상점 해금'},
+ {id:'c2',e:'🃏',n:'특수 카드 II',d:'카드 3장 추가: 흙 받는 피해 -30% · 숨은 소환수 한도 +1 · 쓰러진 적 연쇄 폭발',c:80},
+ {id:'rl2',n:'새 유물',d:'유물 4개 추가: 확장 깃대 · 황금 이자 · 별 조각 · 상인의 저울',c:100},
+ {id:'c3',i:'n_c2',n:'특수 카드 III',d:'카드 3장 추가: 코인 +150 · 다음 소환 3번 ★2 확정 · 부활 깃털 +2',c:160,need:'card',nd:'보상 카드 해금'},
+ {id:'h_mg',e:'🌋',n:'마그마 정령',d:'불★2 + 흙★2로 마그마 정령을 만들 수 있어요',c:45,need:'E',nd:'흙 원소 해금'},
+ {id:'h_st',e:'⛈️',n:'폭풍 정령',d:'물★2 + 바람★2로 폭풍 정령을 만들 수 있어요. 마그마 정령과 합치면 어둠 정령 ✦2가 돼요',c:60,need:'A',nd:'바람 원소 해금'},
+ {id:'h_sd',e:'🏜️',n:'모래 정령',d:'바람★2 + 흙★2로 모래 정령을 만들 수 있어요',c:75},
+ {id:'egg',n:'정령의 알',d:'상점에 정령의 알(💰90)이 나와요. 열어 둔 숨은 소환수 중 하나가 바로 태어나요',c:120,need:'shop',nd:'상점 해금'},
+ {id:'egg2',i:'n_egg',n:'알 할인',d:'상점 정령의 알 가격 💰90 → 💰60',c:140,need:'shop',nd:'상점 해금'},
+ {id:'k1',e:'🎨',n:'직업 옷',d:'도감에서 원소마다 소환수를 직업 모습으로 바꿔요: 불 도적 · 물 마법사 · 바람 궁수 · 흙 전사',c:25},
+ {id:'k2',e:'🖌️',n:'화려한 옷',d:'화려하게 빛나는 모습이 하나 더 생겨요',c:40},
+ {id:'k3',e:'✨',n:'반짝이',d:'도감에서 켜면 소환수 주변에 반짝이가 생겨요',c:30},
+ {id:'rb',e:'🌈',n:'무지개 소환수',d:'소환할 때 3% 확률로 무지개 소환수(능력치 1.6배)',c:150,need:'m20',nd:'아무 맵 Normal 클리어'},
+ {id:'chest',e:'🎁',n:'보물 상자',d:'5라운드마다 깨면 보물 상자가 열려요: 무료 주사위 · ★2 소환수 · 💰 · 💎 중 하나',c:40},
+ {id:'fork',e:'🧭',n:'갈림길',d:'▶를 누르면 3갈래 길 중 골라요: 평범 · 위험(💰 1.5배) · 보물 · 수련(승급) · 행운(무료 주사위) (보스 라운드 제외)',c:60},
+ {id:'mut',e:'📜',n:'이번 판 규칙',d:'판마다 좋은 점과 나쁜 점이 있는 규칙 1개가 무작위로 붙어요. 조금 어려워지는 대신 판이 끝나면 💎 +20%. 해금한 뒤 여기서 끌 수 있어요',c:90},
+ {id:'boss',n:'보스 전리품',d:'10라운드마다 깨면 유물을 하나 더 골라요',c:120},
+ {id:'fork2',i:'n_fork',n:'넓은 갈림길',d:'갈림길이 3갈래 → 4갈래로 늘어나요',c:150},
+ {id:'rr',e:'🔄',n:'카드 다시 뽑기',d:'보상 카드를 판마다 2번 다시 뽑을 수 있어요',c:35,need:'card',nd:'보상 카드 해금'},
+ {id:'gd',e:'🎲',n:'황금 주사위',d:'상점에 황금 주사위가 나와요. 다음 소환이 ★2로 확정',c:55,need:'shop',nd:'상점 해금'},
+ {id:'up',e:'⬆️',n:'승급',d:'10라운드마다 깨면 ★1 소환수 하나가 ★2로 올라가요',c:80},
+ {id:'dt2',n:'주사위 손재주',d:'다시 굴리기와 원소 고정을 라운드마다 2번씩',c:110},
+ {id:'dt3',i:'n_dt2',n:'주사위 달인',d:'다시 굴리기와 원소 고정을 라운드마다 3번씩',c:180},
+ {id:'rs1',n:'유물 출발',d:'판을 시작하면 유물 하나를 골라요',c:80},
+ {id:'rs2',n:'유물 4개 중 고르기',d:'유물을 고를 때 3개 → 4개 중에서 골라요',c:100},
+ {id:'rs3',n:'유물 할인',d:'상점 유물 가격 💰90 → 💰60',c:90,need:'shop',nd:'상점 해금'},
+ {id:'rs4',n:'새 유물 II',d:'유물 4개 추가: 화염 인장 · 폭탄 씨앗 · 정령 왕관 · 황금 자석',c:130},
+ {id:'rs5',i:'n_rs2',n:'유물 5개 중 고르기',d:'유물을 고를 때 4개 → 5개 중에서 골라요',c:170},
+ {id:'ec1',n:'시작 자금 II',d:'판을 시작할 때 💰 +30 더',c:60},
+ {id:'ec2',n:'상점 할인',d:'상점 물건 가격 -20% (유물 제외)',c:90,need:'shop',nd:'상점 해금'},
+ {id:'ec3',n:'결정 환전',d:'판이 끝날 때 남은 💰 50개 → 25개마다 💎 1개',c:100},
+ {id:'ec4',n:'엘리트 현상금',d:'엘리트를 쓰러뜨리면 💰 +10',c:110},
+ {id:'ec5',i:'iGem',n:'결정 보너스',d:'판이 끝날 때 받는 💎 +15%',c:200},
+ {id:'st1',n:'수호 깃털',d:'판을 시작할 때 부활 깃털 1개를 갖고 시작해요',c:70},
+ {id:'st2',n:'무료 주사위',d:'판을 시작할 때 무료 주사위 2번',c:80},
+ {id:'st3',n:'별 출발',d:'판을 시작할 때 ★2 소환수 1마리와 함께 시작해요',c:120},
+ {id:'st4',n:'정령 출발',d:'판을 시작할 때 열어 둔 숨은 소환수 1마리와 함께 시작해요',c:180},
+ {id:'st5',i:'n_gd',n:'황금 출발',d:'판을 시작할 때 다음 소환 2번 ★2 확정',c:160},
+ {id:'bh1',i:'boss',n:'보스 약점',d:'보스에게 주는 피해 +10%',c:60},
+ {id:'bh2',i:'n_bh2',n:'보스 약점 II',d:'보스에게 주는 피해 +10% 더',c:110},
+ {id:'bh3',i:'n_bh3',n:'느긋한 보스',d:'보스가 화나는 시간 50초 → 70초',c:150},
+ {id:'bh4',i:'n_bh4',n:'보스 체력 깎기',d:'보스 체력 -7%',c:180},
+ {id:'bh5',i:'n_bh5',n:'보스 사냥꾼',d:'보스에게 치명타가 더 잘 터져요 (20%로)',c:240},
+ {id:'bd1',i:'n_bd1',n:'단단한 진형',d:'보스에게 받는 피해 -10%',c:60},
+ {id:'bd2',i:'n_bd2',n:'보스 기술 막기',d:'보스의 얼리기·먹물·모래 폭풍 효과가 절반으로 줄어요',c:100},
+ {id:'bd3',i:'n_bd3',n:'단단한 진형 II',d:'보스에게 받는 피해 -10% 더',c:140},
+ {id:'bd4',i:'n_bd4',n:'보스 앞 정비',d:'보스 라운드를 시작하면 모든 소환수 체력 가득 · 스킬 충전 절반',c:170},
+ {id:'bd5',i:'ev_feather',n:'보스 수호 깃털',d:'보스 라운드마다 부활 깃털 +1',c:220},
+ {id:'ct1',i:'kHit',n:'날카로운 일격',d:'치명타 확률 10% → 15%',c:50},
+ {id:'ct2',i:'n_ct2',n:'강한 치명타',d:'치명타 피해 2배 → 2.5배',c:90},
+ {id:'ct3',i:'n_ct3',n:'엘리트 사냥',d:'엘리트에게 주는 피해 +25%',c:110},
+ {id:'ct4',i:'n_ct4',n:'마나 출발',d:'라운드를 시작하면 모든 소환수 스킬 충전 40%',c:150},
+ {id:'ct5',i:'n_ct5',n:'마무리 일격',d:'체력 15% 이하인 적에게 주는 피해 +50%',c:200}].forEach(n=>ND[n.id]=n);
+const ULN=[
+ {t:'원소',c:'#4fd6a6',k:[[['A'],['E'],['res','res2'],['cv']]]},
+ {t:'숨은 소환수',c:'#ff9a5d',k:[[['h_mg'],['h_st'],['h_sd'],['egg','egg2']]]},
+ {t:'카드 주사위',c:'#b48aff',k:[[['card','card4'],['rr'],['c1','c2','c3'],['luck'],['dt2','dt3']]]},
+ {t:'상점',c:'#ffe066',k:[[['shop'],['s1'],['gd'],['rs'],['ec2']]]},
+ {t:'성장',c:'#ff7a8a',k:[[['cap1','cap2','cap3'],['hp1'],['awk','awk2'],['up']]]},
+ {t:'코인 결정',c:'#f0b35a',k:[[['sell'],['gold1','ec1'],['ec3','ec5'],['int2','int3'],['ec4']]]},
+ {t:'유물',c:'#ffcf3d',k:[[['rs1'],['rl2','rs4'],['rs2','rs5'],['boss'],['rs3']]]},
+ {t:'모험',c:'#9be36b',k:[[['chest'],['fork','fork2'],['mut']]]},
+ {t:'출발',c:'#c9b8ff',k:[[['st1'],['st2'],['st3'],['st5'],['st4']]]},
+ {t:'보스',c:'#ff6b6b',k:[[['bh1','bh2'],['bh3'],['bh4'],['bh5']],[['bd1','bd3'],['bd2'],['bd4'],['bd5']]]},
+ {t:'전투 기술',c:'#5fb8ff',k:[[['ct1'],['ct2'],['ct3'],['ct4'],['ct5']]]},
+ {t:'꾸미기',c:'#7fd0ff',k:[[['k1','k2'],['k3'],['rb']]]}];
+// p: 먼저 열어야 하는 해금(같은 칸의 앞 단계, 첫 단계면 바로 위 칸의 첫 단계)
+const TREE=ULN.map(l=>({t:l.t,c:l.c,k:l.k,n:l.k.flat(2).map(i=>ND[i])}));ULN.forEach(l=>l.k.forEach(q=>q.forEach((c,i)=>c.forEach((id,j)=>{const n=ND[id];n.ln=l;n.cell=c;n.p=j?c[j-1]:i?q[i-1][0]:''}))));
 const MUT={fast:{e:'🏃',n:'빠른 적',d:'적이 30% 빨라요 · 적을 쓰러뜨리면 💰 +1'},glass:{e:'⚔️',n:'유리 대포',d:'소환수 공격 +30% · 체력 -20%'},rich:{e:'💰',n:'부자 출발',d:'시작 💰 +40 · 적 체력 +15%'},cheap:{e:'🎲',n:'싼 주사위',d:'소환 비용 -2 · 적 공격 +20%'},giant:{e:'🗿',n:'거인 습격',d:'적 수 -25% · 적 체력 +40%'}},MUTK=Object.keys(MUT);const HCS={shield:{i:'tShield',n:'방패 부대',d:'일반 적 25%가 방패를 들어요(받는 피해 -40%)'},dash:{i:'tDash',n:'돌격 명령',d:'일반 적 20%가 자주 돌진해요'},heal:{i:'tHeal',n:'치유 주술',d:'일반 적 8%가 주변 적을 회복해요'},swarm:{i:'tSplit',n:'대군',d:'적 수 +20%'},rage:{i:'m_glass',n:'분노',d:'적 공격 +25%'}},HCK=Object.keys(HCS),HCR=[6,12,18,24],HCo=k=>!!(G&&G.hc&&G.hc.includes(k)),RL={rF:{i:'r_F',n:'불씨 부적',d:'불 소환수 공격 +25%'},rW:{i:'r_W',n:'물방울 목걸이',d:'물 소환수 공격 +25%'},rA:{i:'r_A',n:'바람 깃털',d:'바람 소환수 공격 +25%'},rE:{i:'r_E',n:'대지의 심장',d:'흙 소환수 공격 +25%'},rAtk:{i:'r_atk',n:'전투 깃발',d:'모든 소환수 공격 +10%'},rHp:{i:'r_hp',n:'거북 등껍질',d:'모든 소환수 체력 +20%'},rSpd:{i:'r_spd',n:'바람 모래시계',d:'공격 속도 +10%'},rMp:{i:'i_mp',n:'마나 수정',d:'스킬 충전 +25%'},rPig:{i:'n_gold1',n:'황금 저금통',d:'라운드를 깰 때마다 💰 +5'},rDice:{i:'r_dice',n:'행운 주사위',d:'소환 비용 -1'},rGem:{i:'iGem',n:'반짝 보석',d:'판이 끝나면 💎 +12'},rCap:{i:'r_cap',n:'확장 깃대',d:'소환 한도 +2',nw:1},rInt:{i:'r_int',n:'황금 이자',d:'이자 상한 💰 +5',nw:1},rStar:{i:'r_star',n:'별 조각',d:'라운드를 깰 때마다 무료 주사위 1번',nw:1},rSell:{i:'r_sell',n:'상인의 저울',d:'소환수 판매 가격 2배',nw:1},rBurn:{i:'r_burn',n:'화염 인장',d:'화상 피해 2배',nw:2},rChain:{i:'r_chain',n:'폭탄 씨앗',d:'쓰러진 적이 주변에 폭발',nw:2},rCrown:{i:'r_crown',n:'정령 왕관',d:'숨은 소환수 한도 +1',nw:2},rMag:{i:'r_mag',n:'황금 자석',d:'적을 쓰러뜨릴 때 💰 +1',nw:2}},RLK=Object.keys(RL),relDup=k=>hasR(k)||!!(G&&G.buff[{rBurn:'burn2',rChain:'chain',rCrown:'hcap',rMag:'coinb'}[k]]),relPool=()=>RLK.filter(k=>!relDup(k)&&(!('FWAE'.includes(k[1])&&k.length===2)||!G||(G.els||[]).includes(k[1]))&&(!G||(k!=='rBurn'||canBurn())&&(k!=='rCrown'||canHid()))&&(!RL[k].nw||has(RL[k].nw===2?'rs4':'rl2'))),hasR=k=>!!(G&&G.rel&&G.rel.includes(k)),relItem=k=>({id:'rl',r:k,i:RL[k].i,n:RL[k].n,d:'유물 · '+RL[k].d,p:has('rs3')?60:90,sold:false});function relGain(k){const g=G;if(!g||!RL[k]||hasR(k))return;g.rel=g.rel||[];g.rel.push(k);const b=g.buff;if('FWAE'.includes(k[1])&&k.length===2)b[k[1]]*=1.25;else if(k==='rAtk')b.atk+=.1;else if(k==='rHp'){b.hp*=1.2;for(const u of g.units){u.max*=1.2;u.hp*=1.2}}else if(k==='rSpd')b.spd*=1.1;else if(k==='rMp')b.mp+=.25;else if(k==='rGem')g.bonusGem=(g.bonusGem||0)+12;else if(k==='rCap')b.cap+=2;else if(k==='rBurn')b.burn2=1;else if(k==='rChain')b.chain=1;else if(k==='rCrown')b.hcap=1;else if(k==='rMag')b.coinb=1;banner(`[[${RL[k].i}]] 유물: ${RL[k].n}`);hud()}function relPick(){const g=G;if(!g||g.over||!g.rp)return;if(!$('ov').hidden){setTimeout(()=>{if(G===g)relPick()},500);return}const rn=has('rs5')?5:has('rs2')?4:3,rp0=relPool(),o=(g.rpk||[]).length&&g.rpk.every(k=>rp0.includes(k))?g.rpk.slice(0,rn):shuf(rp0).slice(0,rn);if(!o.length){g.rp=0;return}g.rpk=o;g.paused=true;saveRun();sheet(`<h2>[[iChestO]] 유물을 하나 골라요</h2><p>이번 판 동안 계속 효과가 있어요</p><div class="rc" style="grid-template-columns:repeat(${o.length},minmax(0,1fr))">${o.map(k=>`<button class="card" data-rl="${k}"><b class="ri">${ICO(RL[k].i)}</b><span>${RL[k].n}<br><small>${RL[k].d}</small></span></button>`).join('')}</div>`,false);$('sheet').classList.add('cmp');document.querySelectorAll('[data-rl]').forEach(x=>x.onclick=()=>{g.rp=0;g.rpk=[];g.paused=false;closeSheet();relGain(x.dataset.rl);saveRun()})}hcTr=()=>{const r=Math.random();let a=0;for(const[k,p]of[['shield',.25],['dash',.2],['heal',.08]])if(HCo(k)){a+=p;if(r<a)return k}return ''};
 const MU=k=>G&&G.mut===k;TREE.forEach(c=>c.n.forEach(n=>{if(!n.i)n.i={card:'iCard',shop:'iShop',awk:'iAwk'}[n.id]||'n_'+n.id}));Object.assign(MUT.fast,{i:'m_fast'});MUT.glass.i='m_glass';MUT.rich.i='n_gold1';MUT.cheap.i='c_disc';MUT.giant.i='m_giant';MUTK.forEach(k=>MUT[k].e=`[[${MUT[k].i}]]`);
 // 오늘의 도전: 날짜로 맵·원소·규칙·리더가 정해지고, 모두 같은 해금으로 해요
@@ -147,7 +225,7 @@ function mkUnit(el,st,hid,rb,aw,hs){const u={id:++uid,el,st,hid,rb,aw,hs:hid?Mat
 function mark(u){const f=!seen.has(uKey(u));seen.add(uKey(u));save();return f}
 function start(mode,d,dt){DAY=d?d.day||'':mode==='day'?dt||today():'';const sel=d||(DAY?dayCfg(DAY):META.sel),map=mapOpen(sel.map)?sel.map:'forest',L=modeOpen(map,sel.L)?sel.L:10,hx=L===30?Math.min(sel.hx||0,META.hx[map]):0,els=sel.els||pickEls(map);makeFaces(els);LAST=L;ZM=1;PX=0;PY=0;zClamp();G={els,map,L,hx,day:DAY,dm:{},duo:{},rain:[],feather:0,free:0,buff:{atk:1,spd:1,mp:1,hp:1,cap:0,F:1,W:1,A:1,E:1,burn2:0,s1:0,eDef:0,hcap:0,chain:0,coinb:0,disc:0},stock:[],mode:'normal',hard:false,units:[],sp:[],lines:[],delay:[],base:100,mut:'',hc:[],rel:[],rp:0,rr:has('rr')?2:0,gd:0,fup:[],rl:DT(),lkn:DT(),lk:'',lastU:null,lastEl:'',risk:0,coins:30+(has('gold1')?20:0)+(has('ec1')?30:0),sum:0,stage:1,state:'ready',en:[],q:[],spawnT:0,proj:[],fx:[],parts:[],txt:[],paused:false,over:false,shake:0,rolling:false,drag:null,sel:null,kills:0,ld:ldOpen(sel.ld)?sel.ld:'m'};
  closeSheet();if(d){const g=G;Object.assign(g,{stage:d.stage,coins:d.coins,sum:d.sum,kills:d.kills,bonusGem:d.bonusGem,feather:d.feather,free:d.free,mut:d.mut,hc:d.hc||[],rel:d.rel||[],rp:d.rp||0,rr:d.rr,gd:d.gd,fup:d.fup,rl:d.rl,lkn:d.lkn,rsn:d.rsn,evS:d.evS,lk:d.lk,ld:d.ld});fupMark();Object.assign(g.buff,d.buff);for(const a of d.units){const u=mkUnit(a[0]||null,a[1],a[2]||undefined,!!a[3],!!a[4],a[7]);u.x=a[5];u.y=a[6];g.units.push(u)}g.lastU=g.units[d.lu]||null;g.lastEl=d.le;g.pend=d.pend;g.dm=d.dm;duoL().forEach(k=>g.duo[k]=1);g.ev=d.ev;g.cpk=d.cpk;g.rpk=d.rpk;g.fk=d.fk;g.pu=d.pu;if(g.ev)evWait();d.pend.forEach((k,i)=>pendGo(k,700+i*900));resize();if(d.z){const z=d.v>=3?zone():zone0(),q=d.z,f=(v,a,b,c,e)=>c+Math.max(0,Math.min(1,(v-a)/(b-a)))*(e-c);g.units.forEach((u,i)=>{u.x=f(d.units[i][5],q[0],q[1],z.x0,z.x1);u.y=f(d.units[i][6],q[2],q[3],z.y0,z.y1)})}if(has('shop')&&g.stage>1){if(d.stock.length===3)g.stock=d.stock.map(a=>a[0]==='rl'?{...relItem(a[2]),sold:!!a[1]}:dsc({...ITEMS.find(i=>i.id===a[0]),sold:!!a[1]}));else rollStock()}if(d.rp){g.rp=1;setTimeout(()=>{if(G===g&&!g.over)relPick()},800)}if(d.cp&&has('card')){g.cp=1;setTimeout(()=>{if(G===g&&!g.over)cards()},300)}info0()}
- else{clearRun();if(has('mut')){const g=G,k=sel.mut||MUTK[Math.floor(Math.random()*MUTK.length)];g.mut=k;if(k==='glass'){g.buff.atk=1.3;g.buff.hp=.8}if(k==='rich')g.coins+=40;setTimeout(()=>{if(G===g)banner(`[[n_mut]] 이번 판 규칙: ${MUT[k].e} ${MUT[k].n}`)},1800)}{const g=G;if(g.ld==='m')g.coins+=40;if(g.ld==='g')g.buff.atk+=.15;if(g.ld==='s'){g.buff.mp+=.35;g.rr++}}{const g=G;if(has('st1'))g.feather++;if(has('st2'))g.free+=2;if(has('st5'))g.gd=(g.gd||0)+2;if(has('st3')||has('st4')||has('rs1'))pend('st',600)}info0();banner(`${MAPS[map].e} ${MAPS[map].n} · ${DAY?'오늘의 도전':LN(L,hx)}`+(unlocked().length>2?' · '+els.map(e=>EL[e].e).join(''):''));let seenH=1;try{seenH=localStorage.getItem('ea_help')==='1'||META.tut}catch(e){}if(!seenH)how(true)}hud()}
+ else{clearRun();if(has('mut')&&(DAY||!META.sel.nm)){const g=G,k=sel.mut||MUTK[Math.floor(Math.random()*MUTK.length)];g.mut=k;if(k==='glass'){g.buff.atk=1.3;g.buff.hp=.8}if(k==='rich')g.coins+=40;setTimeout(()=>{if(G===g)banner(`[[n_mut]] 이번 판 규칙: ${MUT[k].e} ${MUT[k].n}`)},1800)}{const g=G;if(g.ld==='m')g.coins+=40;if(g.ld==='g')g.buff.atk+=.15;if(g.ld==='s'){g.buff.mp+=.35;g.rr++}}{const g=G;if(has('st1'))g.feather++;if(has('st2'))g.free+=2;if(has('st5'))g.gd=(g.gd||0)+2;if(has('st3')||has('st4')||has('rs1'))pend('st',600)}info0();banner(`${MAPS[map].e} ${MAPS[map].n} · ${DAY?'오늘의 도전':LN(L,hx)}`+(unlocked().length>2?' · '+els.map(e=>EL[e].e).join(''):''));let seenH=1;try{seenH=localStorage.getItem('ea_help')==='1'||META.tut}catch(e){}if(!seenH)how(true)}hud()}
 const clearRun=()=>{lastSv='';try{localStorage.removeItem('ea_run')}catch(e){}};
 let lastSv='';function saveRun(){const g=G;if(!g||g.over||g.state!=='ready'||g.rolling)return;try{const z=zone(),j=JSON.stringify({v:3,z:[z.x0,z.x1,z.y0,z.y1],map:g.map,L:g.L,hx:g.hx||0,day:g.day||'',dm:g.dm||{},feather:g.feather,free:g.free,cp:g.cp?1:0,stock:(g.stock||[]).map(i=>[i.id,i.sold?1:0,i.r||'']),mode:g.mode,stage:g.stage,coins:g.coins,sum:g.sum,kills:g.kills,bonusGem:g.bonusGem||0,mut:g.mut||'',hc:g.hc||[],rel:g.rel||[],rp:g.rp?1:0,rr:g.rr||0,gd:g.gd||0,fup:g.fup||[],rl:g.rl||0,lkn:g.lkn||0,rsn:g.rsn||0,evS:g.evS||0,lk:g.lk||'',lu:g.units.indexOf(g.lastU),le:g.lastEl||'',pend:g.pend||[],ev:g.ev||'',cpk:g.cpk||[],rpk:g.rpk||[],fk:g.fk||[],pu:g.pu||0,ld:g.ld||'m',buff:g.buff,els:g.els,units:g.units.map(u=>[u.el||'',u.st,u.hid||'',u.rb?1:0,u.aw?1:0,Math.round(u.x),Math.round(u.y),u.hs||0])});if(j!==lastSv){try{localStorage.setItem('ea_run',j);lastSv=j;if(window.saveOk)saveOk()}catch(e){if(window.saveFail)saveFail()}}}catch(e){}}
 function loadRun(){const o=DAY;try{return loadRun0()}finally{DAY=o}}
@@ -462,22 +540,32 @@ const ACH=[{id:'c10',n:'첫 클리어',d:'아무 맵이나 Easy 클리어',g:20,
  {id:'aw',n:'각성',d:'소환수 각성시키기',g:15,f:()=>G&&G.units.some(u=>u.aw)},{id:'full',n:'꽉 찬 전장',d:'소환 한도까지 소환수 채우기',g:10,f:()=>G&&G.units.length>=maxU()}];for(const k in META.ach)if(!ACH.some(a=>a.id===k))delete META.ach[k];
 function achCheck(){for(const a of ACH)if(!META.ach[a.id]&&a.f()){META.ach[a.id]=1;META.gem+=a.g;saveMeta();banner(`[[iTrophy]] ${a.n} 달성! 💎+${a.g}`)}}
 function achList(){sheet(`<h2>${ICO('iTrophy')} 도전 과제</h2><p>달성하면 💎 원소 결정을 받아요 · ${Object.keys(META.ach).length}/${ACH.length}</p>`+ACH.map(a=>`<div class="row ach${META.ach[a.id]?' got':''}"><span class="abg"><img src="img/ach_${a.id}.webp" alt="${META.ach[a.id]?'달성':'아직'}" width="48" height="48"></span><div><b>${a.n} <span style="color:#9fe8ff">💎${a.g}</span></b><small>${a.d}</small></div></div>`).join('')+`<button class="btn main wide" id="back">뒤로</button>`,false);$('back').onclick=home}
-function nodeState(ci,ri){const nd=TREE[ci].n[ri];if(has(nd.id))return'own';if(ri>0&&!has(TREE[ci].n[ri-1].id))return'lock';if(nd.need&&!(nd.need==='m20'?Object.values(META.mc).some(v=>v>=20):has(nd.need)))return'cond';return META.gem>=nd.c?'open':'poor'}
+const needOk=nd=>!nd.need||(nd.need==='m20'?Object.values(META.mc).some(v=>v>=20):has(nd.need));
+const nodeState=nd=>has(nd.id)?'own':nd.p&&!has(nd.p)?'lock':!needOk(nd)?'cond':META.gem>=nd.c?'open':'poor';
+// 한 칸에서 지금 살 단계(다 샀으면 마지막 단계)
+const cellNow=c=>ND[c.find(id=>!has(id))||c[c.length-1]];
+// 잠긴 칸을 열려면 먼저 열어야 하는 해금(그것도 잠겨 있으면 더 앞까지 따라가요)
+function firstNeed(nd){for(let i=0;i<30;i++){const st=nodeState(nd);if(st==='lock')nd=ND[nd.p];else if(st==='cond'&&ND[nd.need])nd=ND[nd.need];else break}return nd}
 // 처음에는 판이 바로 달라지는 해금부터 추천해요(판매 → 보상 카드 → 바람 → 흙)
-const recN=()=>['sell','card','A','E'].find(k=>TREE.some((c,ci)=>c.n.some((n,ri)=>n.id===k&&['open','poor'].includes(nodeState(ci,ri)))))||'';
-function shop(sel,fresh){const sel0=sel;const all=TREE.flatMap((c,ci)=>c.n.map((_,ri)=>[ci,ri])),own=all.filter(([c,r])=>nodeState(c,r)==='own').length,opn=all.filter(([c,r])=>nodeState(c,r)==='open');
- if(!sel&&opn.length){const m=opn.reduce((x,y)=>TREE[y[0]].n[y[1]].c<TREE[x[0]].n[x[1]].c?y:x);sel=TREE[m[0]].n[m[1]].id}{const r=recN();if(!sel0&&r)sel=r}
- const nb=(ci,ri)=>{const nd=TREE[ci].n[ri],st=nodeState(ci,ri),lk=st==='lock'||st==='cond';return`<button class="rn ${st}${sel===nd.id?' sel':''}${fresh===nd.id?' got':''}" data-n="${ci},${ri}" aria-label="${nd.n}"><span class="gm">${lk?ICO('iLock'):nd.i?ICO(nd.i):nd.e}</span><span class="tg">${st==='own'?'✓':lk?'':'💎'+nd.c}</span></button>`};
+const recN=()=>['sell','card','A','E'].find(k=>['open','poor'].includes(nodeState(ND[k])))||'';
+function shop(sel,fresh){const all=Object.values(ND),own=all.filter(n=>has(n.id)).length,opn=all.filter(n=>nodeState(n)==='open');
+ if(!sel)sel=recN()||(opn.length?opn.reduce((x,y)=>y.c<x.c?y:x).id:'');if(sel)sel=cellNow(ND[sel].cell).id;
+ const dots=c=>c.length>1?`<span class="dt">${c.map(id=>`<i${has(id)?' class="on"':''}></i>`).join('')}</span>`:'';
+ const nb=c=>{const nd=cellNow(c),st=nodeState(nd),lk=(st==='lock'||st==='cond')&&!has(c[0]);return`<button class="rn ${lk?st:st==='own'?'own':(st==='open'?'open':'poor')+(has(c[0])?' part':'')}${sel===nd.id?' sel':''}${fresh&&c.includes(fresh)?' got':''}" data-n="${nd.id}" aria-label="${nd.n}"><span class="gm">${ICO(lk?'iLock':nd.i)}${lk?'':dots(c)}</span><span class="tg">${st==='own'?'✓':lk?'':'💎'+nd.c}</span></button>`};
  let h=`<div class="uh"><h2>${ICO('iTree')} 해금</h2><span class="gp">${ICO('iGem')} ${META.gem}</span><div class="up"><i style="width:${Math.round(own/all.length*100)}%"></i></div><small>${own}/${all.length}</small></div><div class="ub"><div class="lanes">`;
- h+=TREE.map((col,ci)=>{const n=col.n.filter((_,ri)=>has(col.n[ri].id)).length;return`<div class="lane" style="--c:${col.c}"><b>${col.t}<em>${n}/${col.n.length}</em></b>`+col.n.map((nd,ri)=>(ri?`<i class="lk${has(col.n[ri-1].id)?' on':''}"></i>`:'')+nb(ci,ri)).join('')+'</div>'}).join('');
+ h+=TREE.map(l=>`<div class="lane${l.k.length>1?' w2':''}" style="--c:${l.c}"><b>${l.t.split(' ').map(x=>`<i>${x}</i>`).join('')}<em>${l.n.filter(n=>has(n.id)).length}/${l.n.length}</em></b><div class="lc">`+l.k.map(q=>'<div>'+q.map((c,i)=>(i?`<i class="lk${has(q[i-1][0])?' on':''}"></i>`:'')+nb(c)).join('')+'</div>').join('')+'</div></div>').join('');
  h+=`</div><div class="dp"><div id="nd">${opn.length?'':`<p>${own===all.length?'모든 해금을 열었어요':'판을 끝내면 💎 원소 결정을 받아요. 모아서 새 기능을 열어요'}</p>`}</div><button class="btn" id="back">뒤로</button></div></div>`;
  // 칸을 눌러 다시 그릴 때는 보던 자리를 그대로 두고, 처음 열 때만 고른 칸으로 옮겨요
  const pl=document.querySelector('.ush .lanes'),px=pl&&[pl.scrollLeft,pl.scrollTop,$('sheet').scrollTop];
  sheet(h,false);$('sheet').classList.add('ush');if(px){const l=document.querySelector('.ush .lanes');l.scrollLeft=px[0];l.scrollTop=px[1];$('sheet').scrollTop=px[2]}else{const se=document.querySelector('.rn.sel');if(se)se.scrollIntoView({block:'nearest',inline:'nearest'})}$('back').onclick=home;
- document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const[ci,ri]=b.dataset.n.split(',').map(Number);shop(TREE[ci].n[ri].id)});
- if(sel){let ci,ri;TREE.forEach((c,i)=>c.n.forEach((x,j)=>{if(x.id===sel){ci=i;ri=j}}));const nd=TREE[ci].n[ri],st=nodeState(ci,ri);
-  $('nd').innerHTML=TX(`<div class="dh" style="--c:${TREE[ci].c}"><span>${nd.i?ICO(nd.i):nd.e}</span><div><small>${TREE[ci].t}${recN()===nd.id?' · 추천':''}</small><b>${nd.n}</b></div></div><p>${nd.d}${nd.need?`<br><small>조건: ${nd.nd}</small>`:''}</p>${st==='own'?'<button class="btn" disabled>✓ 해금했어요</button>':st==='lock'?'<button class="btn" disabled>위 칸을 먼저 열어요</button>':st==='cond'?`<button class="btn" disabled>${nd.nd} 필요</button>`:`<button class="btn${META.gem>=nd.c?' main':''}" id="buy" ${META.gem<nd.c?'disabled':''}>${!nd.c?'무료로 열기':META.gem<nd.c?'💎 '+(nd.c-META.gem)+'개 더 필요해요':'💎 '+nd.c+'로 해금'}</button>`}`);
-  if($('buy'))$('buy').onclick=()=>{if(META.gem<nd.c)return;META.gem-=nd.c;META.n[nd.id]=1;saveMeta();sfx('evo');banner(`해금! ${nd.i?`[[${nd.i}]]`:nd.e} ${nd.n}`);shop(sel,sel)}}}
+ document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>shop(b.dataset.n));
+ if(sel){const nd=ND[sel],st=nodeState(nd),c=nd.cell,lv=c.filter(has).length,f=firstNeed(nd);
+  $('nd').innerHTML=TX(`<div class="dh" style="--c:${nd.ln.c}"><span>${ICO(nd.i)}</span><div><small>${nd.ln.t}${recN()===nd.id?' · 추천':''}</small><b>${nd.n}</b>${dots(c)}</div></div>${c.length>1&&lv&&st!=='own'?`<p class="had">✓ ${ND[c[lv-1]].d}</p>`:''}<p>${nd.d}${st!=='own'&&!needOk(nd)?`<br><small>조건: ${nd.nd}</small>`:''}</p>${st==='own'?(nd.id==='mut'?`<button class="btn" id="nmb">${META.sel.nm?'꺼져 있어요 · 켜기':'켜져 있어요 · 끄기'}</button>`:'')+`<button class="btn" disabled>✓ ${c.length>1?'최고 단계예요':'해금했어요'}</button>`:st==='lock'||st==='cond'?`<p>💎 ${nd.c}</p>`+(f===nd?`<button class="btn" disabled>${nd.nd} 필요</button>`:`<button class="btn" id="fst">먼저 열기: <i>${f.n}</i></button>`):`<button class="btn${META.gem>=nd.c?' main':''}" id="buy" ${META.gem<nd.c?'disabled':''}>${META.gem<nd.c?'💎 '+(nd.c-META.gem)+'개 더 필요해요':'💎 '+nd.c+'로 해금'}</button>`}`);
+  if($('nmb'))$('nmb').onclick=()=>{META.sel.nm=META.sel.nm?0:1;saveMeta();shop('mut')};
+  if($('fst'))$('fst').onclick=()=>{shop(f.id);const x=document.querySelector('.rn.sel');if(x)x.scrollIntoView({block:'nearest',inline:'center'})};
+  // 같은 자리에서 다음 단계가 이어지니, 두 번 눌러 함께 사지 않게 산 직후 잠깐 쉬어요
+  const by=$('buy');if(by&&fresh&&META.gem>=nd.c){by.disabled=true;setTimeout(()=>{by.disabled=false},700)}
+  if(by)by.onclick=()=>{if(nodeState(nd)!=='open')return;META.gem-=nd.c;META.n[nd.id]=1;saveMeta();sfx('evo');banner(`해금! [[${nd.i}]] ${nd.n}`);shop(sel,sel)}}}
 const msL=k=>{const n=META.ms[k]||0,t=msT(k),x=MST[t];return`<small class="msl">${msB(k)}숙련${t?' '+MST[t-1][1]:''} · ${x?`${n}/${x[0]}라운드`:`${n}라운드`}</small>`};
 function book(inGame){let h='<h2>소환수 도감</h2><p>같은 소환수 3마리를 모으면 진화하고 모습이 바뀌어요</p>';
  for(const el of ORDER){h+=`<div class="row">${[1,2,3].map(i=>seen.has(el+i)?`<span data-ic="${el}${i}"></span>`:`<img class="sil" src="img/${el}${i}.webp" alt="?">`).join('→')}<div><b>${[0,1,2].map(i=>seen.has(el+(i+1))?unm(el,i):'???').join(' → ')}</b><small>${UD[el]}</small>${msL(el)}</div>${has('k1')?`<button class="btn" data-sk="${el}" style="margin:0 0 0 auto;min-height:36px;padding:4px 10px;width:auto" aria-label="모습 바꾸기">${ICO('n_k1')}</button>`:''}</div>`}
