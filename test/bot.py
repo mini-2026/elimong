@@ -43,7 +43,7 @@ TIERS = {
              'res2', 'card4', 'awk2', 'int3', 'c3', 'egg2', 'dt3', 'rs5', 'ec5', 'st5'],
 }
 TIERS['all6'] = TIERS['all5'] + ['bh1', 'bh2', 'bh3', 'bh4', 'bh5', 'bd1', 'bd2', 'bd3', 'bd4', 'bd5', 'ct1', 'ct2', 'ct3', 'ct4', 'ct5']
-TIERS['full'] = TIERS['all6'] + ['mut', 'fork2', 'k1', 'k2', 'k3', 'fm1', 'fm2', 'fm3']
+TIERS['full'] = TIERS['all6'] + ['mut', 'fork2', 'k1', 'k2', 'fm1', 'fm2', 'fm3']
 TIERS['mid2'] = TIERS['mid'] + ['bh1', 'bd1', 'ct1']
 # 별자리를 띄엄띄엄 40개쯤 연 사람
 TIERS['mid3'] = TIERS['all'] + ['rr', 'gd', 'chest', 'fork', 'mut', 'up', 'rs', 'int2', 'rs1', 'rs2', 'rl2', 'ec1', 'ec2', 'st1', 'st2', 'bh1', 'bh3', 'bd1', 'bd2', 'ct1', 'ct2', 'ct3']
