@@ -35,7 +35,7 @@ with sync_playwright() as p:
      # 진화·각성한 해+달
      ck('원소 조합 규칙', E(pg, ALL + "[['F2','E2'],['W2','A2'],['A2','E2'],['F2','W2'],['F2','A2'],['W2','E2'],['F3','A3'],['W3','E3'],['F3','W3'],['F2','A3']].map(a=>hidKind(mkUnit(a[0][0],+a[0][1]),mkUnit(a[1][0],+a[1][1]))||'-').join()") == 'magma,storm,sand,mist,-,-,sun,moon,-,-')
      r = E(pg, "(()=>{META.sel.L=30;start('normal');closeSheet();const g=G,bad=[];g.units=[];const K=['F1','F2','F3','W3','A3','E3','A1','W1'];for(let i=0;i<32;i++){const k=K[i%8],u=i%5===4?mkUnit(null,3,['sun','sand','dark'][i%3],0,0,3):mkUnit(k[0],+k[1]);[u.x,u.y]=freeAt(u,90,60);g.units.push(u)}const z=zone();g.units.forEach((a,i)=>g.units.forEach((b,j)=>{if(j>i&&Math.hypot(a.x-b.x,(a.y-b.y)*1.5)<uGap(a,b)-.1)bad.push([i,j])}));return [bad.length,g.units.every(u=>u.x>=z.x0&&u.x<=z.x1&&u.y>=z.y0&&u.y<=z.y1)]})()"); ck('32마리를 한곳에 놓아도 안 겹침·배치 범위 안', r == [0, True], r)
-     ck('자연 정령은 ✦2끼리만 우주로', E(pg, "[['storm','mist',2,2],['magma','sand',2,2],['storm','mist',1,1],['storm','mist',2,1],['sun','moon',2,2],['sand','storm',2,2]].map(a=>hidKind(mkUnit(null,3,a[0],0,0,a[2]),mkUnit(null,3,a[1],0,0,a[3]))||'-').join()") == 'light,dark,-,-,-,-')
+     ck('자연 정령은 ✦2끼리만 근원으로', E(pg, "[['storm','mist',2,2],['magma','sand',2,2],['storm','mist',1,1],['storm','mist',2,1],['sun','moon',2,2],['sand','storm',2,2]].map(a=>hidKind(mkUnit(null,3,a[0],0,0,a[2]),mkUnit(null,3,a[1],0,0,a[3]))||'-').join()") == 'light,dark,-,-,-,-')
      # 다시 굴리기 값
      E(pg, "G.units=[];G.sum=0;G.coins=500;G.free=0;G.rl=2;G.miss=0;roll()"); pg.wait_for_timeout(1300)
      if E(pg, "!!G.lastU"):
