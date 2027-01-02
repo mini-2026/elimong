@@ -79,8 +79,8 @@ function doMerges(st){let any=true,c=0;while(any&&c<40){any=false;c++;
  for(const s of [2,1]){for(const el of 'FWAE'){const g=G.units.filter(u=>!u.hid&&u.el===el&&u.st===s);if(g.length>=3){if(merge(g[0],g[1])){any=true;posUnit(G.units[G.units.length-1]);break}}}if(any)break}
  if(any)continue;
  if(__HID){for(const h of [2,1]){for(const k in HU){const g=G.units.filter(u=>u.hid===k&&(u.hs||1)===h);if(g.length>=3&&merge(g[0],g[1])){any=true;st.h2=(st.h2||0)+1;posUnit(G.units[G.units.length-1]);break}}if(any)break}if(any)continue}
- // 해·달 -> 빛
- const su=G.units.find(u=>u.hid==='sun'),mo=G.units.find(u=>u.hid==='moon');if(su&&mo&&merge(su,mo)){any=true;st.hid.light=(st.hid.light||0)+1;posUnit(G.units[G.units.length-1]);continue}
+ // ★3끼리=태양·달, ✦2끼리=빛·어둠
+ if(__HID){let did=0;const P=G.units.filter(u=>u.hid?(u.hs||1)===2&&!u.aw:u.st===3);x:for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const k=hidKind(P[i],P[j]);if(k&&merge(P[i],P[j])){st.hid[k]=(st.hid[k]||0)+1;posUnit(G.units[G.units.length-1]);did=1;break x}}if(did){any=true;continue}}
  // 숨은 소환수: ★2 짝(남는 것끼리)
  const t2=__HID?G.units.filter(u=>!u.hid&&u.st===2):[];
  outer:for(let i=0;i<t2.length;i++)for(let j=i+1;j<t2.length;j++){const a=t2[i],b=t2[j];if(a.el===b.el)continue;
@@ -172,7 +172,7 @@ def main():
         pg.wait_for_function('window.__T')
         print('WW,WH,TOP,x1,SC', pg.evaluate('__T.geo()'))
         if A.duel:
-            ks = ['F3','W3','A3','E3','sun','moon','dark','light','magma','storm','sand']
+            ks = ['F3','W3','A3','E3','sun','moon','dark','light','magma','storm','sand','mist']
             out = []
             for k in ks:
                 for inv in (1, 0):
